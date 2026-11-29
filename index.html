@@ -356,7 +356,7 @@
 
 <!-- 상세 / 초대 시트 -->
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" inert>
   <div class="sheet-head">
     <div class="av" id="sheetAv">모</div>
     <div class="tt">
@@ -416,7 +416,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast">저장했어요</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -641,10 +641,13 @@
 
       var img = new Image();
       img.alt = "";
-      img.loading = "lazy";
+      img.decoding = "async";
+      var done = false;
+      function useIcon() { if (done) return; done = true; ic.textContent = ""; ic.appendChild(img); }
+      img.addEventListener("load", useIcon);
+      img.addEventListener("error", function () { done = true; });
       img.src = app.url + "icon-192.png";
-      img.addEventListener("load", function () { ic.textContent = ""; ic.appendChild(img); });
-      img.addEventListener("error", function () { /* 아이콘이 없으면 이모지 유지 */ });
+      if (img.complete && img.naturalWidth > 0) useIcon();
 
       var tx = document.createElement("span");
       tx.className = "tx";
@@ -727,6 +730,8 @@
     updateSheetAvatar();
 
     lastFocus = document.activeElement;
+    sheet.removeAttribute("inert");
+    sheet.setAttribute("aria-hidden", "false");
     scrim.classList.add("on");
     sheet.classList.add("on");
     setTimeout(function () {
@@ -737,6 +742,8 @@
   function closeSheet() {
     scrim.classList.remove("on");
     sheet.classList.remove("on");
+    sheet.setAttribute("inert", "");
+    sheet.setAttribute("aria-hidden", "true");
     editingId = null;
     if (lastFocus && lastFocus.focus) setTimeout(function () { lastFocus.focus({ preventScroll: true }); }, 80);
   }
