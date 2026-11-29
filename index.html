@@ -260,7 +260,7 @@
   .seg button i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
   .seg button.on{background:rgba(244,205,116,.14);color:var(--hanji);box-shadow:inset 0 0 0 1px rgba(244,205,116,.32)}
 
-  .sheet-actions{display:flex;gap:9px;margin-top:20px}
+  .sheet-actions{display:flex;gap:9px;margin-top:18px}
   .btn{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:filter .15s ease,transform .1s ease}
   .btn:active{transform:scale(.985)}
   .btn.primary{flex:1;background:linear-gradient(180deg,#f7d78e,#e9b95c);color:#241a04;box-shadow:0 12px 24px -14px rgba(244,205,116,.95)}
@@ -272,7 +272,15 @@
     font-family:inherit;cursor:pointer;padding:6px;width:100%;text-decoration:underline;text-underline-offset:3px;
   }
   .danger:hover{color:#f0a07e}
-  .sheet-note{margin-top:12px;text-align:center;font-size:10.5px;color:#6b8098;letter-spacing:.02em}
+  .sheet-note{margin-top:10px;text-align:center;font-size:10.5px;color:#6b8098;letter-spacing:.02em}
+  @media(max-width:640px){
+    .sheet-foot{
+      position:sticky;bottom:-1px;z-index:2;margin:4px -20px -6px;padding:12px 20px 2px;
+      background:#0d1a29;border-top:1px solid rgba(247,241,227,.08);
+      box-shadow:0 -18px 24px -18px rgba(0,0,0,.9);
+    }
+    .sheet-actions{margin-top:0}
+  }
 
   /* 토스트 */
   .toast{
@@ -365,7 +373,7 @@
     </div>
     <div class="field">
       <label for="fAv">아바타</label>
-      <input type="text" id="fAv" maxlength="2" placeholder="한 글자" autocomplete="off" />
+      <input type="text" id="fAv" maxlength="4" placeholder="한 글자" autocomplete="off" />
     </div>
   </div>
 
@@ -398,12 +406,14 @@
     <textarea id="fMemo" maxlength="200" placeholder="오늘 이 비서에게 맡길 일이나 메모를 남겨 보세요"></textarea>
   </div>
 
-  <div class="sheet-actions">
-    <button class="btn ghost" id="btnCancel">취소</button>
-    <button class="btn primary" id="btnSave">저장</button>
-  </div>
   <button class="danger" id="btnDelete" hidden>이 자리 비우기</button>
-  <div class="sheet-note">이 비서실의 기록은 이 기기에만 저장돼요</div>
+  <div class="sheet-foot">
+    <div class="sheet-actions">
+      <button class="btn ghost" id="btnCancel">취소</button>
+      <button class="btn primary" id="btnSave">저장</button>
+    </div>
+    <div class="sheet-note">이 비서실의 기록은 이 기기에만 저장돼요</div>
+  </div>
 </div>
 
 <div class="toast" id="toast">저장했어요</div>
@@ -474,7 +484,7 @@
     return {
       id: a.id || uid(),
       name: String(a.name).slice(0, 16),
-      avatar: String(a.avatar || a.name.slice(0, 1)).slice(0, 2),
+      avatar: cut(a.avatar || cut(a.name, 1), 2),
       color: /^#[0-9a-fA-F]{6}$/.test(a.color || "") ? a.color : COLORS[0],
       role: String(a.role || "").slice(0, 40),
       duties: String(a.duties || "").slice(0, 160),
@@ -486,6 +496,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ }
   }
   function uid() { return "ai-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function cut(s, n) { return Array.from(String(s || "")).slice(0, n).join(""); }
 
   function rgba(hex, a) {
     var h = hex.replace("#", "");
@@ -538,11 +549,11 @@
       top.className = "desk-top";
 
       var av = document.createElement("div");
-      av.className = "av" + (ai.avatar.length > 1 ? " solo" : "");
+      av.className = "av" + (Array.from(ai.avatar || "").length > 1 ? " solo" : "");
       av.style.setProperty("--c1", ai.color);
       av.style.setProperty("--c2", shade(ai.color, 0.78));
       av.style.setProperty("--glow", rgba(ai.color, 0.55));
-      av.textContent = ai.avatar || ai.name.slice(0, 1);
+      av.textContent = ai.avatar || cut(ai.name, 1);
 
       var who = document.createElement("div");
       who.className = "who";
@@ -611,7 +622,7 @@
     document.getElementById("staffCount").textContent = state.ais.length;
     document.getElementById("seatCount").textContent = state.ais.length;
     document.getElementById("deskCountBadge").textContent = state.ais.length + "명";
-    document.getElementById("resetWrap").hidden = state.ais.length <= DEFAULTS.length;
+    document.getElementById("resetWrap").hidden = false;
   }
 
   function renderApps() {
@@ -675,7 +686,7 @@
 
   function updateSheetAvatar() {
     var name = document.getElementById("fName").value.trim();
-    var av = document.getElementById("fAv").value.trim() || (name ? name.slice(0, 1) : "+");
+    var av = document.getElementById("fAv").value.trim() || (name ? cut(name, 1) : "+");
     var el = document.getElementById("sheetAv");
     el.textContent = av;
     el.style.setProperty("--c1", draftColor);
@@ -749,7 +760,7 @@
     }
     var data = {
       name: name,
-      avatar: (document.getElementById("fAv").value.trim() || name.slice(0, 1)).slice(0, 2),
+      avatar: cut(document.getElementById("fAv").value.trim() || cut(name, 1), 2),
       color: draftColor,
       role: document.getElementById("fRole").value.trim(),
       duties: document.getElementById("fDuties").value.trim(),
