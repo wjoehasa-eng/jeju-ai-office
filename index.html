@@ -916,7 +916,7 @@
   var SEATS = [170, 262, 354, 446, 538, 630].map(function (x) { return { x: x }; });
   var SEAT_ORDER = [1, 3, 5, 0, 2, 4];
   var GAZE = [
-    { x: 792, y: 456 }, { x: 852, y: 454 }, { x: 900, y: 452 },
+    { x: 792, y: 478 }, { x: 852, y: 476 }, { x: 900, y: 474 },
     { x: 96, y: 458 }, { x: 704, y: 450 }
   ];
   var WANDER = [
@@ -929,7 +929,7 @@
     { x: 948, y: 540, rx: 34, ry: 20 },    // 감귤나무 화분
     { x: 70, y: 505, rx: 22, ry: 12 },     // 스탠드
     { x: 140, y: 596, rx: 24, ry: 12 },    // 돌하르방
-    { x: 838, y: 484, rx: 86, ry: 20 }     // 창가 벤치
+    { x: 838, y: 506, rx: 86, ry: 20 }     // 창가 벤치
   ];
 
   var LINES = {
@@ -1229,10 +1229,10 @@
 
     // 창가 벤치 아래 러그
     g.fillStyle = "rgba(52,40,27,.55)";
-    ell(g, 838, 506, 112, 26); g.fill();
+    ell(g, 838, 532, 112, 26); g.fill();
     g.strokeStyle = "rgba(244,205,116,.10)";
     g.lineWidth = 1.4;
-    ell(g, 838, 506, 96, 20); g.stroke();
+    ell(g, 838, 532, 96, 20); g.stroke();
 
     // 바닥 가장자리 어둡게
     var vg = g.createRadialGradient(500, 470, 220, 500, 520, 680);
@@ -1358,7 +1358,7 @@
   }
 
   function drawBench(g) {
-    var x = 838, y = 490;
+    var x = 838, y = 516;
     g.fillStyle = "rgba(0,0,0,.34)";
     ell(g, x, y + 4, 94, 12); g.fill();
     g.fillStyle = "#33220f";
@@ -1572,7 +1572,7 @@
       g.font = "700 " + (11 * k) + "px " + FONT;
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText(c.avatar || "", f * 0.6, -30 * k);
+      g.fillText(c.avatar || "", f * 0.6, -37 * k);
     }
 
     // 팔
@@ -1787,6 +1787,7 @@
     var w = st === "focus" ? [.66, .10, .12, .12]
       : st === "idle" ? [.18, .40, .26, .16]
       : [.50, .20, .18, .12];
+    if (!c.seatX) w = [0, w[1] + w[0] * .55, w[2] + w[0] * .45, w[3]];
     var acc = 0;
     if (r < (acc += w[0])) return function () { goDesk(c); };
     if (r < (acc += w[1])) return function () { goWander(c); };
@@ -1899,14 +1900,15 @@
     state.ais.forEach(function (ai, i) {
       var c = chars.filter(function (x) { return x.id === ai.id; })[0];
       if (!c) {
-        var seatIdx = SEAT_ORDER[i % SEAT_ORDER.length];
-        var seat = SEATS[seatIdx];
+        var seatIdx = i < SEAT_ORDER.length ? SEAT_ORDER[i] : -1;
+        var seat = seatIdx >= 0 ? SEATS[seatIdx] : null;
         c = {
           id: ai.id,
           name: ai.name, color: ai.color, avatar: ai.avatar, status: ai.status, memo: ai.memo || "",
-          x: seat.x, y: 444, tx: seat.x, ty: 444,
-          seat: seatIdx, seatX: seat.x,
-          mode: "work", timer: 7 + Math.random() * 6, sit: 1,
+          x: seat ? seat.x : 500, y: seat ? 444 : 580,
+          tx: seat ? seat.x : 500, ty: seat ? 444 : 580,
+          seat: seatIdx, seatX: seat ? seat.x : 0,
+          mode: seat ? "work" : "idle", timer: 7 + Math.random() * 6, sit: seat ? 1 : 0,
           facing: Math.random() < .5 ? -1 : 1,
           phase: Math.random() * 6.28, seed: Math.random() * 10,
           size: 100 + (i % 3) * 4,
@@ -2057,7 +2059,7 @@
 
     var list = [
       { d: 372, f: function () { drawDesk(cx); } },
-      { d: 500, f: function () { drawBench(cx); } },
+      { d: 516, f: function () { drawBench(cx); } },
       { d: 546, f: function () { drawTree(cx); } },
       { d: 505, f: function () { drawLampPost(cx); } },
       { d: 566, f: function () { drawTable(cx); } },
