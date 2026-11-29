@@ -1,0 +1,25 @@
+{
+  "name": "제주 AI 비서실",
+  "short_name": "AI 비서실",
+  "description": "제주 바다가 보이는 창가의 AI 비서실",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1624",
+  "theme_color": "#0a1624",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
