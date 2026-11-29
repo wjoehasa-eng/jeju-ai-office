@@ -1,7 +1,7 @@
 {
   "name": "제주 AI 비서실",
   "short_name": "AI 비서실",
-  "description": "제주 바다가 보이는 창가의 AI 비서실",
+  "description": "제주 바다가 보이는 창가의 AI 비서실 — 비서들이 자리와 창가를 오가며 움직이는 살아있는 공간",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
