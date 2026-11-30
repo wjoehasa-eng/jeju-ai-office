@@ -1,5 +1,5 @@
 /* 제주 AI 비서실 - 오프라인 캐시 */
-var CACHE = "jeju-ai-office-v2";
+var CACHE = "jeju-ai-office-v3";
 var CORE = [
   "./",
   "./index.html",
