@@ -1,0 +1,73 @@
+{
+  "local_badge": "미연결",
+  "local_mode": "ok",
+  "parsed_cfg": {
+    "projectId": "mock-project",
+    "authDomain": "mock-project.firebaseapp.com",
+    "appId": "1:1234567890:web:abcdef"
+  },
+  "dump_before_login": 0,
+  "parse_and_lock": "ok",
+  "fb_info": "실시간 동기화 중 · tester@example.com · 안건 2개 · 마지막 동기화 14:32",
+  "fb_badge": "실시간",
+  "seeded_paths": [
+    "users/uid-test-user/apps/jeju_ai_office",
+    "users/uid-test-user/apps/jeju_ai_office/agendas/ag-garmin",
+    "users/uid-test-user/apps/jeju_ai_office/agendas/ag-weekend"
+  ],
+  "meta_prefs": {
+    "tier": "budget",
+    "webSearch": false,
+    "timeMode": "auto",
+    "globalCtx": "",
+    "spendKrw": 0,
+    "activeAgendaId": "ag-weekend"
+  },
+  "login_and_seed": "ok",
+  "mobile_title": "이번 주말 가족 나들이 코스 결정",
+  "mobile_agenda_count": 2,
+  "mobile_overflow": false,
+  "mobile_cloud": "ok",
+  "realtime_pc_to_mobile_ms": 274,
+  "realtime_title": "실시간 확인 94355",
+  "realtime_pc_to_mobile": "ok",
+  "realtime_mobile_to_pc_ms": 279,
+  "realtime_mobile_to_pc": "ok",
+  "cloud_titles_after_new": {
+    "ag-weekend": "이번 주말 가족 나들이 코스 결정",
+    "ag-garmin": "가민 워치 운동 루틴 정리",
+    "ag-mxfoyz1br9wt": "실시간 새 안건 94362"
+  },
+  "new_agenda_sync": "ok",
+  "copy_toast": "링크를 복사했어요",
+  "copy_msg": "설정이 담긴 링크를 복사했어요. 다른 기기에서 열면 설정을 다시 치지 않아도 됩니다(로그인은 그 기기에서 따로).",
+  "copy_link": "ok",
+  "stage_toggle": [
+    "▲ 무대 접기",
+    "▼ 무대 펼치기"
+  ],
+  "drawer_text": "실시간 새 안건 94362\n참석 3명\n·\n2026-12-09\n이번 주말 가족 나들이 코스 결정\n참석 3명\n·\n2026-12-09",
+  "drawer_tab": "진행 중",
+  "log_head": "제미나이\n· 야외 코스 2안 + 우천 시 실내 대안 제안\n3.8 Flash · 9원\n11:20\n복사\n\n맑을 때는 애월 한담해안 산책 → 새별오름 초입 피크닉 조합이 이동이 가장 짧습니다. 비가 오면 아르떼뮤지엄 → 인근 흑돼지·국수 식당으로 바로 전환하는 플랜 B를 추천합니다.\n\n클로드\n· 아이 체력 기준 일정 무리 여부 검토\nHaiku 5.5 · 6원\n11:21\n복사\n\n한담해안은 주말 오전 11시 이후 주차 대기가 길어 아이들이 지치기 쉽습니다. 오전 9시 30분 이전 도착으로 앞당기거나, 주차가 편한 곽지해수욕장 산책로로 대체하는 편이 훨씬 안정적입니다.\n\n지휘자\n· 참석자 전원 · 의견\n14:32\n복사\n\n실시간 확인 94355\n\n지휘자\n· 참석자 전원 · 의견\n14:32\n복사\n\n휴대폰 지시 94356\n",
+  "log_len": 557,
+  "demo_reply_present": true,
+  "existing_features": "ok",
+  "mobile_settings_overflow": false,
+  "mobile_fb_width": 322,
+  "mobile_settings": "ok",
+  "merge_ids": [
+    "ag-local",
+    "ag-test"
+  ],
+  "merge_cloud": {
+    "ag-test": "서버 안건",
+    "ag-local": "로그인 전 새 안건"
+  },
+  "merge_local_only": "ok",
+  "hash_cfg_stored": true,
+  "hash_after_off": "http://127.0.0.1:8796/index.html",
+  "hash_link": "ok",
+  "optional_bg_probe_404": 30,
+  "errors": [],
+  "failures": []
+}

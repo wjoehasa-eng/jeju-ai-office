@@ -1,0 +1,25 @@
+{
+  "name": "제주 AI 비서실",
+  "short_name": "AI 비서실",
+  "description": "염색 한지 공예 무대와 토스 스타일 3계층 안건 회의실이 결합된 제주 AI 비서실 — 비서들이 안건별로 논의하고 회의록을 쌓는 공간",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F141B",
+  "theme_color": "#0F141B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

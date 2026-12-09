@@ -1,0 +1,3554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>제주 AI 비서실</title>
+<meta name="description" content="염색 한지 공예 무대와 토스 스타일 3계층 안건 회의실이 결합된 제주 AI 비서실" />
+<meta name="theme-color" content="#0F141B" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:title" content="제주 AI 비서실" />
+<meta property="og:description" content="염색 한지 공예 무대 위에서 비서들이 안건을 논의하는 제주 AI 비서실." />
+<meta property="og:image" content="jeju-ai-office-team.jpg" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AI 비서실" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --bg: #0F141B;
+    --surface: #171E28;
+    --surface-2: #1E2734;
+    --surface-hover: #242F3F;
+    --border: #232C3B;
+    --border-strong: #313E52;
+    --ink: #F6F1E7;
+    --ink-2: #93A0B2;
+    --ink-3: #68768A;
+    --gold: #E5AC53;
+    --gold-soft: rgba(229, 172, 83, 0.14);
+    --green: #69B58C;
+    --danger: #E06C6C;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --serif: "Gowun Batang", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  button { border: none; background: none; cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ==========================================================================
+     LAYER 1: MINIMAL 56px TOP HEADER
+     ========================================================================== */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 56px;
+    background: rgba(15, 20, 27, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 880px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .agenda-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 64%;
+    padding: 6px 10px 6px 8px;
+    border-radius: 10px;
+    transition: background 0.16s ease;
+  }
+  .agenda-btn:hover { background: var(--surface); }
+  .st-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: 0 0 7px;
+    background: var(--green);
+  }
+  .st-dot.paused { background: var(--gold); }
+  .st-dot.archived { background: var(--ink-3); }
+  .agenda-btn-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agenda-btn svg { width: 15px; height: 15px; color: var(--ink-2); flex: 0 0 15px; }
+
+  .header-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .attend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px 0 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .attend-pill:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .dot-stack { display: flex; align-items: center; }
+  .dot-stack span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--surface);
+    margin-left: -3px;
+  }
+  .dot-stack span:first-child { margin-left: 0; }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-2);
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .icon-btn:hover { background: var(--surface); color: var(--ink); }
+
+  /* ==========================================================================
+     LAYER 1: MAIN WRAPPER & 16:9 HANJI STAGE
+     ========================================================================== */
+  .main-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 18px 16px 156px;
+  }
+
+  .stage-shell { margin-bottom: 18px; }
+  .stage-collapsible {
+    overflow: hidden;
+    max-height: 540px;
+    opacity: 1;
+    transition: max-height 0.4s var(--spring), opacity 0.28s ease;
+  }
+  .stage-collapsible.collapsed { max-height: 0; opacity: 0; }
+
+  .stage-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: #141B24;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 56px -28px rgba(0, 0, 0, 0.85);
+  }
+  .stage-box.drag-over {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(229, 172, 83, 0.35);
+  }
+  .stage-box canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage-box canvas.pointing { cursor: pointer; }
+
+  /* Single subtle corner pill ONLY when no custom background is loaded yet */
+  .stage-upload-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(15, 20, 27, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(246, 241, 231, 0.16);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s ease, opacity 0.2s ease;
+  }
+  .stage-upload-pill:hover { background: rgba(23, 30, 40, 0.9); }
+  .stage-upload-pill.hidden { display: none; }
+
+  .stage-divider {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .stage-divider-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    transition: color 0.16s ease, background 0.16s ease;
+  }
+  .stage-divider-btn:hover { color: var(--ink-2); background: var(--surface); }
+
+  /* ==========================================================================
+     LAYER 1: SUMMARY ACCORDION & CLEAN MEETING LOG STREAM
+     ========================================================================== */
+  .summary-acc {
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .summary-acc-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gold);
+    text-align: left;
+  }
+  .summary-acc-body {
+    display: none;
+    padding: 0 14px 13px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .summary-acc.open .summary-acc-body { display: block; }
+
+  .log-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .empty-log {
+    text-align: center;
+    padding: 52px 20px;
+    color: var(--ink-3);
+    font-size: 13.5px;
+  }
+  .msg-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    transition: border-color 0.16s ease;
+  }
+  .msg-item.director {
+    background: #141B24;
+    border-color: #1F2836;
+  }
+  .msg-item.system {
+    background: rgba(105, 181, 140, 0.08);
+    border-color: rgba(105, 181, 140, 0.24);
+  }
+  .msg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .msg-who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .msg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 10px;
+  }
+  .msg-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .msg-mission {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .msg-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .msg-copy {
+    opacity: 0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+  }
+  .msg-item:hover .msg-copy, .msg-copy:focus-visible { opacity: 1; }
+
+  .msg-body {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .msg-body p { margin-bottom: 8px; }
+  .msg-body p:last-child { margin-bottom: 0; }
+  .msg-body ul { padding-left: 18px; margin: 6px 0 8px; }
+  .msg-body li { margin-bottom: 4px; }
+  .msg-body strong { color: #FFF9EE; font-weight: 700; }
+  .msg-err {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(224, 108, 108, 0.12);
+    color: #F2A2A2;
+    font-size: 12.5px;
+  }
+
+  /* ==========================================================================
+     LAYER 1: STICKY BOTTOM COMMAND BAR
+     ========================================================================== */
+  .cmd-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 28;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(15, 20, 27, 0) 0%, rgba(15, 20, 27, 0.94) 28%, var(--bg) 100%);
+    pointer-events: none;
+  }
+  .cmd-bar {
+    position: relative;
+    max-width: 848px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 10px 12px 10px 14px;
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.75);
+    pointer-events: auto;
+    transition: border-color 0.16s ease;
+  }
+  .cmd-bar:focus-within { border-color: var(--gold); }
+  .cmd-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .cmd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 25px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .cmd-pill:hover { background: var(--surface-hover); color: var(--ink); }
+  .cmd-pill .p-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .cmd-row { display: flex; align-items: flex-end; gap: 10px; }
+  .cmd-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.5;
+    resize: none;
+    min-height: 24px;
+    max-height: 128px;
+    padding: 2px 0;
+    outline: none;
+  }
+  .cmd-input::placeholder { color: var(--ink-3); }
+  .send-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #1A1307;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 800;
+    transition: transform 0.14s ease, opacity 0.15s ease;
+  }
+  .send-btn:hover { transform: scale(1.04); }
+  .send-btn:active { transform: scale(0.95); }
+  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* Popovers */
+  .popover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 12px;
+    min-width: 176px;
+    max-width: 240px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 6px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 40;
+  }
+  .popover.open { display: flex; }
+  .pop-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .pop-opt:hover, .pop-opt.active { background: var(--surface-hover); }
+  .pop-opt.active { font-weight: 700; color: var(--gold); }
+  .pop-left { display: flex; align-items: center; gap: 7px; }
+
+  /* ==========================================================================
+     SHARED CONTROLS (BUTTONS, SWITCHES, SEGMENTED)
+     ========================================================================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary { background: var(--gold); color: #1A1307; font-weight: 700; }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-soft { background: var(--surface-2); color: var(--ink); }
+  .btn-soft:hover { background: var(--surface-hover); }
+  .btn-outline { background: transparent; border: 1px solid var(--border-strong); color: var(--ink); }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-danger { background: rgba(224, 108, 108, 0.14); color: #F2A2A2; }
+  .btn-danger:hover { background: rgba(224, 108, 108, 0.24); }
+  .btn-sm { height: 32px; padding: 0 11px; font-size: 12px; border-radius: 9px; }
+  .btn-full { width: 100%; }
+
+  .segmented {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    height: 32px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    transition: all 0.16s ease;
+  }
+  .seg-btn.active { background: var(--surface-2); color: var(--ink); }
+
+  .switch {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #2C3647;
+    transition: background 0.2s ease;
+    flex: 0 0 42px;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #F6F1E7;
+    transition: transform 0.22s var(--spring);
+  }
+  .switch.on { background: var(--green); }
+  .switch.on::after { transform: translateX(18px); }
+
+  /* ==========================================================================
+     LAYER 2 & 3: OVERLAYS, DRAWERS, MODALS
+     ========================================================================== */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 9, 14, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 55;
+    width: min(390px, 92vw);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.34s var(--spring);
+  }
+  .drawer.left { left: 0; transform: translateX(-100%); }
+  .drawer.right { right: 0; border-right: none; border-left: 1px solid var(--border); transform: translateX(100%); }
+  .drawer.open { transform: translateX(0); }
+
+  @media (max-width: 640px) {
+    .drawer.right {
+      top: auto;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 86vh;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      transform: translateY(100%);
+    }
+    .drawer.right.open { transform: translateY(0); }
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sheet-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .sheet-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sheet-foot {
+    padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 60;
+    width: min(560px, calc(100vw - 26px));
+    max-height: 86vh;
+    transform: translate(-50%, -46%) scale(0.97);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.26s var(--spring);
+    overflow: hidden;
+  }
+  .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+
+  .card-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .card-desc { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+  .input, .textarea, .select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .input:focus, .textarea:focus, .select:focus { border-color: var(--gold); }
+  .textarea { resize: vertical; min-height: 68px; line-height: 1.55; }
+
+  .ag-item {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease;
+  }
+  .ag-item:hover { border-color: var(--border-strong); }
+  .ag-item.active { border-color: var(--gold); }
+  .ag-item-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .ag-item-m { font-size: 11.5px; color: var(--ink-3); display: flex; gap: 6px; }
+
+  .grp-label { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-top: 2px; }
+  .mem-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mem-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .mem-who { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .mem-av {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #141920;
+    font-size: 12.5px;
+    font-weight: 800;
+    flex: 0 0 30px;
+  }
+  .mem-nm { font-size: 14px; font-weight: 700; }
+  .mem-sub { font-size: 11.5px; color: var(--ink-3); }
+
+  .preview-table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 12px;
+  }
+  .preview-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .preview-row code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  .bg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 520px) { .bg-grid { grid-template-columns: 1fr; } }
+  .bg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bg-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 7px;
+    background: var(--bg);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .bg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 7px; }
+  .app-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .app-link:hover { border-color: var(--gold); }
+
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .row-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .chk-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ==========================================================================
+     FIREBASE REAL-TIME SYNC (설정·상태 배지·로그인 잠금)
+     ========================================================================== */
+  .icon-btn { position: relative; }
+  .fb-dot {
+    position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); border: 1.5px solid var(--bg);
+  }
+  .fb-dot[hidden] { display: none; }
+  .fb-dot.locked { background: var(--gold); }
+  .fb-dot.busy { background: var(--ink-2); }
+  .fb-dot.error { background: var(--danger); }
+
+  .fb-badge {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-left: 6px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: -0.01em;
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
+    vertical-align: 1px;
+  }
+  .fb-badge.on { background: rgba(105, 181, 140, 0.16); color: var(--green); border-color: rgba(105, 181, 140, 0.42); }
+  .fb-badge.warn { background: rgba(229, 172, 83, 0.14); color: var(--gold); border-color: rgba(229, 172, 83, 0.42); }
+  .fb-badge.err { background: rgba(224, 108, 108, 0.14); color: var(--danger); border-color: rgba(224, 108, 108, 0.42); }
+  .fb-status { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+  .fb-status:empty { display: none; }
+  .fb-msg { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .fb-msg.err { color: var(--danger); }
+  .fb-msg:empty { display: none; }
+  #fbConfig {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px; min-height: 84px; line-height: 1.5; word-break: break-all;
+  }
+
+  #fbGate {
+    position: fixed; inset: 0; z-index: 58; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(10, 14, 19, 0.74);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  #fbGate[hidden] { display: none !important; }
+  body.fb-locked { overflow: hidden; }
+  .fbg-card {
+    width: 100%; max-width: 380px; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    padding: 28px 24px 20px; text-align: center;
+    box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.9);
+  }
+  .fbg-lock { font-size: 32px; line-height: 1; }
+  .fbg-card h2 { margin: 10px 0 2px; font-size: 18px; letter-spacing: -0.02em; }
+  .fbg-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+  .fbg-btn {
+    width: 100%; min-height: 46px; margin-top: 18px; border-radius: 12px;
+    background: #F6F1E7; color: #191F28; display: flex; align-items: center; justify-content: center;
+    gap: 8px; font-size: 14.5px; font-weight: 700;
+  }
+  .fbg-btn:hover { background: #fff; }
+  .fbg-btn:disabled { opacity: 0.6; cursor: default; }
+  .fbg-msg { margin-top: 12px; font-size: 12px; line-height: 1.55; color: var(--ink-2); min-height: 15px; word-break: break-word; }
+  .fbg-msg.err { color: var(--danger); }
+  .fbg-sub { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .fbg-sub button { font-size: 12px; color: var(--ink-2); text-decoration: underline; padding: 6px; border-radius: 6px; }
+  .fbg-sub button:hover { background: var(--surface-2); color: var(--ink); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translate(-50%, 10px);
+    z-index: 80;
+    background: #F6F1E7;
+    color: #141920;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 999px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.24s var(--spring);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<!-- ========================================================================
+     LAYER 1: MINIMAL 56px TOP HEADER (ONLY 3 CONTROLS)
+     ======================================================================== -->
+<header class="top-header">
+  <div class="header-inner">
+    <button type="button" class="agenda-btn" id="btnOpenAgenda" aria-label="안건 목록 열기">
+      <span class="st-dot" id="hdrDot"></span>
+      <span class="agenda-btn-title" id="hdrTitle">이번 주말 가족 나들이 코스 결정</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+    </button>
+
+    <div class="header-right">
+      <button type="button" class="attend-pill" id="btnOpenMembers" aria-label="참석자 및 역할 관리">
+        <span class="dot-stack" id="hdrStack"></span>
+        <span id="hdrCount">참석 3명</span>
+      </button>
+      <button type="button" class="icon-btn" id="btnOpenSettings" aria-label="설정 열기">
+        <span class="fb-dot" id="fbDot" hidden aria-hidden="true"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========================================================================
+     LAYER 1: MAIN CONTENT (HANJI STAGE + MEETING LOG STREAM)
+     ======================================================================== -->
+<main class="main-wrap">
+  <section class="stage-shell">
+    <div class="stage-collapsible" id="stageCollapsible">
+      <div class="stage-box" id="stageBox">
+        <canvas id="stageCanvas" width="1280" height="720" role="img" aria-label="제주 한지 공예 AI 비서실 원탁 무대"></canvas>
+        <label class="stage-upload-pill" id="stageUploadPill">
+          🖼️ 배경 이미지 적용
+          <input type="file" id="inQuickBg" accept="image/*" hidden />
+        </label>
+      </div>
+    </div>
+    <div class="stage-divider">
+      <button type="button" class="stage-divider-btn" id="btnToggleStage">▲ 무대 접기</button>
+    </div>
+  </section>
+
+  <div id="summaryMount"></div>
+  <section class="log-stream" id="logStream" aria-live="polite"></section>
+</main>
+
+<!-- ========================================================================
+     LAYER 1: STICKY BOTTOM COMMAND BAR
+     ======================================================================== -->
+<div class="cmd-dock">
+  <div class="cmd-bar">
+    <div class="cmd-pills">
+      <button type="button" class="cmd-pill" id="btnTargetPill">
+        <span class="p-dot" id="targetDot" style="background:var(--gold)"></span>
+        <span id="targetLabel">참석자 전원</span>
+        <span>▾</span>
+      </button>
+      <button type="button" class="cmd-pill" id="btnModePill">
+        <span id="modeLabel">의견</span>
+        <span>▾</span>
+      </button>
+    </div>
+
+    <div class="popover" id="popTarget"></div>
+    <div class="popover" id="popMode"></div>
+
+    <div class="cmd-row">
+      <textarea class="cmd-input" id="cmdInput" rows="1" placeholder="안건에 대해 지시하거나 의견을 물어보세요"></textarea>
+      <button type="button" class="send-btn" id="btnSend" aria-label="지시 보내기">↑</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     LAYER 2 & 3: SCRIM, DRAWERS, SHEETS, MODALS
+     ======================================================================== -->
+<div class="scrim" id="scrim"></div>
+
+<!-- LAYER 2: AGENDA DRAWER (Left) -->
+<aside class="drawer left" id="drawerAgenda" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">안건 서랍</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="segmented" id="agStatusTabs">
+      <button type="button" class="seg-btn active" data-st="active">진행 중</button>
+      <button type="button" class="seg-btn" data-st="paused">보류</button>
+      <button type="button" class="seg-btn" data-st="archived">완료</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" id="btnOpenNewAgenda">+ 새 안건 열기</button>
+    <div id="agListMount" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+  <div class="sheet-foot" id="agFootMount"></div>
+</aside>
+
+<!-- LAYER 2: ATTENDEE & ROLE SHEET (Right / Bottom) -->
+<aside class="drawer right" id="drawerMembers" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">참석자 · 역할</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="membersBody"></div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-soft btn-full" id="btnOpenNewMember">+ 새 비서 영입</button>
+  </div>
+</aside>
+
+<!-- LAYER 2: MANUAL BRIDGE SHEET -->
+<div class="modal" id="modalBridge" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="bridgeTitle">수동 브릿지 (복붙 입력)</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="card-block">
+      <div class="row-between">
+        <span class="card-title">1. 프롬프트 복사</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopyBridgePrompt">프롬프트 복사</button>
+      </div>
+      <textarea class="textarea" id="bridgePromptBox" readonly style="min-height:92px;font-size:12px;color:var(--ink-2);"></textarea>
+    </div>
+    <div class="field">
+      <label for="bridgeReplyBox">2. 외부 앱에서 받은 답변 붙여넣기</label>
+      <textarea class="textarea" id="bridgeReplyBox" placeholder="피클 또는 외부 앱에서 받은 답변을 여기에 붙여넣어 주세요"></textarea>
+    </div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" data-close>취소</button>
+      <button type="button" class="btn btn-primary" id="btnSubmitBridge">회의록에 기록</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAYER 3: SETTINGS MODAL -->
+<div class="modal" id="modalSettings" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">설정</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <!-- AI 화력 등급 -->
+    <section class="card-block">
+      <div class="card-title">🔥 AI 화력 등급</div>
+      <div class="segmented" id="tierSeg">
+        <button type="button" class="seg-btn" data-tier="budget">⚡ 초가성비</button>
+        <button type="button" class="seg-btn" data-tier="flagship">🧠 주력 실무급</button>
+        <button type="button" class="seg-btn" data-tier="custom">⚙️ 개별 설정</button>
+      </div>
+      <div class="preview-table" id="tierPreview"></div>
+      <div id="customModelsBox" style="display:none;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <!-- Firebase 실시간 동기화 -->
+    <section class="card-block" id="fbSection">
+      <div class="row-between">
+        <span class="card-title">🔥 Firebase 실시간 동기화 <span class="fb-badge" id="fbBadge">미연결</span></span>
+      </div>
+      <p class="card-desc">Firebase 콘솔의 <b>프로젝트 설정 → 내 앱 → SDK 설정 및 구성 → 구성</b> 값을 <b>그대로</b> 붙여넣으세요(<code>const firebaseConfig = { … };</code> 통째로도 됨). 저장하고 Google 로그인하면 안건·회의록·비서·배경지식이 PC와 휴대폰 사이에 <b>새로고침 없이</b> 이어집니다. <b>API 키와 배경 이미지는 이 기기에만</b> 남습니다.</p>
+      <div class="field">
+        <label for="fbConfig">Firebase 설정 (firebaseConfig)</label>
+        <textarea class="textarea" id="fbConfig" spellcheck="false" placeholder='const firebaseConfig = { apiKey: "…", authDomain: "…", projectId: "…", appId: "…" };'></textarea>
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="fbSave">저장하고 연결</button>
+        <button type="button" class="btn btn-soft btn-sm" id="fbLoginBtn" hidden>Google 로그인</button>
+        <button type="button" class="btn btn-soft btn-sm" id="fbLogoutBtn" hidden>로그아웃</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fbCopyLink">이 페이지 링크 복사(#fb=)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fbOff">연결 해제</button>
+      </div>
+      <div class="fb-status" id="fbInfo"></div>
+      <div class="fb-msg" id="fbMsg"></div>
+    </section>
+
+    <!-- OpenRouter API -->
+    <section class="card-block">
+      <div class="row-between">
+        <span class="card-title">🔑 OpenRouter API</span>
+        <span id="apiBadge" style="font-size:11.5px;font-weight:600;color:var(--ink-3);"></span>
+      </div>
+      <div class="field">
+        <label for="inApiKey">API 키 (이 기기의 localStorage에만 저장됩니다)</label>
+        <div class="row-gap">
+          <input type="password" class="input" id="inApiKey" placeholder="sk-or-v1-..." style="flex:1;" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveApi">저장</button>
+        </div>
+      </div>
+      <div class="row-between">
+        <span style="font-size:12.5px;color:var(--ink-2);">🌐 웹 검색 (:online)</span>
+        <button type="button" class="switch" id="swWebSearch" aria-label="웹 검색 토글"></button>
+      </div>
+      <div class="row-between" style="padding-top:6px;border-top:1px solid var(--border);">
+        <span style="font-size:12px;color:var(--ink-2);">누적 예상 사용 금액</span>
+        <div class="row-gap">
+          <strong id="spendKrw" style="font-size:13px;color:var(--gold);">0원</strong>
+          <button type="button" class="btn btn-soft btn-sm" id="btnResetSpend">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 한지 배경 이미지 관리 -->
+    <section class="card-block">
+      <div class="card-title">🖼️ 한지 배경 이미지 (낮 / 노을 / 밤)</div>
+      <div class="segmented" id="timeSeg">
+        <button type="button" class="seg-btn" data-time="auto">자동 KST</button>
+        <button type="button" class="seg-btn" data-time="day">낮</button>
+        <button type="button" class="seg-btn" data-time="sunset">노을</button>
+        <button type="button" class="seg-btn" data-time="night">밤</button>
+      </div>
+      <div class="bg-grid" id="bgGrid"></div>
+      <p class="card-desc">이미지는 브라우저 IndexedDB에 영구 저장되며, 같은 폴더에 <code>bg-day.png</code>, <code>bg-sunset.png</code>, <code>bg-night.png</code>를 두어도 자동 적용됩니다.</p>
+    </section>
+
+    <!-- 배경지식 & 백업 -->
+    <section class="card-block">
+      <div class="card-title">🧠 내 배경지식 · 💾 백업</div>
+      <div class="field">
+        <label for="inGlobalCtx">모든 안건에서 비서들이 참고할 기본 배경</label>
+        <textarea class="textarea" id="inGlobalCtx" placeholder="예: 제주 거주, 가족 4인, 간결하고 실행 중심의 제안을 선호함"></textarea>
+      </div>
+      <div class="row-gap">
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">JSON 백업</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          JSON 복원
+          <input type="file" id="inImportJson" accept=".json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <!-- 책상 바로가기 -->
+    <section class="card-block">
+      <div class="card-title">🧭 책상 바로가기</div>
+      <div class="apps-grid">
+        <a class="app-link" href="https://wjoehasa-eng.github.io/my-portal/" target="_blank" rel="noopener">🧭 나만의 포털</a>
+        <a class="app-link" href="https://wjoehasa-eng.github.io/personal-calendar/" target="_blank" rel="noopener">📅 내 캘린더</a>
+        <a class="app-link" href="https://wjoehasa-eng.github.io/stock-note/" target="_blank" rel="noopener">📈 주식노트</a>
+        <a class="app-link" href="https://wjoehasa-eng.github.io/kids-gallery/" target="_blank" rel="noopener">🖼️ 가족 미술관</a>
+        <a class="app-link" href="https://wjoehasa-eng.github.io/car-care/" target="_blank" rel="noopener">🚗 차계부</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- MODAL: NEW AGENDA -->
+<div class="modal" id="modalNewAgenda" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">새 안건 열기</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label for="inNewAgTitle">안건 제목</label>
+      <input type="text" class="input" id="inNewAgTitle" placeholder="예: 다음 달 제주 가족 여행 코스 정리" />
+    </div>
+    <div class="field">
+      <label for="inNewAgCtx">안건 배경</label>
+      <textarea class="textarea" id="inNewAgCtx" placeholder="핵심 조건이나 배경을 간단히 적어 주세요"></textarea>
+    </div>
+    <div class="field">
+      <div class="row-between">
+        <label>소집할 비서</label>
+        <div class="row-gap">
+          <button type="button" class="btn btn-soft btn-sm" data-quick-pick="pickle">피클만</button>
+          <button type="button" class="btn btn-soft btn-sm" data-quick-pick="external">외부만</button>
+          <button type="button" class="btn btn-soft btn-sm" data-quick-pick="all">전원</button>
+        </div>
+      </div>
+      <div class="chk-grid" id="newAgMemGrid"></div>
+    </div>
+    <div id="newAgMissionsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" data-close>취소</button>
+      <button type="button" class="btn btn-primary" id="btnCreateAgenda">안건 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW MEMBER -->
+<div class="modal" id="modalNewMember" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">새 비서 영입</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label for="inNewMemName">이름</label>
+      <input type="text" class="input" id="inNewMemName" maxlength="12" placeholder="예: 한라" />
+    </div>
+    <div class="field">
+      <label for="inNewMemGroup">소속 그룹</label>
+      <select class="select" id="inNewMemGroup">
+        <option value="pickle">피클 그룹 (기본 수동 브릿지)</option>
+        <option value="external">외부 AI 그룹 (기본 API 자동)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="inNewMemRole">기본 성향 / 역할</label>
+      <textarea class="textarea" id="inNewMemRole" placeholder="이 비서의 강점과 말투를 적어 주세요"></textarea>
+    </div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" data-close>취소</button>
+      <button type="button" class="btn btn-primary" id="btnCreateMember">영입하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase 로그인 잠금 (설정만으로는 읽을 수 없고, Google 로그인을 통과해야 함) -->
+<div id="fbGate" hidden role="dialog" aria-modal="true" aria-labelledby="fbgTitle">
+  <div class="fbg-card">
+    <div class="fbg-lock" aria-hidden="true">🔒</div>
+    <h2 id="fbgTitle">AI 비서실 잠금</h2>
+    <p id="fbgText">Google 계정으로 로그인하면 이 기기의 안건과 회의록이 클라우드와 실시간으로 이어집니다.</p>
+    <button type="button" class="fbg-btn" id="fbgLogin">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>
+      <span id="fbgLoginText">Google로 로그인</span>
+    </button>
+    <div class="fbg-msg" id="fbgMsg"></div>
+    <div class="fbg-sub">
+      <button type="button" id="fbgSettings">Firebase 설정</button>
+      <button type="button" id="fbgOff">이 기기에서만 쓰기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     CONSTANTS, MODELS, COORDINATES
+     ========================================================================== */
+  const STORAGE_KEY = "jeju-ai-office/hanji-toss-v2";
+  const KRW_RATE = 1400;
+  const W = 1280, H = 720;
+
+  // Exact 16:9 chair coordinates around central round table (cx=646, cy=476, rx=165, ry=78)
+  const TABLE = { cx: 646, cy: 476, rx: 165, ry: 78 };
+  const SEATS = [
+    { x: 562, y: 418, facing: "down", behindTable: true },
+    { x: 734, y: 418, facing: "down", behindTable: true },
+    { x: 444, y: 492, facing: "right", behindTable: false },
+    { x: 858, y: 498, facing: "left", behindTable: false },
+    { x: 540, y: 566, facing: "up", behindTable: false },
+    { x: 754, y: 572, facing: "up", behindTable: false },
+    // Extra outer ring seats for 7-10+ attendees
+    { x: 378, y: 444, facing: "right", behindTable: false },
+    { x: 920, y: 446, facing: "left", behindTable: false },
+    { x: 422, y: 586, facing: "up", behindTable: false },
+    { x: 874, y: 588, facing: "up", behindTable: false }
+  ];
+
+  // Lounge / non-attending spots
+  const LOUNGE_SPOTS = [
+    { x: 186, y: 528, facing: "right" },
+    { x: 350, y: 448, facing: "right" },
+    { x: 930, y: 432, facing: "left" },
+    { x: 1060, y: 452, facing: "left" },
+    { x: 1090, y: 515, facing: "left" },
+    { x: 280, y: 585, facing: "right" },
+    { x: 960, y: 585, facing: "left" },
+    { x: 645, y: 650, facing: "up" }
+  ];
+
+  const MODES = [
+    { id: "opinion", label: "의견", prompt: "안건에 대한 핵심 의견을 간결하고 실용적으로 제시해 주세요." },
+    { id: "research", label: "자료조사", prompt: "관련 사례, 핵심 근거, 챙겨야 할 포인트를 조사해 보고해 주세요." },
+    { id: "critique", label: "비판검토", prompt: "현재 논의의 허점과 놓친 리스크를 날카롭게 점검해 주세요." },
+    { id: "summary", label: "최종정리", prompt: "지금까지의 논의를 종합해 최종 결론과 실행 순서를 정리해 주세요." }
+  ];
+
+  const MODEL_CATALOG = [
+    { id: "google/gemini-3.8-flash", label: "Gemini 3.8 Flash", inP: 0.75, outP: 3.75 },
+    { id: "google/gemini-4-neon", label: "Gemini 4 Neon", inP: 3.00, outP: 15.00 },
+    { id: "anthropic/claude-haiku-5.5", label: "Claude Haiku 5.5", inP: 0.10, outP: 0.50 },
+    { id: "anthropic/claude-sonnet-5.5", label: "Claude Sonnet 5.5", inP: 2.00, outP: 10.00 },
+    { id: "openai/gpt-6-luna", label: "GPT-6 Luna", inP: 0.10, outP: 0.50 },
+    { id: "openai/gpt-6.2-sol", label: "GPT-6.2 Sol", inP: 2.00, outP: 10.00 }
+  ];
+
+  const TIER_MAP = {
+    budget: {
+      gemini: "google/gemini-3.8-flash",
+      claude: "anthropic/claude-haiku-5.5",
+      gpt: "openai/gpt-6-luna",
+      default: "google/gemini-3.8-flash"
+    },
+    flagship: {
+      gemini: "google/gemini-4-neon",
+      claude: "anthropic/claude-sonnet-5.5",
+      gpt: "openai/gpt-6.2-sol",
+      default: "anthropic/claude-sonnet-5.5"
+    }
+  };
+
+  const DEFAULT_MEMBERS = [
+    { id: "mobong", name: "모봉", short: "모", group: "pickle", color: "#D9A648", acc: "scarf", execMode: "manual", customModel: "google/gemini-3.8-flash", basePrompt: "총괄 비서. 현실적인 일정, 동선, 실행 가능성을 차분하게 챙깁니다." },
+    { id: "heeh", name: "희희파워", short: "희", group: "pickle", color: "#5B9AB5", acc: "glasses", execMode: "manual", customModel: "anthropic/claude-haiku-5.5", basePrompt: "자료 수집과 아카이빙 전문 비서. 팩트와 참고 자료를 꼼꼼히 정리합니다." },
+    { id: "kkum", name: "꿈동감동", short: "꿈", group: "pickle", color: "#DB743B", acc: "leaf", execMode: "manual", customModel: "openai/gpt-6-luna", basePrompt: "건강·독서·가족 나들이 담당. 따뜻하고 사람 중심적인 관점을 제안합니다." },
+    { id: "gemini", name: "제미나이", short: "제", group: "external", color: "#699E7B", acc: "star", execMode: "api", customModel: "google/gemini-3.8-flash", basePrompt: "폭넓은 관점과 창의적인 대안을 빠르게 제시하는 전략 비서." },
+    { id: "claude", name: "클로드", short: "클", group: "external", color: "#8E7AB8", acc: "collar", execMode: "api", customModel: "anthropic/claude-haiku-5.5", basePrompt: "논리적 허점 점검, 구조화, 정교한 문장 정리에 강한 검토 비서." },
+    { id: "gpt", name: "지피티", short: "지", group: "external", color: "#C9788A", acc: "beret", execMode: "api", customModel: "openai/gpt-6-luna", basePrompt: "흩어진 의견을 종합해 실행 계획(Action Plan)으로 묶어내는 종합 비서." }
+  ];
+
+  const SAMPLE_AGENDAS = [
+    {
+      id: "ag-weekend",
+      title: "이번 주말 가족 나들이 코스 결정",
+      context: "아이들과 함께 무리 없는 동선으로 제주 서쪽(애월~한림) 반나절 코스를 정합니다. 비가 올 경우 실내 대안도 필요합니다.",
+      status: "active",
+      updatedAt: "2026-12-09",
+      attendees: ["mobong", "gemini", "claude"],
+      missions: {
+        mobong: "이동 시간과 식사 동선 현실성 체크",
+        gemini: "야외 코스 2안 + 우천 시 실내 대안 제안",
+        claude: "아이 체력 기준 일정 무리 여부 검토"
+      },
+      summary: "",
+      messages: [
+        {
+          id: "m-1", senderId: "gemini", senderName: "제미나이", color: "#699E7B",
+          mission: "야외 코스 2안 + 우천 시 실내 대안 제안", caption: "3.8 Flash · 9원", time: "11:20",
+          content: "맑을 때는 **애월 한담해안 산책 → 새별오름 초입 피크닉** 조합이 이동이 가장 짧습니다. 비가 오면 **아르떼뮤지엄 → 인근 흑돼지·국수 식당**으로 바로 전환하는 플랜 B를 추천합니다."
+        },
+        {
+          id: "m-2", senderId: "claude", senderName: "클로드", color: "#8E7AB8",
+          mission: "아이 체력 기준 일정 무리 여부 검토", caption: "Haiku 5.5 · 6원", time: "11:21",
+          content: "한담해안은 주말 오전 11시 이후 주차 대기가 길어 아이들이 지치기 쉽습니다. **오전 9시 30분 이전 도착**으로 앞당기거나, 주차가 편한 **곽지해수욕장 산책로**로 대체하는 편이 훨씬 안정적입니다."
+        }
+      ]
+    },
+    {
+      id: "ag-garmin",
+      title: "가민 워치 운동 루틴 정리",
+      context: "주 3회 30분 유산소 + 주 2회 근력 루틴을 가민 워치 알림에 맞춰 세팅했습니다.",
+      status: "archived",
+      updatedAt: "2026-12-05",
+      attendees: ["kkum", "gpt"],
+      missions: { kkum: "부담 없는 아침 루틴 설계", gpt: "주간 트래킹 체크리스트 정리" },
+      summary: "월·수·금 오전 7시 존2 러닝 30분, 화·목 저녁 코어 15분으로 확정.",
+      messages: [
+        {
+          id: "m-g1", senderId: "gpt", senderName: "지피티", color: "#C9788A",
+          mission: "주간 트래킹 체크리스트 정리", caption: "GPT-6 Luna · 5원", time: "20:10",
+          content: "**최종 확정 루틴:** 월·수·금 존2 러닝 30분(심박수 130~142 유지), 화·목 실내 맨몸 코어 15분. 일요일 저녁 주간 바디배터리 추이만 확인합니다."
+        }
+      ]
+    }
+  ];
+
+  /* ==========================================================================
+     STATE
+     ========================================================================== */
+  let stateLoaded = false;   // 이 브라우저에 저장된 상태가 이미 있었는지 (첫 연결 시 기본 예시 안건을 올리지 않기 위해)
+  let state = loadState();
+  let ui = {
+    stageCollapsed: false,
+    agTab: "active",
+    targetId: "ALL",
+    modeId: "opinion",
+    busy: false,
+    bridgeMemberId: null,
+    bgImgs: { day: null, sunset: null, night: null }, // HTMLImageElement from IndexedDB
+    relImgs: { day: null, sunset: null, night: null } // HTMLImageElement from ./bg-*.png|jpg
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.members) && Array.isArray(p.agendas)) { stateLoaded = true; return p; }
+      }
+    } catch (e) {}
+    return {
+      apiKey: "",
+      tier: "budget",
+      webSearch: false,
+      timeMode: "auto",
+      globalCtx: "",
+      spendKrw: 0,
+      members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
+      agendas: JSON.parse(JSON.stringify(SAMPLE_AGENDAS)),
+      activeAgendaId: SAMPLE_AGENDAS[0].id
+    };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    fbMirrorSoon();
+  }
+  function saveLocalState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function uid(p) { return p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+  function getAgenda() { return state.agendas.find(a => a.id === state.activeAgendaId) || state.agendas[0] || null; }
+  function getMember(id) { return state.members.find(m => m.id === id) || null; }
+  function nowTime() {
+    try { return new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul" }).format(new Date()); }
+    catch (e) { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  }
+  function getSlot() {
+    if (state.timeMode !== "auto") return state.timeMode;
+    let h = 12;
+    try { h = parseInt(new Intl.DateTimeFormat("en-US", { hour: "2-digit", hour12: false, timeZone: "Asia/Seoul" }).format(new Date()), 10) % 24; }
+    catch (e) { h = new Date().getHours(); }
+    if (h >= 6 && h < 17) return "day";
+    if (h >= 17 && h < 20) return "sunset";
+    return "night";
+  }
+  function getActiveModelId(m) {
+    if (state.tier === "custom") return (m.customModel || "google/gemini-3.8-flash").trim();
+    const map = TIER_MAP[state.tier] || TIER_MAP.budget;
+    return map[m.id] || map.default;
+  }
+  function getModelMeta(id) {
+    const clean = id.replace(/:online$/, "");
+    return MODEL_CATALOG.find(x => x.id === clean) || { id: clean, label: clean.split("/").pop(), inP: 1, outP: 5 };
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+  function copyText(txt) {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast("클립보드에 복사했어요"); }
+    catch (e) { showToast("복사에 실패했어요"); }
+    document.body.removeChild(ta);
+  }
+  function fmtMd(text) {
+    const safe = esc(text);
+    const lines = safe.split("\n");
+    let out = "", ul = false;
+    lines.forEach(raw => {
+      const l = raw.trim();
+      if (!l) { if (ul) { out += "</ul>"; ul = false; } return; }
+      const f = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      if (/^[-•*]\s+/.test(l)) {
+        if (!ul) { out += "<ul>"; ul = true; }
+        out += "<li>" + f.replace(/^[-•*]\s+/, "") + "</li>";
+      } else {
+        if (ul) { out += "</ul>"; ul = false; }
+        out += "<p>" + f + "</p>";
+      }
+    });
+    if (ul) out += "</ul>";
+    return out || "<p></p>";
+  }
+
+  /* ==========================================================================
+     INDEXEDDB FOR PERSISTENT HANJI BACKGROUNDS + RELATIVE FILE PROBE
+     ========================================================================== */
+  const DB_NAME = "jejuHanjiBgDB", DB_STORE = "imgs";
+  function openDB() {
+    return new Promise((res, rej) => {
+      if (!window.indexedDB) return rej();
+      const r = indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains(DB_STORE)) e.target.result.createObjectStore(DB_STORE); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function saveBgBlob(slot, blob) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      tx.objectStore(DB_STORE).put(blob, slot);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function delBgBlob(slot) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      tx.objectStore(DB_STORE).delete(slot);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  function blobToImg(blob) {
+    return new Promise(res => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => { img._url = url; res(img); };
+      img.onerror = () => res(null);
+      img.src = url;
+    });
+  }
+  async function loadAllBgs() {
+    try {
+      const db = await openDB();
+      for (const s of ["day", "sunset", "night"]) {
+        const blob = await new Promise(res => {
+          const req = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(s);
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => res(null);
+        });
+        if (blob) ui.bgImgs[s] = await blobToImg(blob);
+      }
+    } catch (e) {}
+    updateUploadPill();
+  }
+  function probeRelBgs() {
+    ["day", "sunset", "night"].forEach(slot => {
+      const tryExt = (exts, i) => {
+        if (i >= exts.length) return;
+        const img = new Image();
+        img.onload = () => { ui.relImgs[slot] = img; updateUploadPill(); };
+        img.onerror = () => tryExt(exts, i + 1);
+        img.src = "./bg-" + slot + "." + exts[i];
+      };
+      tryExt(["png", "jpg"], 0);
+    });
+  }
+  function activeCustomImg() {
+    const s = getSlot();
+    return ui.bgImgs[s] || ui.relImgs[s] || null;
+  }
+  function updateUploadPill() {
+    const pill = document.getElementById("stageUploadPill");
+    if (pill) pill.classList.toggle("hidden", !!activeCustomImg());
+  }
+
+  /* ==========================================================================
+     1280x720 TACTILE HANJI PAPER-CUT CANVAS ENGINE
+     ========================================================================== */
+  const cv = document.getElementById("stageCanvas");
+  const ctx = cv.getContext("2d");
+  const view = { dpr: 1, w: W, h: H, s: 1 };
+  let actors = [];
+  let hoverId = null;
+  let clickRing = null;
+  let animT = 0;
+
+  // Pre-generate fibrous Korean Hanji paper grain + mulberry fiber texture
+  const HANJI_TEX = (function () {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const g = c.getContext("2d");
+    const img = g.createImageData(256, 256);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 115 + Math.random() * 55;
+      img.data[i] = v; img.data[i + 1] = v - 3; img.data[i + 2] = v - 8; img.data[i + 3] = 28;
+    }
+    g.putImageData(img, 0, 0);
+    // Subtle mulberry fibers
+    g.strokeStyle = "rgba(255,248,232,0.14)";
+    g.lineWidth = 0.8;
+    for (let k = 0; k < 65; k++) {
+      const x = Math.random() * 256, y = Math.random() * 256, len = 8 + Math.random() * 22, ang = Math.random() * Math.PI;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.quadraticCurveTo(x + Math.cos(ang) * len * 0.5 + 3, y + Math.sin(ang) * len * 0.5 - 2, x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      g.stroke();
+    }
+    return c;
+  })();
+
+  const HANJI_PATTERN = ctx.createPattern(HANJI_TEX, "repeat");
+
+  // Offscreen cached fallback background per time slot
+  const FALLBACK_CACHE = {};
+  function getFallbackBg(slot) {
+    if (FALLBACK_CACHE[slot]) return FALLBACK_CACHE[slot];
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    paintHanjiOffice(g, slot);
+    FALLBACK_CACHE[slot] = c;
+    return c;
+  }
+
+  function rr(g, x, y, w, h, r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function withPaperShadow(g, fn, blur = 10, dy = 4, op = 0.32) {
+    g.save();
+    g.shadowColor = `rgba(20, 12, 6, ${op})`;
+    g.shadowBlur = blur;
+    g.shadowOffsetX = 0;
+    g.shadowOffsetY = dy;
+    fn();
+    g.restore();
+  }
+
+  function paintHanjiOffice(g, slot) {
+    const P = {
+      day: {
+        wall1: "#DDD2BE", wall2: "#CEC0A7", floor1: "#B69166", floor2: "#99754D",
+        sky1: "#95BBD0", sky2: "#CDE0E6", orb: "#F7E5B4", orbX: 830, orbY: 136, orbR: 38,
+        mtn: "#557184", sea1: "#497992", sea2: "#386279", wood: "#8A633E", woodD: "#68482B",
+        table: "#BC9366", tableD: "#987148", star: 0, lampGlow: 0.14
+      },
+      sunset: {
+        wall1: "#D8C5B0", wall2: "#C4AE96", floor1: "#A8805B", floor2: "#8B6544",
+        sky1: "#585978", sky2: "#DF9263", orb: "#F7BD72", orbX: 810, orbY: 168, orbR: 42,
+        mtn: "#3B374A", sea1: "#3F4E66", sea2: "#2D394E", wood: "#775133", woodD: "#583A22",
+        table: "#AE8358", tableD: "#8A623C", star: 0.35, lampGlow: 0.32
+      },
+      night: {
+        wall1: "#C7B89E", wall2: "#B3A186", floor1: "#99754E", floor2: "#7C5B39",
+        sky1: "#12243F", sky2: "#1D3859", orb: "#F2CC74", orbX: 830, orbY: 138, orbR: 42,
+        mtn: "#101B2E", sea1: "#18314E", sea2: "#102338", wood: "#69482C", woodD: "#4D331D",
+        table: "#A98157", tableD: "#86623D", star: 0.9, lampGlow: 0.48
+      }
+    }[slot] || {};
+
+    // 1. Matte beige hanji walls (left & back corner)
+    const wg = g.createLinearGradient(0, 0, 0, 410);
+    wg.addColorStop(0, P.wall1); wg.addColorStop(1, P.wall2);
+    g.fillStyle = wg;
+    g.fillRect(0, 0, W, 412);
+    // Subtle corner crease
+    g.fillStyle = "rgba(35,22,10,0.08)";
+    g.fillRect(365, 0, 3, 412);
+
+    // 2. Warm plank wood floor
+    const fg = g.createLinearGradient(0, 412, 0, H);
+    fg.addColorStop(0, P.floor1); fg.addColorStop(1, P.floor2);
+    g.fillStyle = fg;
+    g.fillRect(0, 412, W, H - 412);
+    g.fillStyle = "rgba(30,18,8,0.16)";
+    for (let y = 452; y < H; y += 46) g.fillRect(0, y, W, 1.5);
+
+    // 3. Panoramic Window (470..1205, 52..340)
+    withPaperShadow(g, () => {
+      g.fillStyle = P.wood;
+      rr(g, 462, 46, 756, 304, 6); g.fill();
+    }, 14, 6, 0.35);
+
+    g.save();
+    rr(g, 480, 64, 720, 268, 3);
+    g.clip();
+
+    // Sky
+    const sg = g.createLinearGradient(0, 64, 0, 246);
+    sg.addColorStop(0, P.sky1); sg.addColorStop(1, P.sky2);
+    g.fillStyle = sg; g.fillRect(480, 64, 720, 190);
+
+    // Paper stars (night/sunset)
+    if (P.star > 0) {
+      g.fillStyle = `rgba(250, 244, 226, ${P.star})`;
+      [[555, 118, 4.5], [680, 96, 3.2], [975, 110, 4.2], [1110, 148, 3.5]].forEach(([sx, sy, r]) => {
+        g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
+      });
+    }
+
+    // Paper clouds (day)
+    if (slot === "day") {
+      withPaperShadow(g, () => {
+        g.fillStyle = "#F4EFE2";
+        [[560, 130, 56, 18], [980, 116, 62, 20], [1120, 190, 74, 26]].forEach(([cx, cy, rx, ry]) => {
+          g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+        });
+      }, 6, 3, 0.14);
+    }
+
+    // Moon / Sun
+    withPaperShadow(g, () => {
+      g.fillStyle = P.orb;
+      g.beginPath(); g.arc(P.orbX, P.orbY, P.orbR, 0, Math.PI * 2); g.fill();
+    }, 16, 0, 0.25);
+
+    // Matte Hallasan silhouette
+    withPaperShadow(g, () => {
+      g.fillStyle = P.mtn;
+      g.beginPath();
+      g.moveTo(480, 250);
+      g.lineTo(590, 212);
+      g.quadraticCurveTo(665, 168, 735, 204);
+      g.quadraticCurveTo(815, 232, 930, 250);
+      g.closePath(); g.fill();
+    }, 8, -2, 0.25);
+
+    // Sea
+    const seaG = g.createLinearGradient(0, 248, 0, 332);
+    seaG.addColorStop(0, P.sea1); seaG.addColorStop(1, P.sea2);
+    g.fillStyle = seaG; g.fillRect(480, 248, 720, 86);
+
+    // Horizontal paper ripples
+    g.fillStyle = "rgba(246, 236, 206, 0.22)";
+    for (let i = 0; i < 9; i++) {
+      const rw = 44 + (i % 3) * 28;
+      g.fillRect(775 + (i % 2 ? -22 : 12) - rw / 2, 256 + i * 8, rw, 2.5);
+    }
+    g.restore();
+
+    // Window Sill + Single Matte Jeju Tangerine
+    withPaperShadow(g, () => {
+      g.fillStyle = P.woodD;
+      rr(g, 452, 344, 776, 16, 4); g.fill();
+    }, 8, 4, 0.34);
+    withPaperShadow(g, () => {
+      g.fillStyle = "#DB6E2A";
+      g.beginPath(); g.arc(960, 326, 22, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#48744E";
+      g.beginPath(); g.ellipse(974, 304, 14, 6, -0.35, 0, Math.PI * 2); g.fill();
+    }, 7, 3, 0.3);
+
+    // 4. Potted Tangerine Tree (Left of window)
+    withPaperShadow(g, () => {
+      g.fillStyle = "#9C5532";
+      g.beginPath(); g.moveTo(324, 386); g.lineTo(378, 386); g.lineTo(370, 444); g.lineTo(332, 444); g.closePath(); g.fill();
+      g.fillStyle = "#5B402A"; g.fillRect(347, 316, 8, 72);
+      g.fillStyle = "#3E6B47";
+      [[350, 290, 42], [322, 312, 30], [378, 312, 30]].forEach(([x, y, r]) => {
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      });
+      g.fillStyle = "#DF752E";
+      [[336, 286], [362, 278], [324, 316], [352, 314], [376, 308]].forEach(([x, y]) => {
+        g.beginPath(); g.arc(x, y, 7.5, 0, Math.PI * 2); g.fill();
+      });
+    }, 10, 4, 0.3);
+
+    // 5. Left Wooden Desk + Warm Lamp
+    withPaperShadow(g, () => {
+      g.fillStyle = P.woodD;
+      g.fillRect(78, 444, 14, 96); g.fillRect(256, 444, 14, 96);
+      g.fillStyle = P.wood;
+      rr(g, 64, 424, 220, 24, 4); g.fill();
+      // Lamp
+      g.fillStyle = "#7D6249"; g.fillRect(108, 382, 6, 42);
+      g.fillStyle = "#C9A57C";
+      g.beginPath(); g.moveTo(96, 384); g.lineTo(126, 384); g.lineTo(118, 362); g.lineTo(104, 362); g.closePath(); g.fill();
+    }, 10, 5, 0.32);
+    const lg = g.createRadialGradient(112, 396, 4, 112, 396, 110);
+    lg.addColorStop(0, `rgba(246, 206, 128, ${P.lampGlow})`);
+    lg.addColorStop(1, "rgba(246, 206, 128, 0)");
+    g.fillStyle = lg; g.beginPath(); g.arc(112, 396, 110, 0, Math.PI * 2); g.fill();
+
+    // 6. Right Low Cabinet
+    withPaperShadow(g, () => {
+      g.fillStyle = P.wood;
+      rr(g, 996, 434, 186, 78, 5); g.fill();
+      g.fillStyle = P.woodD;
+      g.fillRect(1006, 452, 166, 48);
+    }, 10, 5, 0.32);
+
+    // 7. Back Chairs + Central Round Conference Table + Front Chairs (Exact coordinates!)
+    function drawChair(cx, cy) {
+      withPaperShadow(g, () => {
+        g.fillStyle = P.wood;
+        rr(g, cx - 32, cy - 30, 64, 52, 7); g.fill();
+        g.fillStyle = P.woodD;
+        rr(g, cx - 28, cy + 12, 56, 14, 4); g.fill();
+      }, 8, 4, 0.3);
+    }
+    drawChair(SEATS[0].x, SEATS[0].y);
+    drawChair(SEATS[1].x, SEATS[1].y);
+
+    withPaperShadow(g, () => {
+      g.fillStyle = P.tableD;
+      g.beginPath(); g.ellipse(TABLE.cx, TABLE.cy + 12, TABLE.rx, TABLE.ry, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = P.table;
+      g.beginPath(); g.ellipse(TABLE.cx, TABLE.cy, TABLE.rx, TABLE.ry, 0, 0, Math.PI * 2); g.fill();
+    }, 16, 8, 0.38);
+
+    drawChair(SEATS[2].x, SEATS[2].y);
+    drawChair(SEATS[3].x, SEATS[3].y);
+    drawChair(SEATS[4].x, SEATS[4].y);
+    drawChair(SEATS[5].x, SEATS[5].y);
+
+    // 8. Composite procedural Hanji paper fiber grain across the entire room
+    g.save();
+    g.globalCompositeOperation = "overlay";
+    g.fillStyle = HANJI_PATTERN;
+    g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+
+  /* ==========================================================================
+     HANDCRAFTED HANJI / WOOL-FELT MINIATURE CHARACTERS (~76px tall)
+     ========================================================================== */
+  function syncActors() {
+    const ag = getAgenda();
+    const attIds = ag ? (ag.attendees || []) : [];
+    const existing = {};
+    actors.forEach(a => { existing[a.id] = a; });
+
+    let loungeIdx = 0;
+    actors = state.members.map((m, i) => {
+      const attIdx = attIds.indexOf(m.id);
+      const isAtt = attIdx >= 0;
+      const spot = isAtt ? SEATS[attIdx % SEATS.length] : LOUNGE_SPOTS[loungeIdx++ % LOUNGE_SPOTS.length];
+      const prev = existing[m.id];
+      return {
+        id: m.id, name: m.name, short: m.short || m.name[0], color: m.color, acc: m.acc || "collar",
+        x: prev ? prev.x : spot.x,
+        y: prev ? prev.y : spot.y,
+        tx: spot.x, ty: spot.y,
+        facing: spot.facing || "down",
+        behindTable: isAtt ? !!spot.behindTable : false,
+        seated: isAtt,
+        walking: false,
+        phase: prev ? prev.phase : i * 1.3,
+        seed: prev ? prev.seed : i * 2.1,
+        speaking: prev ? prev.speaking : false,
+        thinking: prev ? prev.thinking : false,
+        bubble: prev ? prev.bubble : null // { text, until }
+      };
+    });
+  }
+
+  function setActorStatus(id, { thinking = false, speaking = false, bubbleText = "", duration = 4.5 }) {
+    const a = actors.find(x => x.id === id);
+    if (!a) return;
+    a.thinking = thinking;
+    a.speaking = speaking;
+    a.bubble = bubbleText ? { text: bubbleText, until: animT + duration } : null;
+  }
+
+  function drawFigurine(g, a, t) {
+    const bob = a.walking ? Math.abs(Math.sin(a.phase * 2.2)) * 3.5 : Math.sin(t * 1.8 + a.seed) * 1.4;
+    const sway = a.walking ? Math.sin(a.phase * 2.2) * 0.06 : 0;
+
+    g.save();
+    g.translate(a.x, a.y);
+
+    // Clip lower body neatly behind the wooden tabletop edge when seated in Back-Left / Back-Right
+    if (a.behindTable && !a.walking) {
+      g.beginPath();
+      g.rect(-60, -110, 120, 102);
+      g.clip();
+    }
+
+    // Active speaking / thinking warm pulsing halo
+    if (a.speaking || a.thinking) {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+      g.strokeStyle = `rgba(229, 172, 83, ${0.45 + pulse * 0.4})`;
+      g.lineWidth = 2.6;
+      g.beginPath();
+      g.ellipse(0, 2, 26 + pulse * 5, 9 + pulse * 2, 0, 0, Math.PI * 2);
+      g.stroke();
+    }
+
+    // Soft grounded shadow
+    g.fillStyle = "rgba(18, 12, 8, 0.34)";
+    g.beginPath();
+    g.ellipse(0, 2, 20, 7, 0, 0, Math.PI * 2);
+    g.fill();
+
+    g.translate(0, -bob);
+    g.rotate(sway);
+
+    // Matte dyed-hanji robe/body (zero black outlines!)
+    withPaperShadow(g, () => {
+      g.fillStyle = a.color;
+      g.beginPath();
+      g.moveTo(-18, -2);
+      g.quadraticCurveTo(-20, -34, -12, -46);
+      g.lineTo(12, -46);
+      g.quadraticCurveTo(20, -34, 18, -2);
+      g.quadraticCurveTo(0, 4, -18, -2);
+      g.closePath();
+      g.fill();
+    }, 8, 3, 0.28);
+
+    // Soft inner bevel highlight + paper grain on robe
+    g.save();
+    g.globalCompositeOperation = "overlay";
+    g.fillStyle = HANJI_PATTERN;
+    g.beginPath(); g.ellipse(0, -24, 17, 22, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+
+    // Distinct handcrafted paper accessory
+    if (a.acc === "scarf") {
+      g.fillStyle = "#F2CA74";
+      rr(g, -14, -46, 28, 8, 4); g.fill();
+      rr(g, 5, -42, 7, 15, 3); g.fill();
+    } else if (a.acc === "collar") {
+      g.fillStyle = "#F6F1E7";
+      g.beginPath(); g.moveTo(-11, -46); g.lineTo(0, -37); g.lineTo(11, -46); g.closePath(); g.fill();
+    }
+
+    // Warm cream hanji round head
+    const hy = -60;
+    withPaperShadow(g, () => {
+      const hg = g.createRadialGradient(-5, hy - 5, 2, 0, hy, 18);
+      hg.addColorStop(0, "#FCF8EE");
+      hg.addColorStop(1, "#EAE0CC");
+      g.fillStyle = hg;
+      g.beginPath(); g.arc(0, hy, 17, 0, Math.PI * 2); g.fill();
+    }, 7, 3, 0.26);
+
+    // Hair cap in muted craft tone
+    g.fillStyle = "#3E342C";
+    g.beginPath();
+    g.arc(0, hy - 1, 17.2, Math.PI * 1.05, Math.PI * 1.95);
+    g.quadraticCurveTo(0, hy - 10, -17, hy - 2);
+    g.closePath(); g.fill();
+
+    // Head accessories
+    if (a.acc === "leaf") {
+      g.fillStyle = "#5B9A66";
+      g.beginPath(); g.ellipse(10, hy - 14, 7, 3.6, -0.45, 0, Math.PI * 2); g.fill();
+    } else if (a.acc === "star") {
+      g.fillStyle = "#F5D27A";
+      g.beginPath(); g.arc(-9, hy - 12, 3, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(-3, hy - 15, 2.2, 0, Math.PI * 2); g.fill();
+    } else if (a.acc === "beret") {
+      g.fillStyle = "#3A313D";
+      g.beginPath(); g.ellipse(-2, hy - 15, 16, 6.5, -0.15, 0, Math.PI * 2); g.fill();
+    }
+
+    // Face (gentle blinking warm-charcoal dot eyes + soft cheek blush + smile)
+    const dirX = a.facing === "left" ? -2.2 : a.facing === "right" ? 2.2 : 0;
+    const blink = ((t + a.seed) % 4.6) < 0.14;
+    g.fillStyle = "#2E2722";
+    if (blink) {
+      g.fillRect(-7.5 + dirX, hy + 1, 4.2, 1.4);
+      g.fillRect(3.3 + dirX, hy + 1, 4.2, 1.4);
+    } else {
+      g.beginPath(); g.arc(-5.5 + dirX, hy + 1.5, 2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(5.5 + dirX, hy + 1.5, 2, 0, Math.PI * 2); g.fill();
+    }
+
+    // Wire-thin reading glasses for 희희파워
+    if (a.acc === "glasses") {
+      g.strokeStyle = "#4A433D";
+      g.lineWidth = 1.2;
+      g.beginPath(); g.arc(-5.5 + dirX, hy + 1.5, 4.6, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(5.5 + dirX, hy + 1.5, 4.6, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.moveTo(-0.9 + dirX, hy + 1.5); g.lineTo(0.9 + dirX, hy + 1.5); g.stroke();
+    }
+
+    // Cheek blush
+    g.fillStyle = "rgba(219, 116, 80, 0.28)";
+    g.beginPath(); g.arc(-10 + dirX, hy + 5.5, 2.8, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(10 + dirX, hy + 5.5, 2.8, 0, Math.PI * 2); g.fill();
+
+    // Subtle smile
+    g.strokeStyle = "#5B4A3E";
+    g.lineWidth = 1.3;
+    g.lineCap = "round";
+    g.beginPath(); g.arc(dirX, hy + 4.5, 3.2, 0.25, Math.PI - 0.25); g.stroke();
+
+    g.restore();
+  }
+
+  function drawNameTag(g, a) {
+    const selected = ui.targetId === a.id;
+    g.save();
+    g.font = "700 12px Pretendard, sans-serif";
+    const tw = g.measureText(a.name).width;
+    const pw = tw + 18, ph = 21;
+    const bx = a.x - pw / 2, by = a.y + 8;
+
+    g.fillStyle = selected ? "#E5AC53" : "rgba(246, 241, 231, 0.92)";
+    rr(g, bx, by, pw, ph, 10.5); g.fill();
+    g.fillStyle = "#191F28";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(a.name, a.x, by + ph / 2 + 0.5);
+    g.restore();
+  }
+
+  function drawSpeechBubble(g, a, t) {
+    if (!a.bubble) return;
+    if (t > a.bubble.until && !a.thinking) { a.bubble = null; a.speaking = false; return; }
+
+    g.save();
+    g.font = "600 13px Pretendard, sans-serif";
+    const text = a.bubble.text;
+    const maxW = 210;
+    const lines = [];
+    let cur = "";
+    for (const ch of Array.from(text)) {
+      if (g.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push(cur);
+    const show = lines.slice(0, 2);
+    const lh = 18, padX = 12, padY = 9;
+    let bw = 0;
+    show.forEach(l => { bw = Math.max(bw, g.measureText(l).width); });
+    bw += padX * 2;
+    const bh = show.length * lh + padY * 2 - 2;
+    const bx = Math.max(14, Math.min(W - bw - 14, a.x - bw / 2));
+    const by = Math.max(14, a.y - 94 - bh);
+
+    withPaperShadow(g, () => {
+      g.fillStyle = "rgba(248, 244, 236, 0.96)";
+      rr(g, bx, by, bw, bh, 12); g.fill();
+    }, 12, 4, 0.3);
+
+    g.fillStyle = "#191F28";
+    g.textAlign = "left"; g.textBaseline = "top";
+    show.forEach((l, i) => g.fillText(l, bx + padX, by + padY + i * lh));
+    g.restore();
+  }
+
+  // Ambient dust / starlight particles
+  const MOTES = Array.from({ length: 18 }, () => ({
+    x: Math.random() * W, y: 80 + Math.random() * 540,
+    r: 1.2 + Math.random() * 1.8, ph: Math.random() * 6.28
+  }));
+
+  function resizeCanvas() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    view.dpr = dpr; view.w = r.width; view.h = r.height;
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    view.s = Math.min(cv.width / W, cv.height / H);
+  }
+
+  let lastMs = 0;
+  function frame(ms) {
+    const t = ms / 1000;
+    const dt = lastMs ? Math.min(0.05, t - lastMs) : 0.016;
+    lastMs = t;
+    animT = t;
+
+    if (!document.hidden && !ui.stageCollapsed) {
+      // Update actor walking
+      actors.forEach(a => {
+        const dx = a.tx - a.x, dy = a.ty - a.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 2) {
+          a.walking = true;
+          const step = Math.min(dist, 190 * dt);
+          a.x += (dx / dist) * step;
+          a.y += (dy / dist) * step;
+          a.facing = Math.abs(dx) > 4 ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+          a.phase += dt * 7.5;
+        } else {
+          a.walking = false;
+        }
+      });
+      if (clickRing) { clickRing.life -= dt; if (clickRing.life <= 0) clickRing = null; }
+
+      // Draw
+      ctx.setTransform(view.s, 0, 0, view.s, 0, 0);
+      const customImg = activeCustomImg();
+      if (customImg) {
+        // Cover-fit custom 16:9 photo cleanly
+        const ir = customImg.width / customImg.height;
+        const cr = W / H;
+        let dw = W, dh = H, dx = 0, dy = 0;
+        if (ir > cr) { dw = H * ir; dx = (W - dw) / 2; }
+        else { dh = W / ir; dy = (H - dh) / 2; }
+        ctx.drawImage(customImg, dx, dy, dw, dh);
+      } else {
+        ctx.drawImage(getFallbackBg(getSlot()), 0, 0);
+      }
+
+      // Subtle ambient particles
+      const slot = getSlot();
+      const pCol = slot === "day" ? "255,248,225" : slot === "sunset" ? "246,190,120" : "244,218,152";
+      MOTES.forEach(m => {
+        const yy = m.y + Math.sin(t * 0.6 + m.ph) * 8;
+        ctx.fillStyle = `rgba(${pCol}, ${(0.08 + 0.06 * Math.sin(t + m.ph)).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(m.x, yy, m.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Click ripple on floor
+      if (clickRing) {
+        const p = 1 - clickRing.life / 0.7;
+        ctx.strokeStyle = `rgba(229, 172, 83, ${(1 - p) * 0.65})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(clickRing.x, clickRing.y, 12 + p * 26, (12 + p * 26) * 0.36, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Depth-sorted figurines
+      const sorted = actors.slice().sort((a, b) => a.y - b.y);
+      sorted.forEach(a => drawFigurine(ctx, a, t));
+      sorted.forEach(a => drawNameTag(ctx, a));
+      sorted.forEach(a => drawSpeechBubble(ctx, a, t));
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Canvas interactions: click character to select/open role; click floor to stroll
+  function toCanvasPt(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  }
+  function hitActor(x, y) {
+    let hit = null;
+    actors.forEach(a => {
+      if (Math.abs(x - a.x) <= 28 && y >= a.y - 84 && y <= a.y + 18) {
+        if (!hit || a.y > hit.y) hit = a;
+      }
+    });
+    return hit;
+  }
+
+  cv.addEventListener("pointermove", e => {
+    const p = toCanvasPt(e);
+    const h = hitActor(p.x, p.y);
+    hoverId = h ? h.id : null;
+    cv.classList.toggle("pointing", !!h);
+  });
+
+  cv.addEventListener("click", e => {
+    const p = toCanvasPt(e);
+    const h = hitActor(p.x, p.y);
+    if (h) {
+      if (ui.targetId === h.id) {
+        renderMembersSheet();
+        openOverlay("drawerMembers");
+      } else {
+        ui.targetId = h.id;
+        renderCmdPills();
+        showToast(`${h.name} 비서를 지목했어요 (다시 누르면 역할 설정)`);
+      }
+      return;
+    }
+    if (p.y < 410) return;
+    const target = actors.find(a => a.id === ui.targetId) || actors[0];
+    if (!target) return;
+    target.tx = Math.max(80, Math.min(W - 80, p.x));
+    target.ty = Math.max(425, Math.min(H - 45, p.y));
+    target.behindTable = false;
+    clickRing = { x: target.tx, y: target.ty, life: 0.7 };
+  });
+
+  // Drag & Drop image directly onto stage
+  const stageBox = document.getElementById("stageBox");
+  ["dragenter", "dragover"].forEach(ev => stageBox.addEventListener(ev, e => { e.preventDefault(); stageBox.classList.add("drag-over"); }));
+  ["dragleave", "drop"].forEach(ev => stageBox.addEventListener(ev, () => stageBox.classList.remove("drag-over")));
+  stageBox.addEventListener("drop", async e => {
+    e.preventDefault();
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    const slot = getSlot();
+    await saveBgBlob(slot, file);
+    ui.bgImgs[slot] = await blobToImg(file);
+    updateUploadPill();
+    showToast("한지 배경 이미지를 적용했어요");
+  });
+
+  /* ==========================================================================
+     RENDERING LAYER 1, 2, 3
+     ========================================================================== */
+  function renderHeader() {
+    const ag = getAgenda();
+    const dot = document.getElementById("hdrDot");
+    dot.className = "st-dot" + (ag && ag.status !== "active" ? " " + ag.status : "");
+    document.getElementById("hdrTitle").textContent = ag ? ag.title : "안건 없음";
+    const att = ag ? (ag.attendees || []).map(getMember).filter(Boolean) : [];
+    document.getElementById("hdrStack").innerHTML = att.slice(0, 4).map(m => `<span style="background:${m.color}"></span>`).join("");
+    document.getElementById("hdrCount").textContent = `참석 ${att.length}명`;
+  }
+
+  function renderLog() {
+    const ag = getAgenda();
+    const sumMount = document.getElementById("summaryMount");
+    const stream = document.getElementById("logStream");
+    if (!ag) { sumMount.innerHTML = ""; stream.innerHTML = `<div class="empty-log">새 안건을 열어 회의를 시작해 보세요.</div>`; return; }
+
+    sumMount.innerHTML = ag.summary
+      ? `<div class="summary-acc" id="sumAcc">
+           <button type="button" class="summary-acc-head" id="btnSumAcc"><span>📌 요약 메모리</span><span>펼치기 ▾</span></button>
+           <div class="summary-acc-body">${esc(ag.summary)}</div>
+         </div>`
+      : "";
+
+    if (!ag.messages || !ag.messages.length) {
+      stream.innerHTML = `<div class="empty-log">아직 회의록이 없습니다. 아래 입력창에서 비서들에게 지시를 내려보세요.</div>`;
+      return;
+    }
+
+    stream.innerHTML = ag.messages.map(m => {
+      const cls = m.senderId === "director" ? " director" : m.senderId === "system" ? " system" : "";
+      return `
+        <article class="msg-item${cls}">
+          <div class="msg-top">
+            <div class="msg-who">
+              <span class="msg-dot" style="background:${m.color || "#E5AC53"}"></span>
+              <span class="msg-name">${esc(m.senderName)}</span>
+              ${m.mission ? `<span class="msg-mission">· ${esc(m.mission)}</span>` : ""}
+            </div>
+            <div class="msg-meta">
+              ${m.caption ? `<span>${esc(m.caption)}</span>` : ""}
+              <span>${esc(m.time || "")}</span>
+              <button type="button" class="msg-copy" data-copy-msg="${m.id}">복사</button>
+            </div>
+          </div>
+          <div class="msg-body">${fmtMd(m.content)}</div>
+          ${m.error ? `<div class="msg-err">${esc(m.error)}</div>` : ""}
+        </article>`;
+    }).join("");
+  }
+
+  function renderCmdPills() {
+    const ag = getAgenda();
+    const att = ag ? (ag.attendees || []).map(getMember).filter(Boolean) : [];
+    if (ui.targetId !== "ALL" && !att.some(m => m.id === ui.targetId)) ui.targetId = "ALL";
+
+    const dot = document.getElementById("targetDot");
+    const lbl = document.getElementById("targetLabel");
+    if (ui.targetId === "ALL") {
+      dot.style.background = "var(--gold)";
+      lbl.textContent = "참석자 전원";
+    } else {
+      const m = getMember(ui.targetId);
+      dot.style.background = m ? m.color : "var(--gold)";
+      lbl.textContent = m ? m.name : "참석자 전원";
+    }
+    const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
+    document.getElementById("modeLabel").textContent = md.label;
+
+    document.getElementById("popTarget").innerHTML = `
+      <button type="button" class="pop-opt ${ui.targetId === "ALL" ? "active" : ""}" data-set-t="ALL">
+        <span class="pop-left"><span class="msg-dot" style="background:var(--gold)"></span>참석자 전원</span>
+      </button>
+      ${att.map(m => `
+        <button type="button" class="pop-opt ${ui.targetId === m.id ? "active" : ""}" data-set-t="${m.id}">
+          <span class="pop-left"><span class="msg-dot" style="background:${m.color}"></span>${esc(m.name)}</span>
+        </button>`).join("")}`;
+
+    document.getElementById("popMode").innerHTML = MODES.map(x => `
+      <button type="button" class="pop-opt ${ui.modeId === x.id ? "active" : ""}" data-set-m="${x.id}">
+        <span>${x.label}</span>
+      </button>`).join("");
+  }
+
+  function renderAgendaDrawer() {
+    document.querySelectorAll("#agStatusTabs .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.st === ui.agTab));
+    const list = state.agendas.filter(a => a.status === ui.agTab);
+    document.getElementById("agListMount").innerHTML = list.length
+      ? list.map(a => `
+          <button type="button" class="ag-item ${a.id === state.activeAgendaId ? "active" : ""}" data-sel-ag="${a.id}">
+            <span class="ag-item-t">${esc(a.title)}</span>
+            <span class="ag-item-m"><span>참석 ${(a.attendees || []).length}명</span><span>·</span><span>${esc(a.updatedAt || "")}</span></span>
+          </button>`).join("")
+      : `<div style="text-align:center;padding:24px;font-size:12.5px;color:var(--ink-3);">해당 상태의 안건이 없습니다.</div>`;
+
+    const ag = getAgenda();
+    if (!ag) { document.getElementById("agFootMount").innerHTML = ""; return; }
+    document.getElementById("agFootMount").innerHTML = `
+      <div class="row-gap">
+        <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnCompress">🗜️ 중간 요약 압축</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnExportMd">⬇️ 마크다운(.md)</button>
+      </div>
+      <div class="row-gap">
+        ${ag.status === "active"
+          ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-ag-st="paused">보류</button>
+             <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-ag-st="archived">✅ 종결 & 아카이브</button>`
+          : `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-ag-st="active">진행 재개</button>`}
+        <button type="button" class="btn btn-danger btn-sm" id="btnDelAgenda">삭제</button>
+      </div>`;
+  }
+
+  function renderMembersSheet() {
+    const ag = getAgenda();
+    const attIds = ag ? (ag.attendees || []) : [];
+    const missions = (ag && ag.missions) || {};
+    const groupHtml = (title, list) => !list.length ? "" : `<div class="grp-label">${title}</div>` + list.map(m => {
+      const on = attIds.includes(m.id);
+      return `
+        <div class="mem-card">
+          <div class="mem-top">
+            <div class="mem-who">
+              <div class="mem-av" style="background:${m.color}">${esc(m.short || m.name[0])}</div>
+              <div style="min-width:0;">
+                <div class="mem-nm">${esc(m.name)}</div>
+                <div class="mem-sub">${m.execMode === "manual" ? "수동 브릿지 (0원)" : getModelMeta(getActiveModelId(m)).label}</div>
+              </div>
+            </div>
+            <div class="row-gap">
+              ${m.execMode === "manual" ? `<button type="button" class="btn btn-soft btn-sm" data-open-bridge="${m.id}">📋 복붙 입력</button>` : ""}
+              <button type="button" class="switch ${on ? "on" : ""}" data-tog-att="${m.id}" aria-label="${esc(m.name)} 소집"></button>
+            </div>
+          </div>
+          ${on ? `
+            <div class="field">
+              <label>이번 안건 역할</label>
+              <input type="text" class="input" data-ed-mis="${m.id}" value="${esc(missions[m.id] || "")}" placeholder="이번 안건에서 맡길 역할을 적어 주세요" />
+            </div>` : ""}
+        </div>`;
+    }).join("");
+
+    document.getElementById("membersBody").innerHTML =
+      groupHtml("피클 그룹 (수동 브릿지)", state.members.filter(m => m.group === "pickle")) +
+      groupHtml("외부 AI 그룹 (OpenRouter API)", state.members.filter(m => m.group !== "pickle"));
+  }
+
+  function renderSettings() {
+    document.querySelectorAll("#tierSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === state.tier));
+    const apiMems = state.members.filter(m => m.execMode === "api");
+    document.getElementById("tierPreview").innerHTML = apiMems.map(m => {
+      const mid = getActiveModelId(m);
+      const meta = getModelMeta(mid);
+      const inK = Math.round(meta.inP * KRW_RATE);
+      const outK = Math.round(meta.outP * KRW_RATE);
+      return `<div class="preview-row"><span>${esc(m.name)}</span><code>${esc(mid)} ($${meta.inP}/$${meta.outP})</code></div>`;
+    }).join("");
+
+    const cBox = document.getElementById("customModelsBox");
+    if (state.tier === "custom") {
+      cBox.style.display = "flex";
+      cBox.innerHTML = apiMems.map(m => `
+        <div class="field">
+          <label>${esc(m.name)} 모델 ID</label>
+          <input type="text" class="input" data-cus-mod="${m.id}" value="${esc(m.customModel || "")}" placeholder="google/gemini-3.8-flash" />
+        </div>`).join("");
+    } else {
+      cBox.style.display = "none";
+    }
+
+    document.getElementById("inApiKey").value = state.apiKey || "";
+    const badge = document.getElementById("apiBadge");
+    badge.textContent = state.apiKey ? "연결됨" : "미설정 (데모 모드)";
+    badge.style.color = state.apiKey ? "var(--green)" : "var(--ink-3)";
+    document.getElementById("swWebSearch").classList.toggle("on", !!state.webSearch);
+    document.getElementById("spendKrw").textContent = `${Math.round(state.spendKrw || 0).toLocaleString()}원`;
+
+    document.querySelectorAll("#timeSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.time === state.timeMode));
+
+    const slots = [{ id: "day", l: "낮" }, { id: "sunset", l: "노을" }, { id: "night", l: "밤" }];
+    document.getElementById("bgGrid").innerHTML = slots.map(s => {
+      const img = ui.bgImgs[s.id];
+      return `
+        <div class="bg-card">
+          <div style="font-size:12px;font-weight:700;">${s.l} 배경</div>
+          <div class="bg-thumb">${img ? `<img src="${img._url}" alt="${s.l}" />` : "기본 한지"}</div>
+          <div class="row-gap">
+            <label class="btn btn-soft btn-sm" style="flex:1;cursor:pointer;">업로드<input type="file" accept="image/*" data-up-bg="${s.id}" hidden /></label>
+            ${img ? `<button type="button" class="btn btn-danger btn-sm" data-del-bg="${s.id}">삭제</button>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    document.getElementById("inGlobalCtx").value = state.globalCtx || "";
+    fbRenderSettings();
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderLog();
+    renderCmdPills();
+    syncActors();
+    updateUploadPill();
+  }
+
+  /* ==========================================================================
+     ORCHESTRATION (OPENROUTER API + DEMO MODE + MANUAL BRIDGE)
+     ========================================================================== */
+  function buildPrompt(ag, m, directive, md) {
+    const mis = (ag.missions && ag.missions[m.id]) || "";
+    const recent = (ag.messages || []).slice(-8).map(x => `[${x.senderName}] ${x.content}`).join("\n");
+    return [
+      `# 안건: ${ag.title}`,
+      ag.context ? `배경: ${ag.context}` : "",
+      state.globalCtx ? `사용자 배경지식: ${state.globalCtx}` : "",
+      ag.summary ? `요약 메모리: ${ag.summary}` : "",
+      mis ? `이번 안건 당신의 역할: ${mis}` : "",
+      recent ? `\n# 최근 회의록\n${recent}` : "",
+      `\n# 지휘자 지시 (${md.label})\n${directive}`
+    ].filter(Boolean).join("\n");
+  }
+
+  async function callApi(m, ag, directive, md) {
+    const baseModel = getActiveModelId(m);
+    const modelId = baseModel + (state.webSearch ? ":online" : "");
+    const mis = (ag.missions && ag.missions[m.id]) || "";
+    const sys = [
+      `당신은 제주 AI 비서실의 '${m.name}' 비서입니다.`,
+      m.basePrompt || "",
+      mis ? `이번 안건 역할: ${mis}` : "",
+      "한국어로 간결하고 실용적으로 3~5문장 내외로 답변하세요."
+    ].filter(Boolean).join("\n");
+
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + state.apiKey,
+        "Content-Type": "application/json",
+        "HTTP-Referer": location.href,
+        "X-Title": "Jeju AI Office"
+      },
+      body: JSON.stringify({
+        model: modelId,
+        messages: [
+          { role: "system", content: sys },
+          { role: "user", content: buildPrompt(ag, m, directive, md) }
+        ]
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
+    const content = data.choices?.[0]?.message?.content;
+    if (!content) throw new Error("빈 응답이 반환되었습니다.");
+
+    const meta = getModelMeta(baseModel);
+    const inTok = data.usage?.prompt_tokens || 600;
+    const outTok = data.usage?.completion_tokens || 250;
+    const usd = (inTok / 1e6) * meta.inP + (outTok / 1e6) * meta.outP + (state.webSearch ? 0.02 : 0);
+    const krw = Math.max(1, Math.round(usd * KRW_RATE));
+    return { content, caption: `${meta.label} · ${krw}원`, krw };
+  }
+
+  async function runDemo(m, ag, directive, md) {
+    const isFlag = state.tier === "flagship";
+    await new Promise(r => setTimeout(r, isFlag ? 850 : 500));
+    const meta = getModelMeta(getActiveModelId(m));
+    const mis = (ag.missions && ag.missions[m.id]) || m.basePrompt;
+    const content = isFlag
+      ? `**${md.label} (주력 실무급 체험)**\n- **핵심 판단:** '${ag.title}' 안건에서 "${directive.slice(0, 26)}" 방향은 실행 부담을 줄이는 쪽이 유리합니다.\n- **구체 제안:** ${mis.slice(0, 36)} 관점에서 1순위 기준을 먼저 확정하고 예외 대안을 함께 두세요.`
+      : `**${md.label}:** '${ag.title}' 기준으로 가장 가볍게 실행할 수 있는 1차안부터 시작해 보세요. (${mis.slice(0, 28)})`;
+    const krw = isFlag ? 42 : 7;
+    return { content, caption: `${meta.label} · ${krw}원 (체험)`, krw };
+  }
+
+  function openBridgeSheet(memberId, customPrompt) {
+    const ag = getAgenda(), m = getMember(memberId);
+    if (!ag || !m) return;
+    ui.bridgeMemberId = memberId;
+    const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
+    const dir = document.getElementById("cmdInput").value.trim() || md.prompt;
+    document.getElementById("bridgeTitle").textContent = `${m.name} · 수동 브릿지`;
+    document.getElementById("bridgePromptBox").value = customPrompt || buildPrompt(ag, m, dir, md);
+    document.getElementById("bridgeReplyBox").value = "";
+    openOverlay("modalBridge");
+  }
+
+  async function handleSend() {
+    if (ui.busy) return;
+    const ag = getAgenda();
+    if (!ag) return;
+
+    const inp = document.getElementById("cmdInput");
+    const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
+    const directive = inp.value.trim() || md.prompt;
+    const att = (ag.attendees || []).map(getMember).filter(Boolean);
+    const targets = ui.targetId === "ALL" ? att : [getMember(ui.targetId)].filter(Boolean);
+    if (!targets.length) { showToast("먼저 참석자를 소집해 주세요"); return; }
+
+    // If single manual-mode target selected, open clean Manual Bridge sheet directly
+    if (targets.length === 1 && targets[0].execMode === "manual") {
+      openBridgeSheet(targets[0].id, buildPrompt(ag, targets[0], directive, md));
+      return;
+    }
+
+    ag.messages.push({
+      id: uid("m"), senderId: "director", senderName: "지휘자", color: "#E5AC53",
+      mission: `${ui.targetId === "ALL" ? "참석자 전원" : targets[0].name} · ${md.label}`,
+      caption: "", time: nowTime(), content: directive
+    });
+    ag.updatedAt = new Date().toISOString().slice(0, 10);
+    inp.value = ""; inp.style.height = "auto";
+    saveState(); renderLog();
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+
+    ui.busy = true;
+    document.getElementById("btnSend").disabled = true;
+
+    let firstManual = null;
+    for (const m of targets) {
+      if (m.execMode === "manual") { if (!firstManual) firstManual = m; continue; }
+      setActorStatus(m.id, { thinking: true, bubbleText: "생각 정리 중..." });
+      try {
+        const res = state.apiKey ? await callApi(m, ag, directive, md) : await runDemo(m, ag, directive, md);
+        state.spendKrw = (state.spendKrw || 0) + res.krw;
+        ag.messages.push({
+          id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
+          mission: (ag.missions && ag.missions[m.id]) || "",
+          caption: res.caption, time: nowTime(), content: res.content
+        });
+        saveState(); renderLog();
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        const shortLine = res.content.replace(/\*\*/g, "").replace(/\n+/g, " ").slice(0, 42) + "…";
+        setActorStatus(m.id, { speaking: true, bubbleText: shortLine, duration: 4.5 });
+        await new Promise(r => setTimeout(r, 1500));
+      } catch (err) {
+        ag.messages.push({
+          id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
+          caption: "오류", time: nowTime(), content: "응답을 가져오지 못했습니다.", error: err.message
+        });
+        saveState(); renderLog();
+        setActorStatus(m.id, { thinking: false, speaking: false });
+      }
+    }
+
+    ui.busy = false;
+    document.getElementById("btnSend").disabled = false;
+    if (firstManual) openBridgeSheet(firstManual.id, buildPrompt(ag, firstManual, directive, md));
+  }
+
+  /* ==========================================================================
+     OVERLAYS & EVENT WIRING
+     ========================================================================== */
+  function closeAll() {
+    document.getElementById("scrim").classList.remove("open");
+    document.querySelectorAll(".drawer, .modal").forEach(el => { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); });
+    document.querySelectorAll(".popover").forEach(p => p.classList.remove("open"));
+  }
+  function openOverlay(id) {
+    closeAll();
+    document.getElementById("scrim").classList.add("open");
+    const el = document.getElementById(id);
+    if (el) { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); }
+  }
+
+  document.getElementById("scrim").addEventListener("click", closeAll);
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+  document.getElementById("btnOpenAgenda").addEventListener("click", () => {
+    const ag = getAgenda();
+    ui.agTab = ag ? ag.status : "active";
+    renderAgendaDrawer();
+    openOverlay("drawerAgenda");
+  });
+  document.getElementById("btnOpenMembers").addEventListener("click", () => { renderMembersSheet(); openOverlay("drawerMembers"); });
+  document.getElementById("btnOpenSettings").addEventListener("click", () => { renderSettings(); openOverlay("modalSettings"); });
+
+  document.getElementById("btnToggleStage").addEventListener("click", () => {
+    ui.stageCollapsed = !ui.stageCollapsed;
+    document.getElementById("stageCollapsible").classList.toggle("collapsed", ui.stageCollapsed);
+    const toggleBtn = document.getElementById("btnToggleStage");
+    toggleBtn.textContent = ui.stageCollapsed ? "▼ 무대 펼치기" : "▲ 무대 접기";
+    // 접기/펼치기 전환(0.4s) 후 버튼이 상단 고정 헤더에 가려지지 않도록 위치 보정
+    const keepToggleVisible = () => {
+      const hdr = document.querySelector(".top-header");
+      const limit = (hdr ? hdr.getBoundingClientRect().height : 0) + 8;
+      const top = document.getElementById("btnToggleStage").getBoundingClientRect().top;
+      if (top < limit) window.scrollBy(0, top - limit);
+    };
+    keepToggleVisible();
+    setTimeout(keepToggleVisible, 460);
+  });
+
+  document.getElementById("inQuickBg").addEventListener("change", async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const slot = getSlot();
+    await saveBgBlob(slot, f);
+    ui.bgImgs[slot] = await blobToImg(f);
+    updateUploadPill();
+    showToast("한지 배경 이미지를 적용했어요");
+  });
+
+  document.getElementById("summaryMount").addEventListener("click", e => {
+    if (e.target.closest("#btnSumAcc")) document.getElementById("sumAcc").classList.toggle("open");
+  });
+
+  document.getElementById("logStream").addEventListener("click", e => {
+    const b = e.target.closest("[data-copy-msg]");
+    if (!b) return;
+    const ag = getAgenda();
+    const m = ag && ag.messages.find(x => x.id === b.dataset.copyMsg);
+    if (m) copyText(m.content);
+  });
+
+  // Command bar popovers
+  document.getElementById("btnTargetPill").addEventListener("click", e => {
+    e.stopPropagation();
+    const p = document.getElementById("popTarget");
+    const open = p.classList.contains("open");
+    document.querySelectorAll(".popover").forEach(x => x.classList.remove("open"));
+    if (!open) p.classList.add("open");
+  });
+  document.getElementById("btnModePill").addEventListener("click", e => {
+    e.stopPropagation();
+    const p = document.getElementById("popMode");
+    const open = p.classList.contains("open");
+    document.querySelectorAll(".popover").forEach(x => x.classList.remove("open"));
+    if (!open) p.classList.add("open");
+  });
+  document.getElementById("popTarget").addEventListener("click", e => {
+    const o = e.target.closest("[data-set-t]");
+    if (!o) return;
+    ui.targetId = o.dataset.setT;
+    document.querySelectorAll(".popover").forEach(x => x.classList.remove("open"));
+    renderCmdPills();
+  });
+  document.getElementById("popMode").addEventListener("click", e => {
+    const o = e.target.closest("[data-set-m]");
+    if (!o) return;
+    ui.modeId = o.dataset.setM;
+    document.querySelectorAll(".popover").forEach(x => x.classList.remove("open"));
+    renderCmdPills();
+  });
+  document.addEventListener("click", () => document.querySelectorAll(".popover").forEach(x => x.classList.remove("open")));
+
+  const cmdInput = document.getElementById("cmdInput");
+  cmdInput.addEventListener("input", () => { cmdInput.style.height = "auto"; cmdInput.style.height = Math.min(cmdInput.scrollHeight, 128) + "px"; });
+  cmdInput.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+  document.getElementById("btnSend").addEventListener("click", handleSend);
+
+  // Manual Bridge Modal
+  document.getElementById("btnCopyBridgePrompt").addEventListener("click", () => copyText(document.getElementById("bridgePromptBox").value));
+  document.getElementById("btnSubmitBridge").addEventListener("click", () => {
+    const ag = getAgenda(), m = getMember(ui.bridgeMemberId);
+    const txt = document.getElementById("bridgeReplyBox").value.trim();
+    if (!ag || !m || !txt) { showToast("답변 내용을 붙여넣어 주세요"); return; }
+    ag.messages.push({
+      id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
+      mission: (ag.missions && ag.missions[m.id]) || "",
+      caption: "수동 브릿지 · 0원", time: nowTime(), content: txt
+    });
+    ag.updatedAt = new Date().toISOString().slice(0, 10);
+    saveState(); renderLog(); closeAll();
+    setActorStatus(m.id, { speaking: true, bubbleText: txt.slice(0, 40) + "…", duration: 4.5 });
+    showToast(`${m.name}의 답변을 기록했어요`);
+  });
+
+  // Agenda Drawer
+  document.getElementById("agStatusTabs").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn");
+    if (!b) return;
+    ui.agTab = b.dataset.st;
+    renderAgendaDrawer();
+  });
+  document.getElementById("agListMount").addEventListener("click", e => {
+    const it = e.target.closest("[data-sel-ag]");
+    if (!it) return;
+    state.activeAgendaId = it.dataset.selAg;
+    saveState(); renderAll(); closeAll();
+  });
+  document.getElementById("agFootMount").addEventListener("click", e => {
+    const ag = getAgenda();
+    if (!ag) return;
+    if (e.target.id === "btnCompress") {
+      if (!ag.messages.length) { showToast("요약할 대화가 없어요"); return; }
+      ag.summary = ag.messages.slice(-6).map(m => `- ${m.senderName}: ${m.content.replace(/\n+/g, " ").slice(0, 68)}`).join("\n");
+      saveState(); renderLog(); closeAll();
+      showToast("중간 요약을 압축했어요");
+      return;
+    }
+    if (e.target.id === "btnExportMd") {
+      const md = [`# ${ag.title}`, ag.context ? `\n> ${ag.context}\n` : "", ag.summary ? `## 요약 메모리\n${ag.summary}\n` : "", "## 회의록", ...ag.messages.map(m => `\n### ${m.senderName} (${m.time})\n${m.content}`)].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+      a.download = `${ag.title.replace(/[^\w가-힣-]+/g, "_")}.md`;
+      a.click();
+      showToast("마크다운(.md) 파일을 저장했어요");
+      return;
+    }
+    if (e.target.id === "btnDelAgenda") {
+      const btn = e.target;
+      if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "한 번 더 누르면 삭제"; setTimeout(() => { delete btn.dataset.armed; btn.textContent = "삭제"; }, 2500); return; }
+      state.agendas = state.agendas.filter(x => x.id !== ag.id);
+      state.activeAgendaId = state.agendas[0]?.id || null;
+      saveState(); renderAll(); renderAgendaDrawer();
+      showToast("안건을 삭제했어요");
+      return;
+    }
+    const stB = e.target.closest("[data-ag-st]");
+    if (stB) {
+      ag.status = stB.dataset.agSt;
+      if (ag.status === "archived") {
+        ag.messages.push({ id: uid("m"), senderId: "system", senderName: "안건 종결", color: "#69B58C", caption: "아카이브", time: nowTime(), content: "안건을 완료 아카이브로 보관했습니다." });
+      }
+      ui.agTab = ag.status;
+      saveState(); renderAll(); renderAgendaDrawer();
+      showToast(ag.status === "archived" ? "완료 아카이브로 보냈어요" : "안건 상태를 변경했어요");
+    }
+  });
+
+  // New Agenda Modal
+  function renderNewAgMissions() {
+    const ids = Array.from(document.querySelectorAll("#newAgMemGrid input:checked")).map(i => i.value);
+    document.getElementById("newAgMissionsBox").innerHTML = ids.map(id => {
+      const m = getMember(id);
+      return `<div class="field"><label>${esc(m.name)} 역할 (선택)</label><input type="text" class="input" data-new-mis="${id}" placeholder="예: 자료 조사 / 리스크 검토" /></div>`;
+    }).join("");
+  }
+  document.getElementById("btnOpenNewAgenda").addEventListener("click", () => {
+    document.getElementById("inNewAgTitle").value = "";
+    document.getElementById("inNewAgCtx").value = "";
+    document.getElementById("newAgMemGrid").innerHTML = state.members.map((m, i) => `
+      <label class="chk-pill"><input type="checkbox" value="${m.id}" ${i < 3 ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
+    renderNewAgMissions();
+    openOverlay("modalNewAgenda");
+  });
+  document.getElementById("newAgMemGrid").addEventListener("change", renderNewAgMissions);
+  document.querySelectorAll("[data-quick-pick]").forEach(b => b.addEventListener("click", () => {
+    const mode = b.dataset.quickPick;
+    document.querySelectorAll("#newAgMemGrid input").forEach(inp => {
+      const m = getMember(inp.value);
+      inp.checked = mode === "all" || (mode === "pickle" && m.group === "pickle") || (mode === "external" && m.group !== "pickle");
+    });
+    renderNewAgMissions();
+  }));
+  document.getElementById("btnCreateAgenda").addEventListener("click", () => {
+    const title = document.getElementById("inNewAgTitle").value.trim();
+    if (!title) { showToast("안건 제목을 입력해 주세요"); return; }
+    const attendees = Array.from(document.querySelectorAll("#newAgMemGrid input:checked")).map(i => i.value);
+    const missions = {};
+    document.querySelectorAll("[data-new-mis]").forEach(i => { if (i.value.trim()) missions[i.dataset.newMis] = i.value.trim(); });
+    const ag = { id: uid("ag"), title, context: document.getElementById("inNewAgCtx").value.trim(), status: "active", updatedAt: new Date().toISOString().slice(0, 10), attendees, missions, summary: "", messages: [] };
+    state.agendas.unshift(ag);
+    state.activeAgendaId = ag.id;
+    ui.agTab = "active";
+    saveState(); renderAll(); closeAll();
+    showToast("새 안건을 열었어요");
+  });
+
+  // Attendee & Role Sheet
+  document.getElementById("membersBody").addEventListener("click", e => {
+    const sw = e.target.closest("[data-tog-att]");
+    if (sw) {
+      const ag = getAgenda(); if (!ag) return;
+      const id = sw.dataset.togAtt;
+      const idx = ag.attendees.indexOf(id);
+      if (idx >= 0) ag.attendees.splice(idx, 1); else ag.attendees.push(id);
+      saveState(); renderMembersSheet(); renderHeader(); renderCmdPills(); syncActors();
+      return;
+    }
+    const br = e.target.closest("[data-open-bridge]");
+    if (br) openBridgeSheet(br.dataset.openBridge);
+  });
+  document.getElementById("membersBody").addEventListener("input", e => {
+    const ag = getAgenda();
+    if (e.target.dataset.edMis && ag) {
+      if (!ag.missions) ag.missions = {};
+      ag.missions[e.target.dataset.edMis] = e.target.value;
+      saveState();
+    }
+  });
+  document.getElementById("btnOpenNewMember").addEventListener("click", () => {
+    document.getElementById("inNewMemName").value = "";
+    document.getElementById("inNewMemRole").value = "";
+    openOverlay("modalNewMember");
+  });
+  document.getElementById("btnCreateMember").addEventListener("click", () => {
+    const name = document.getElementById("inNewMemName").value.trim();
+    if (!name) { showToast("비서 이름을 입력해 주세요"); return; }
+    const group = document.getElementById("inNewMemGroup").value;
+    const cols = ["#D9A648", "#5B9AB5", "#DB743B", "#699E7B", "#8E7AB8", "#C9788A"];
+    const accs = ["scarf", "glasses", "leaf", "star", "collar", "beret"];
+    state.members.push({
+      id: uid("mem"), name, short: Array.from(name)[0], group,
+      color: cols[state.members.length % cols.length], acc: accs[state.members.length % accs.length],
+      execMode: group === "pickle" ? "manual" : "api", customModel: "google/gemini-3.8-flash",
+      basePrompt: document.getElementById("inNewMemRole").value.trim() || "안건 논의를 돕는 비서."
+    });
+    saveState(); renderAll(); renderMembersSheet(); openOverlay("drawerMembers");
+    showToast(`${name} 비서를 영입했어요`);
+  });
+
+  // Settings Modal
+  document.getElementById("tierSeg").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn"); if (!b) return;
+    state.tier = b.dataset.tier; saveState(); renderSettings();
+  });
+  document.getElementById("customModelsBox").addEventListener("input", e => {
+    if (e.target.dataset.cusMod) {
+      const m = getMember(e.target.dataset.cusMod);
+      if (m) { m.customModel = e.target.value.trim(); saveState(); }
+    }
+  });
+  document.getElementById("btnSaveApi").addEventListener("click", () => {
+    state.apiKey = document.getElementById("inApiKey").value.trim();
+    saveState(); renderSettings();
+    showToast(state.apiKey ? "OpenRouter API 키를 저장했어요" : "API 키를 비웠습니다 (데모 모드)");
+  });
+  document.getElementById("swWebSearch").addEventListener("click", () => {
+    state.webSearch = !state.webSearch; saveState(); renderSettings();
+  });
+  document.getElementById("btnResetSpend").addEventListener("click", () => {
+    state.spendKrw = 0; saveState(); renderSettings(); showToast("사용 금액을 초기화했어요");
+  });
+  document.getElementById("timeSeg").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn"); if (!b) return;
+    state.timeMode = b.dataset.time; saveState(); renderSettings(); updateUploadPill();
+  });
+  document.getElementById("bgGrid").addEventListener("change", async e => {
+    const slot = e.target.dataset.upBg, f = e.target.files?.[0];
+    if (!slot || !f) return;
+    await saveBgBlob(slot, f);
+    ui.bgImgs[slot] = await blobToImg(f);
+    renderSettings(); updateUploadPill();
+    showToast("한지 배경 이미지를 저장했어요");
+  });
+  document.getElementById("bgGrid").addEventListener("click", async e => {
+    const b = e.target.closest("[data-del-bg]"); if (!b) return;
+    const slot = b.dataset.delBg;
+    await delBgBlob(slot);
+    ui.bgImgs[slot] = null;
+    renderSettings(); updateUploadPill();
+    showToast("기본 한지 배경으로 되돌렸어요");
+  });
+  document.getElementById("inGlobalCtx").addEventListener("input", e => { state.globalCtx = e.target.value; saveState(); });
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const copy = Object.assign({}, state, { apiKey: "" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(copy, null, 2)], { type: "application/json" }));
+    a.download = `jeju-ai-office-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("JSON 백업을 저장했어요");
+  });
+  document.getElementById("inImportJson").addEventListener("change", e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(r.result);
+        if (!Array.isArray(p.members) || !Array.isArray(p.agendas)) throw new Error();
+        p.apiKey = state.apiKey;
+        state = p; saveState(); renderAll(); renderSettings();
+        showToast("백업 데이터를 복원했어요");
+      } catch (err) { showToast("올바른 백업 파일이 아닙니다"); }
+    };
+    r.readAsText(f);
+  });
+
+  /* ==========================================================================
+     FIREBASE 실시간 동기화 (Firestore) + Google 로그인
+     ─────────────────────────────────────────────────────────────────────────
+     · 설정 모달에 Firebase 콘솔의 firebaseConfig 를 붙여넣으면 이 브라우저의
+       localStorage 에만 저장됩니다. [이 페이지 링크 복사(#fb=)] 로 다른 기기에서도
+       설정을 다시 치지 않고 열 수 있습니다.
+     · 저장된 설정만으로는 아무것도 읽지 못합니다. Google 로그인을 통과해야
+       users/{uid}/apps/jeju_ai_office 아래 본인 데이터만 읽고 씁니다(보안 규칙).
+     · OpenRouter API 키와 한지 배경 이미지(IndexedDB)는 동기화하지 않습니다.
+     ========================================================================== */
+  const FB_LS = "jeju.fb.v1";              // Firebase 설정(이 브라우저에만)
+  const FB_SEEN_LS = "jeju.fb.seen.v1";    // 이 기기가 클라우드에서 본 안건 문서 ID
+  const FB_VER = "12.8.0";
+  const FB_CDN = "https://www.gstatic.com/firebasejs/" + FB_VER + "/";
+  const FB_APP_COL = "apps", FB_APP_DOC = "jeju_ai_office";
+  const FB = {
+    cfg: null, mod: null, app: null, auth: null, db: null,
+    user: null, uid: "",
+    status: "off",            // off | locked | connecting | busy | on | error | denied | offline
+    err: "", writeErr: "", msg: "", msgErr: false,
+    booting: false, seeded: false, applying: false, serverSeen: false, tries: 0,
+    got: { meta: false, agendas: false },
+    knownMeta: null, knownAgendas: new Map(),
+    dirty: new Set(), pendingDel: {},
+    unsubs: [], timer: null, lastOk: 0, gateHidden: false, authUnsub: null,
+    pendingActiveId: ""
+  };
+  let fbSeen = [];
+
+  function fbMode() { return !!(FB.cfg && FB.cfg.apiKey && FB.cfg.projectId); }
+  function fbSig(v) { try { return JSON.stringify(v); } catch (e) { return ""; } }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  /* ------------------------------------------------------------ #fb= 인코딩 */
+  function b64e(s) {
+    try {
+      const bytes = new TextEncoder().encode(s);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) { return ""; }
+  }
+  function b64d(s) {
+    try {
+      let t = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+      while (t.length % 4) t += "=";
+      const bin = atob(t);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    } catch (e) { return ""; }
+  }
+
+  /* ------------------------------------------------------------ 설정 파싱 */
+  function fbNormalizeConfig(o) {
+    if (!o || typeof o !== "object") return null;
+    const out = {};
+    ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId", "measurementId"]
+      .forEach(k => { if (typeof o[k] === "string" && o[k].trim()) out[k] = o[k].trim(); });
+    if (!out.apiKey || !out.authDomain || !out.projectId) return null;
+    return out;
+  }
+  /** 붙여넣은 글에서 apiKey 가 들어 있는 { … } 덩어리를 찾습니다. */
+  function fbExtractObject(text) {
+    const s = String(text || "");
+    const candidates = [];
+    let pos = 0;
+    while (pos < s.length) {
+      const start = s.indexOf("{", pos);
+      if (start < 0) break;
+      let depth = 0, q = null, esc = false, end = -1;
+      for (let i = start; i < s.length; i++) {
+        const c = s[i];
+        if (q) { if (esc) { esc = false; continue; } if (c === "\\") { esc = true; continue; } if (c === q) q = null; continue; }
+        if (c === '"' || c === "'" || c === "`") { q = c; continue; }
+        if (c === "{") depth++;
+        else if (c === "}") { depth--; if (depth === 0) { end = i; break; } }
+      }
+      if (end < 0) break;
+      candidates.push(s.slice(start, end + 1));
+      pos = end + 1;
+    }
+    for (let i = 0; i < candidates.length; i++) {
+      if (/apiKey/i.test(candidates[i]) && /projectId/i.test(candidates[i])) return candidates[i];
+    }
+    return candidates[0] || "";
+  }
+  /** 따옴표 없는 키·홑따옴표·주석·끝 쉼표까지 받아 주는 작은 객체 리터럴 해석기. (eval 하지 않습니다) */
+  function fbParseLiteral(src) {
+    let i = 0;
+    function ws() {
+      for (;;) {
+        const c = src[i];
+        if (c === " " || c === "\n" || c === "\r" || c === "\t") { i++; continue; }
+        if (c === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+        if (c === "/" && src[i + 1] === "*") { i += 2; while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i++; i += 2; continue; }
+        break;
+      }
+    }
+    function str(q) {
+      i++;
+      let s = "";
+      while (i < src.length) {
+        const c = src[i++];
+        if (c === "\\") {
+          const n = src[i++];
+          if (n === "n") s += "\n";
+          else if (n === "t") s += "\t";
+          else if (n === "r") s += "\r";
+          else if (n === "u") { s += String.fromCharCode(parseInt(src.substr(i, 4), 16) || 0); i += 4; }
+          else s += n;
+          continue;
+        }
+        if (c === q) return s;
+        s += c;
+      }
+      throw new Error("따옴표가 닫히지 않았습니다");
+    }
+    function key() {
+      ws();
+      const c = src[i];
+      if (c === '"' || c === "'" || c === "`") return str(c);
+      const m = /^[A-Za-z0-9_$]+/.exec(src.slice(i));
+      if (!m) throw new Error("이름을 읽지 못했습니다");
+      i += m[0].length;
+      return m[0];
+    }
+    function value() {
+      ws();
+      const c = src[i];
+      if (c === "{") { i++; const o = {}; for (;;) { ws(); if (src[i] === "}") { i++; return o; } if (src[i] === ",") { i++; continue; } const k = key(); ws(); if (src[i] === ":") i++; o[k] = value(); } }
+      if (c === "[") { i++; const a = []; for (;;) { ws(); if (src[i] === "]") { i++; return a; } if (src[i] === ",") { i++; continue; } a.push(value()); } }
+      if (c === '"' || c === "'" || c === "`") return str(c);
+      const num = /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?/.exec(src.slice(i));
+      if (num) { i += num[0].length; return Number(num[0]); }
+      const id = /^[A-Za-z_$][\w$]*/.exec(src.slice(i));
+      if (id) {
+        i += id[0].length;
+        if (id[0] === "true") return true;
+        if (id[0] === "false") return false;
+        if (id[0] === "null") return null;
+        return undefined;
+      }
+      throw new Error("값을 읽지 못했습니다");
+    }
+    const v = value(); ws();
+    return v;
+  }
+  function fbParseConfig(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return { ok: false, error: "Firebase 설정을 붙여넣어 주세요." };
+    const objText = fbExtractObject(raw);
+    if (!objText) return { ok: false, error: "{ … } 모양의 Firebase 설정을 찾지 못했어요." };
+    let obj = null;
+    try { obj = JSON.parse(objText); } catch (e) {}
+    if (!obj) { try { obj = fbParseLiteral(objText); } catch (e) { obj = null; } }
+    const cfg = fbNormalizeConfig(obj);
+    if (!cfg) return { ok: false, error: "apiKey · authDomain · projectId 가 들어 있는 설정인지 확인해 주세요." };
+    return { ok: true, cfg: cfg };
+  }
+
+  /* ------------------------------------------------------------ 설정 저장 */
+  function fbHashCfg() {
+    const m = String(location.hash || "").match(/[#&]fb=([^&]+)/);
+    if (!m) return null;
+    let o = null;
+    try { o = fbNormalizeConfig(JSON.parse(b64d(decodeURIComponent(m[1])))); } catch (e) { o = null; }
+    return o;
+  }
+  function fbLoadCfg() {
+    try {
+      const raw = localStorage.getItem(FB_LS);
+      if (raw) FB.cfg = fbNormalizeConfig(JSON.parse(raw));
+    } catch (e) {}
+    const fromHash = fbHashCfg();
+    if (fromHash) {
+      FB.cfg = fromHash;
+      try { localStorage.setItem(FB_LS, JSON.stringify(fromHash)); } catch (e) {}
+    }
+  }
+  function fbLoadSeen() {
+    fbSeen = [];
+    try {
+      const s = JSON.parse(localStorage.getItem(FB_SEEN_LS) || "{}");
+      if (s && s.project === ((FB.cfg && FB.cfg.projectId) || "") && Array.isArray(s.agendas)) {
+        fbSeen = s.agendas.map(String);
+      }
+    } catch (e) {}
+  }
+  function fbSaveSeen() {
+    try { localStorage.setItem(FB_SEEN_LS, JSON.stringify({ project: (FB.cfg && FB.cfg.projectId) || "", agendas: fbSeen })); } catch (e) {}
+  }
+  function fbSeenHas(id) { return fbSeen.indexOf(String(id)) >= 0; }
+  function fbSeenAdd(id) {
+    const v = String(id);
+    if (fbSeen.indexOf(v) >= 0) return;
+    fbSeen.push(v); fbSaveSeen();
+  }
+
+  /* ------------------------------------------------------------ 오류 문구 */
+  function fbErrCode(err) { return String((err && err.code) || ""); }
+  function fbErrMsg(err) {
+    const c = fbErrCode(err), m = String((err && err.message) || err || "");
+    if (/unauthorized-domain/i.test(c + m)) return "이 사이트 주소가 Firebase 승인된 도메인에 없습니다. 콘솔 → Authentication → Settings → 승인된 도메인에 지금 주소를 추가해 주세요.";
+    if (/operation-not-allowed/i.test(c + m)) return "Google 로그인이 꺼져 있습니다. 콘솔 → Authentication → Sign-in method 에서 Google을 사용 설정해 주세요.";
+    if (/api-key-not-valid|invalid-api-key|api_key_invalid/i.test(c + m)) return "API 키가 올바르지 않습니다. Firebase 설정을 다시 붙여넣어 주세요.";
+    if (/configuration-not-found|project-not-found/i.test(c + m)) return "Firebase 프로젝트를 찾지 못했습니다. 프로젝트 ID와 API 키를 확인해 주세요.";
+    if (/permission-denied|insufficient/i.test(c + m)) return "이 Google 계정에는 접근 권한이 없습니다(보안 규칙).";
+    if (/unavailable|network|offline|timeout/i.test(c + m)) return "네트워크에 연결하지 못했습니다. 연결되면 자동으로 다시 맞춥니다.";
+    if (/popup-blocked/i.test(c + m)) return "로그인 창이 차단되었습니다. 잠시 뒤 다시 눌러 주세요.";
+    if (/popup-closed-by-user|cancelled-popup-request/i.test(c + m)) return "로그인을 취소했어요.";
+    return m || "알 수 없는 오류가 났습니다.";
+  }
+
+  /* ------------------------------------------------------------ SDK 불러오기 */
+  function fbLoadSdk() {
+    return Promise.all([
+      import(FB_CDN + "firebase-app.js"),
+      import(FB_CDN + "firebase-auth.js"),
+      import(FB_CDN + "firebase-firestore.js")
+    ]).then(m => ({ app: m[0], auth: m[1], fs: m[2] }));
+  }
+  function fbAppDoc() { return FB.mod.fs.doc(FB.db, "users", FB.uid, FB_APP_COL, FB_APP_DOC); }
+  function fbAgendasCol() { return FB.mod.fs.collection(FB.db, "users", FB.uid, FB_APP_COL, FB_APP_DOC, "agendas"); }
+  function fbAgendaDoc(id) { return FB.mod.fs.doc(FB.db, "users", FB.uid, FB_APP_COL, FB_APP_DOC, "agendas", String(id)); }
+
+  /* --------------------------------------------------- 상태 ↔ 문서 */
+  function fbPrefs() {
+    return {
+      tier: state.tier || "budget",
+      webSearch: !!state.webSearch,
+      timeMode: state.timeMode || "auto",
+      globalCtx: state.globalCtx || "",
+      spendKrw: Number(state.spendKrw) || 0,
+      activeAgendaId: state.activeAgendaId || ""
+    };
+  }
+  function fbMetaDoc() {
+    return {
+      schema: 1,
+      members: JSON.parse(JSON.stringify(state.members || [])),
+      prefs: fbPrefs(),
+      updatedAt: new Date().toISOString()
+    };
+  }
+  function fbMetaPlain(d) {
+    return { members: (d && d.members) || [], prefs: (d && d.prefs) || {} };
+  }
+  function fbAgendaPlain(ag) {
+    if (!ag || typeof ag !== "object") return "";
+    return fbSig({
+      title: ag.title || "", context: ag.context || "", status: ag.status || "active",
+      updatedAt: ag.updatedAt || "", attendees: ag.attendees || [], missions: ag.missions || {},
+      summary: ag.summary || "", messages: ag.messages || []
+    });
+  }
+  function fbCleanAgenda(d) {
+    if (!d || typeof d !== "object") return null;
+    const ag = JSON.parse(JSON.stringify(d));
+    ag.id = String(ag.id || "");
+    if (!ag.id) return null;
+    ag.title = String(ag.title || "(제목 없음)");
+    ag.context = String(ag.context || "");
+    ag.status = ["active", "paused", "archived"].indexOf(ag.status) >= 0 ? ag.status : "active";
+    ag.updatedAt = String(ag.updatedAt || "");
+    ag.attendees = Array.isArray(ag.attendees) ? ag.attendees.map(String) : [];
+    ag.missions = (ag.missions && typeof ag.missions === "object") ? ag.missions : {};
+    ag.summary = String(ag.summary || "");
+    ag.messages = Array.isArray(ag.messages) ? ag.messages.filter(m => m && m.id) : [];
+    return ag;
+  }
+  /** 두 기기에서 같은 안건을 고쳤을 때: 최신 rev 쪽을 기준으로 하되, 회의록은 id 기준으로 합칩니다
+      (한쪽에서 방금 보낸 지시·답변이 다른 쪽 스냅샷 때문에 사라지지 않게). */
+  function fbMergeAgenda(local, remote) {
+    const r = fbCleanAgenda(remote);
+    if (!r) return fbCleanAgenda(local);
+    const l = fbCleanAgenda(local);
+    if (!l) return r;
+    const lr = Date.parse(l.rev || "") || 0;
+    const rr = Date.parse(r.rev || "") || 0;
+    const base = rr >= lr ? r : l;
+    const other = rr >= lr ? l : r;
+    const out = JSON.parse(JSON.stringify(base));
+    const ids = new Set((out.messages || []).map(m => String(m.id)));
+    (other.messages || []).forEach(m => {
+      if (m && m.id && !ids.has(String(m.id))) { out.messages.push(m); ids.add(String(m.id)); }
+    });
+    out.missions = Object.assign({}, other.missions || {}, base.missions || {});
+    if (!(out.attendees && out.attendees.length)) out.attendees = other.attendees || [];
+    return out;
+  }
+
+  /* ------------------------------------------------------------ 시작·로그인 */
+  function fbBoot() {
+    if (!fbMode() || FB.booting) return;
+    FB.booting = true; FB.status = "connecting"; FB.err = ""; fbRender();
+    Promise.resolve().then(fbLoadSdk).then(mods => {
+      FB.mod = mods;
+      const A = mods.auth, F = mods.fs;
+      FB.app = mods.app.getApps().length ? mods.app.getApp() : mods.app.initializeApp(FB.cfg);
+      FB.auth = A.getAuth(FB.app);
+      try { A.setPersistence(FB.auth, A.browserLocalPersistence).catch(() => {}); } catch (e) {}
+      try {
+        FB.db = F.initializeFirestore(FB.app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+      } catch (e) { FB.db = F.getFirestore(FB.app); }
+      if (!FB.authUnsub) {
+        A.onAuthStateChanged(FB.auth, u => fbOnAuth(u));
+        FB.authUnsub = function () {};
+      }
+      try { A.getRedirectResult(FB.auth).catch(err => fbAuthError(err)); } catch (e) {}
+    }).catch(err => {
+      FB.status = "error"; FB.err = fbErrMsg(err); fbRender();
+      showToast("Firebase를 불러오지 못했어요 — " + FB.err);
+    }).then(() => { FB.booting = false; });
+  }
+  function fbAuthError(err) {
+    FB.err = fbErrMsg(err);
+    if (FB.err) showToast("로그인 — " + FB.err);
+    fbRender();
+  }
+  function fbOnAuth(u) {
+    if (u) {
+      const changed = (FB.uid !== u.uid);
+      FB.user = u; FB.uid = u.uid; FB.err = ""; FB.status = "connecting";
+      /* 로그인·재인증 때마다 첫 서버 스냅샷을 다시 기다립니다 — 그 전에는 클라우드를 덮어쓰지 않습니다. */
+      FB.seeded = false; FB.tries = 0; FB.serverSeen = false;
+      FB.got = { meta: false, agendas: false };
+      if (changed) {
+        FB.knownMeta = null; FB.knownAgendas = new Map();
+        FB.dirty = new Set(); FB.pendingDel = {};
+      }
+      fbStartSync();
+    } else {
+      FB.user = null; FB.uid = ""; FB.status = "locked";
+      fbStopSync();
+    }
+    fbRender();
+  }
+  function fbStartSync() {
+    if (!FB.user || !FB.mod) return;
+    fbStopSync();
+    FB.got = { meta: false, agendas: false };
+    FB.serverSeen = false;
+    try {
+      FB.unsubs.push(FB.mod.fs.onSnapshot(fbAppDoc(), { includeMetadataChanges: true },
+        s => fbOnMetaSnap(s), err => fbOnSnapErr("meta", err)));
+      FB.unsubs.push(FB.mod.fs.onSnapshot(fbAgendasCol(), { includeMetadataChanges: true },
+        s => fbOnAgendasSnap(s), err => fbOnSnapErr("agendas", err)));
+    } catch (err) { fbOnSnapErr("listen", err); }
+  }
+  function fbStopSync() {
+    (FB.unsubs || []).forEach(fn => { try { fn(); } catch (e) {} });
+    FB.unsubs = [];
+  }
+  function fbOnSnapErr(col, err) {
+    const code = fbErrCode(err) + " " + String((err && err.message) || "");
+    if (/permission-denied|unauthenticated/i.test(code)) { FB.status = "denied"; FB.err = "이 Google 계정에는 접근 권한이 없습니다(보안 규칙)."; }
+    else if (/unavailable|network|offline/i.test(code)) { FB.status = navigator.onLine === false ? "offline" : "error"; FB.err = ""; }
+    else { FB.status = "error"; FB.err = fbErrMsg(err); }
+    fbRender();
+  }
+
+  /* ------------------------------------------------------------ 받기 */
+  function fbOnMetaSnap(snap) {
+    const fromCache = !!(snap && snap.metadata && snap.metadata.fromCache);
+    let changed = false;
+    FB.applying = true;
+    try {
+      const exists = typeof snap.exists === "function" ? snap.exists() : !!snap.exists;
+      if (fbApplyMeta(exists ? snap.data() : null)) changed = true;
+    } catch (e) { try { console.warn("fb meta", e); } catch (e2) {} }
+    FB.applying = false;
+    if (changed) { saveLocalState(); renderAll(); fbRenderSettings(); }
+    if (!FB.got.meta) { FB.got.meta = true; fbFirstCheck(); }
+    if (!fromCache) {
+      FB.serverSeen = true; FB.lastOk = Date.now(); FB.err = "";
+      FB.status = (snap && snap.metadata && snap.metadata.hasPendingWrites) ? "busy" : "on";
+      fbRender();
+    }
+  }
+  function fbOnAgendasSnap(snap) {
+    const fromCache = !!(snap && snap.metadata && snap.metadata.fromCache);
+    const changes = (typeof snap.docChanges === "function") ? snap.docChanges() : [];
+    let changed = false;
+    FB.applying = true;
+    try {
+      changes.forEach(ch => {
+        if (ch.type === "removed") { if (fbApplyAgendaRemoved(ch.doc.id)) changed = true; }
+        else { if (fbApplyAgendaDoc(ch.doc.id, ch.doc.data())) changed = true; }
+      });
+    } catch (e) { try { console.warn("fb agendas", e); } catch (e2) {} }
+    FB.applying = false;
+    if (changed) { saveLocalState(); renderAll(); fbRenderSettings(); }
+    if (!FB.got.agendas) { FB.got.agendas = true; fbFirstCheck(); }
+    if (!fromCache) {
+      FB.serverSeen = true; FB.lastOk = Date.now(); FB.err = "";
+      FB.status = (snap && snap.metadata && snap.metadata.hasPendingWrites) ? "busy" : "on";
+      fbRender();
+    }
+  }
+  function fbApplyMeta(data) {
+    FB.knownMeta = data || null;
+    if (!data) return false;
+    let changed = false;
+    if (Array.isArray(data.members)) {
+      /* 서버 비서 목록을 기준으로 하되, 이 기기에만 있던 비서는 지우지 않고 합칩니다. */
+      const byId = new Map(data.members.map(m => [String(m && m.id), m]));
+      const merged = JSON.parse(JSON.stringify(data.members));
+      (state.members || []).forEach(m => { if (m && m.id && !byId.has(String(m.id))) merged.push(m); });
+      if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
+    }
+    const p = data.prefs || {};
+    ["tier", "webSearch", "timeMode", "globalCtx", "activeAgendaId"].forEach(k => {
+      if (p[k] === undefined) return;
+      if (k === "activeAgendaId") {
+        /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다. */
+        if (FB.got.meta) return;
+        const id = String(p[k] || "");
+        if (id && state.agendas.some(a => a.id === id)) {
+          if (state.activeAgendaId !== id) { state.activeAgendaId = id; changed = true; }
+        } else if (id) FB.pendingActiveId = id;
+        return;
+      }
+      if (fbSig(state[k]) !== fbSig(p[k])) { state[k] = p[k]; changed = true; }
+    });
+    if (p.spendKrw !== undefined && Number(p.spendKrw) > (Number(state.spendKrw) || 0)) {
+      state.spendKrw = Number(p.spendKrw); changed = true;
+    }
+    return changed;
+  }
+  function fbApplyAgendaDoc(id, data) {
+    const key = "ag/" + id;
+    if (FB.dirty.has(key)) return false;
+    const remote = fbCleanAgenda(data);
+    if (!remote) return false;
+    remote.id = String(id);
+    FB.knownAgendas.set(String(id), JSON.parse(JSON.stringify(data)));
+    fbSeenAdd(id);
+    const i = state.agendas.findIndex(a => String(a.id) === String(id));
+    const local = i >= 0 ? state.agendas[i] : null;
+    const merged = fbMergeAgenda(local, remote);
+    if (!merged) return false;
+    if (local && fbAgendaPlain(merged) === fbAgendaPlain(local)) return false;
+    if (i >= 0) state.agendas[i] = merged; else state.agendas.push(merged);
+    if (!state.activeAgendaId) state.activeAgendaId = merged.id;
+    return true;
+  }
+  function fbApplyAgendaRemoved(id) {
+    if (FB.dirty.has("ag/" + id)) return false;
+    FB.knownAgendas.delete(String(id));
+    const i = state.agendas.findIndex(a => String(a.id) === String(id));
+    if (i < 0) return false;
+    state.agendas.splice(i, 1);
+    if (state.activeAgendaId === String(id)) state.activeAgendaId = state.agendas[0] ? state.agendas[0].id : "";
+    return true;
+  }
+  /** 첫 스냅샷(메타 + 안건 목록)이 서버에서 도착한 뒤에만 이 기기 데이터를 올립니다.
+      서버에 데이터가 있으면 그 데이터를 먼저 불러오고, 이 기기에만 있던 안건은 합칩니다. */
+  function fbFirstCheck() {
+    if (!FB.user) return;
+    if (!FB.got.meta || !FB.got.agendas || !FB.serverSeen) {
+      if (FB.tries++ < 40) setTimeout(fbFirstCheck, 500);
+      return;
+    }
+    if (FB.seeded) return;
+    FB.seeded = true;
+    if (!stateLoaded) {
+      const cloudHas = !!FB.knownMeta || FB.knownAgendas.size > 0;
+      if (cloudHas) {
+        /* 새 기기(저장된 상태 없음)의 기본 예시 안건은 클라우드에 올리지 않고 버립니다. */
+        state.agendas = state.agendas.filter(a => FB.knownAgendas.has(String(a.id)) || (a.id !== "ag-weekend" && a.id !== "ag-garmin"));
+        if (!state.agendas.some(a => a.id === state.activeAgendaId)) state.activeAgendaId = state.agendas[0] ? state.agendas[0].id : "";
+        if (FB.pendingActiveId && state.agendas.some(a => a.id === FB.pendingActiveId)) state.activeAgendaId = FB.pendingActiveId;
+        saveLocalState(); renderAll(); fbRenderSettings();
+      }
+      stateLoaded = true;
+    } else if (FB.pendingActiveId && state.agendas.some(a => a.id === FB.pendingActiveId)) {
+      state.activeAgendaId = FB.pendingActiveId; saveLocalState(); renderAll();
+    }
+    FB.pendingActiveId = "";
+    fbMirror();
+    fbRender();
+  }
+
+  /* ------------------------------------------------------------ 보내기 */
+  function fbMirrorSoon() {
+    if (!fbMode() || !FB.user || !FB.mod || !FB.seeded) return;
+    if (FB.timer) clearTimeout(FB.timer);
+    FB.timer = setTimeout(() => { FB.timer = null; fbMirror(); }, 180);
+  }
+  function fbMirror() {
+    if (!fbMode() || !FB.user || !FB.mod || FB.applying || !FB.seeded) return;
+    try {
+      fbMirrorMeta();
+      fbMirrorAgendas();
+      Object.keys(FB.pendingDel).forEach(id => fbDeleteAgendaNow(id));
+    } catch (e) { try { console.warn("fb mirror", e); } catch (e2) {} }
+  }
+  function fbMirrorMeta() {
+    const doc = fbMetaDoc();
+    if (FB.knownMeta && fbSig(fbMetaPlain(FB.knownMeta)) === fbSig(fbMetaPlain(doc))) return;
+    fbWriteMeta(doc);
+  }
+  function fbMirrorAgendas() {
+    const ids = new Set();
+    state.agendas.forEach(ag => {
+      if (!ag || !ag.id) return;
+      const id = String(ag.id);
+      ids.add(id);
+      const prev = FB.knownAgendas.get(id);
+      if (prev && fbAgendaPlain(prev) === fbAgendaPlain(ag)) return;
+      if (!prev && fbSeenHas(id)) return;
+      fbWriteAgenda(id, ag);
+    });
+    Array.from(FB.knownAgendas.keys()).forEach(id => {
+      if (ids.has(String(id)) || FB.dirty.has("ag/" + id)) return;
+      fbDeleteAgenda(id);
+    });
+  }
+  function fbMarkBusy() { if (FB.status === "on") { FB.status = "busy"; fbRender(); } }
+  function fbWriteMeta(doc) {
+    if (!FB.user || !FB.mod) return;
+    FB.knownMeta = doc;
+    fbMarkBusy();
+    let p;
+    try { p = FB.mod.fs.setDoc(fbAppDoc(), doc); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(() => {
+      FB.lastOk = Date.now(); FB.err = ""; FB.writeErr = "";
+      FB.status = navigator.onLine === false ? "offline" : "on"; fbRender();
+    }).catch(err => { FB.knownMeta = null; fbWriteFailed(err); });
+  }
+  function fbWriteAgenda(id, ag) {
+    if (!FB.user || !FB.mod) return;
+    const key = "ag/" + id;
+    const doc = fbCleanAgenda(ag) || {};
+    doc.id = String(id);
+    doc.rev = new Date().toISOString();
+    FB.dirty.add(key);
+    FB.knownAgendas.set(String(id), doc);
+    fbMarkBusy();
+    let p;
+    try { p = FB.mod.fs.setDoc(fbAgendaDoc(id), doc); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(() => {
+      FB.lastOk = Date.now(); FB.err = ""; FB.writeErr = "";
+      FB.status = navigator.onLine === false ? "offline" : "on"; fbRender();
+    }).catch(err => { FB.knownAgendas.delete(String(id)); fbWriteFailed(err); })
+      .then(() => { FB.dirty.delete(key); });
+  }
+  function fbDeleteAgenda(id) {
+    if (!FB.user || !FB.mod) return;
+    FB.pendingDel[id] = id;
+    fbDeleteAgendaNow(id);
+  }
+  function fbDeleteAgendaNow(id) {
+    const key = "ag/" + id;
+    FB.dirty.add(key);
+    let p;
+    try { p = FB.mod.fs.deleteDoc(fbAgendaDoc(id)); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(() => {
+      delete FB.pendingDel[id];
+      FB.knownAgendas.delete(String(id));
+      FB.lastOk = Date.now(); FB.err = ""; FB.writeErr = "";
+      FB.status = navigator.onLine === false ? "offline" : "on"; fbRender();
+    }).catch(fbWriteFailed).then(() => { FB.dirty.delete(key); });
+  }
+  function fbWriteFailed(err) {
+    const code = fbErrCode(err) + " " + String((err && err.message) || "");
+    FB.err = fbErrMsg(err); FB.writeErr = FB.err;
+    FB.status = /permission-denied|unauthenticated/i.test(code) ? "denied" : "error";
+    fbRender();
+    showToast("클라우드에 저장하지 못했어요 — " + FB.err);
+  }
+
+  /* ------------------------------------------------------------ 화면 표시 */
+  function fbStatusInfo() {
+    if (!fbMode()) return { cls: "", label: "미연결", text: "아직 Firebase를 연결하지 않았습니다. 위에 Firebase 설정(firebaseConfig)을 붙여넣고 [저장하고 연결]을 누르세요." };
+    if (!FB.user) {
+      if (FB.status === "denied") return { cls: "err", label: "권한 없음", text: FB.err || "이 Google 계정에는 접근 권한이 없습니다." };
+      if (FB.status === "connecting") return { cls: "warn", label: "연결 중", text: "Google 계정을 확인하는 중이에요…" };
+      if (FB.status === "error") return { cls: "err", label: "오류", text: FB.err || "Firebase에 연결하지 못했습니다." };
+      return { cls: "warn", label: "로그인 필요", text: "Google 로그인 전입니다 — 로그인 전에는 클라우드 데이터를 읽지 않습니다. 이 기기의 안건은 로그인하면 자동으로 합쳐집니다." };
+    }
+    const t = FB.lastOk ? new Date(FB.lastOk) : null;
+    if (navigator.onLine === false) return { cls: "warn", label: "오프라인", text: "오프라인 — 이 기기에 저장하고 있고, 연결되면 자동으로 올립니다." };
+    if (FB.status === "denied") return { cls: "err", label: "권한 없음", text: FB.err || "이 Google 계정에는 접근 권한이 없습니다(보안 규칙)." };
+    if (FB.status === "error") return { cls: "err", label: "오류", text: "동기화 오류 — 이 기기에 저장 중입니다. " + (FB.writeErr || FB.err || "") };
+    if (FB.writeErr) return { cls: "warn", label: "저장 재시도", text: "클라우드에 저장하지 못했어요 — " + FB.writeErr + " (연결되면 다시 올립니다)" };
+    if (FB.status === "connecting") return { cls: "busy", label: "연결 중", text: "실시간 연결을 준비하는 중…" };
+    return { cls: "on", label: "실시간", text: "실시간 동기화 중 · " + (FB.user.email || FB.uid) + " · 안건 " + state.agendas.length + "개" + (t ? " · 마지막 동기화 " + pad2(t.getHours()) + ":" + pad2(t.getMinutes()) : "") };
+  }
+  function fbRender() {
+    fbRenderDot(); fbRenderGate(); fbRenderSettings();
+  }
+  function fbRenderDot() {
+    const el = document.getElementById("fbDot");
+    if (!el) return;
+    if (!fbMode()) { el.hidden = true; return; }
+    el.hidden = false;
+    let cls = "";
+    if (!FB.user) cls = (FB.status === "error" || FB.status === "denied") ? "error" : "locked";
+    else if (FB.status === "error" || FB.status === "denied" || FB.writeErr || navigator.onLine === false) cls = "error";
+    else if (FB.status === "connecting" || FB.status === "busy") cls = "busy";
+    el.className = "fb-dot" + (cls ? " " + cls : "");
+    el.title = "Firebase: " + fbStatusInfo().label;
+  }
+  function fbRenderGate() {
+    const el = document.getElementById("fbGate"); if (!el) return;
+    const lock = fbMode() && !FB.user && !FB.gateHidden;
+    el.hidden = !lock;
+    document.body.classList.toggle("fb-locked", lock);
+    if (!lock) return;
+    const p = document.getElementById("fbgText"), m = document.getElementById("fbgMsg");
+    const b = document.getElementById("fbgLogin"), lb = document.getElementById("fbgLoginText");
+    let txt = "Google 계정으로 로그인하면 이 기기의 안건과 회의록이 클라우드와 실시간으로 이어집니다.";
+    if (FB.status === "connecting") txt = "Google 계정을 확인하는 중이에요…";
+    else if (FB.status === "denied") txt = "이 Google 계정은 이 비서실에 접근할 수 없어요. 주인 계정으로 다시 로그인해 주세요.";
+    else if (FB.status === "error") txt = "클라우드에 연결하지 못했어요. 인터넷 연결과 Firebase 설정을 확인해 주세요.";
+    if (p) p.textContent = txt;
+    const isErr = FB.status === "denied" || FB.status === "error";
+    if (m) { m.textContent = isErr ? (FB.err || FB.msg || "") : (FB.msg || ""); m.className = "fbg-msg" + (isErr ? " err" : ""); }
+    if (b) b.disabled = FB.status === "connecting";
+    if (lb) lb.textContent = FB.status === "denied" ? "다른 계정으로 로그인" : "Google로 로그인";
+  }
+  function fbRenderSettings() {
+    const badge = document.getElementById("fbBadge");
+    const info = document.getElementById("fbInfo");
+    if (!badge || !info) return;
+    const s = fbStatusInfo();
+    badge.textContent = s.label;
+    badge.className = "fb-badge" + (s.cls ? " " + s.cls : "");
+    info.textContent = s.text;
+    const msg = document.getElementById("fbMsg");
+    if (msg) { msg.textContent = FB.msg || ""; msg.className = "fb-msg" + (FB.msgErr ? " err" : ""); }
+    const has = fbMode(), user = !!FB.user;
+    const login = document.getElementById("fbLoginBtn");
+    const logout = document.getElementById("fbLogoutBtn");
+    if (login) { login.hidden = !has || user; login.disabled = FB.status === "connecting"; }
+    if (logout) logout.hidden = !user;
+    const box = document.getElementById("fbConfig");
+    if (box && document.activeElement !== box) box.value = FB.cfg ? JSON.stringify(FB.cfg, null, 2) : "";
+  }
+
+  /* ------------------------------------------------------------ 단추 동작 */
+  function fbSaveFromInput() {
+    const box = document.getElementById("fbConfig");
+    const res = fbParseConfig(box ? box.value : "");
+    if (!res.ok) { FB.msg = res.error; FB.msgErr = true; fbRenderSettings(); showToast("Firebase 설정을 읽지 못했어요"); return; }
+    const projectChanged = !FB.cfg || FB.cfg.projectId !== res.cfg.projectId;
+    FB.cfg = res.cfg;
+    try { localStorage.setItem(FB_LS, JSON.stringify(res.cfg)); } catch (e) {}
+    if (projectChanged) { fbSeen = []; fbSaveSeen(); FB.knownMeta = null; FB.knownAgendas = new Map(); }
+    FB.msg = "Firebase 설정을 저장했습니다. Google 로그인을 해 주세요."; FB.msgErr = false;
+    fbTeardown(); fbDestroyApp();
+    FB.seeded = false; FB.tries = 0; FB.gateHidden = false;
+    fbRender();
+    fbBoot();
+    showToast("Firebase 설정을 저장했어요");
+  }
+  function fbTeardown() {
+    fbStopSync();
+    FB.user = null; FB.uid = ""; FB.status = "off"; FB.err = ""; FB.writeErr = "";
+    FB.dirty = new Set(); FB.pendingDel = {};
+    FB.knownMeta = null; FB.knownAgendas = new Map();
+    FB.seeded = false; FB.booting = false;
+  }
+  function fbDestroyApp() {
+    try { if (FB.app && FB.mod && FB.mod.app.deleteApp) FB.mod.app.deleteApp(FB.app).catch(() => {}); } catch (e) {}
+    FB.app = null; FB.auth = null; FB.db = null; FB.mod = null; FB.authUnsub = null;
+  }
+  function fbLogin() {
+    if (!fbMode()) { FB.msg = "먼저 Firebase 설정을 저장해 주세요."; fbRenderSettings(); showToast("먼저 Firebase 설정을 저장해 주세요"); return; }
+    if (!FB.mod || !FB.auth) { fbBoot(); setTimeout(fbLogin, 1200); return; }
+    const A = FB.mod.auth;
+    let provider;
+    try { provider = new A.GoogleAuthProvider(); provider.setCustomParameters({ prompt: "select_account" }); } catch (e) { provider = {}; }
+    FB.msg = "Google 로그인 창을 여는 중…"; FB.msgErr = false; fbRender();
+    A.signInWithPopup(FB.auth, provider).then(() => { FB.msg = ""; fbRender(); })
+      .catch(err => {
+        const code = fbErrCode(err) + " " + String((err && err.message) || "");
+        if (/popup-closed-by-user|cancelled-popup-request/i.test(code)) { FB.msg = "로그인을 취소했어요."; fbRender(); return; }
+        if (/popup-blocked|operation-not-supported|cancelled/i.test(code)) {
+          try { Promise.resolve(A.signInWithRedirect(FB.auth, provider)).catch(e2 => fbAuthError(e2)); return; } catch (e2) {}
+        }
+        fbAuthError(err);
+      });
+  }
+  function fbLogout() {
+    if (!FB.mod || !FB.auth || !FB.user) { FB.gateHidden = false; fbRender(); return; }
+    if (!confirm("이 기기에서 로그아웃할까요?\n로그아웃하면 다시 Google 로그인하기 전까지 클라우드에 잠깁니다. 이 기기에 저장된 사본은 지워지지 않습니다.")) return;
+    FB.mod.auth.signOut(FB.auth).catch(err => fbAuthError(err));
+    FB.gateHidden = false;
+  }
+  function fbTurnOff() {
+    if (!confirm("Firebase 연결을 해제할까요?\n\n· 이 기기에 저장된 안건과 회의록은 그대로 남습니다.\n· 클라우드(Firestore)의 데이터도 지워지지 않습니다. 다시 연결하면 그대로 보입니다.")) return;
+    fbTeardown(); fbDestroyApp();
+    FB.cfg = null;
+    try { localStorage.removeItem(FB_LS); } catch (e) {}
+    FB.gateHidden = false; FB.status = "off"; FB.msg = "";
+    if (fbHashCfg()) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    fbRender(); renderSettings();
+    showToast("Firebase 연결을 해제했어요 — 이 기기에서만 저장합니다");
+  }
+  function fbCopyLink() {
+    if (!fbMode()) { FB.msg = "먼저 Firebase 설정을 저장해 주세요."; fbRenderSettings(); showToast("먼저 Firebase 설정을 저장해 주세요"); return; }
+    const link = location.origin + location.pathname + "#fb=" + b64e(JSON.stringify(FB.cfg));
+    const done = () => {
+      FB.msg = "설정이 담긴 링크를 복사했어요. 다른 기기에서 열면 설정을 다시 치지 않아도 됩니다(로그인은 그 기기에서 따로).";
+      FB.msgErr = false;
+      fbRenderSettings(); showToast("링크를 복사했어요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(() => { copyText(link); done(); });
+    } else { copyText(link); done(); }
+  }
+
+  /* ------------------------------------------------------------ 연결 */
+  function fbBind() {
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on("fbSave", "click", fbSaveFromInput);
+    on("fbLoginBtn", "click", fbLogin);
+    on("fbLogoutBtn", "click", fbLogout);
+    on("fbOff", "click", fbTurnOff);
+    on("fbCopyLink", "click", fbCopyLink);
+    on("fbgLogin", "click", fbLogin);
+    on("fbgOff", "click", fbTurnOff);
+    on("fbgSettings", "click", () => { FB.gateHidden = true; fbRender(); renderSettings(); openOverlay("modalSettings"); });
+    window.addEventListener("online", () => { fbRender(); if (FB.user && FB.seeded) fbMirror(); });
+    window.addEventListener("offline", fbRender);
+    /* 설정 창을 닫으면 로그인 전에는 다시 잠금 화면으로 돌아옵니다. */
+    const fbAfterClose = () => setTimeout(() => {
+      const ms = document.getElementById("modalSettings");
+      if (fbMode() && !FB.user && !(ms && ms.classList.contains("open"))) { FB.gateHidden = false; fbRender(); }
+    }, 30);
+    document.addEventListener("click", e => {
+      if (e.target.closest && (e.target.closest("[data-close]") || e.target.id === "scrim")) fbAfterClose();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fbAfterClose(); });
+  }
+  function fbInit() {
+    fbBind();
+    fbLoadCfg();
+    fbLoadSeen();
+    fbRender();
+    if (fbMode()) fbBoot();
+  }
+  fbInit();
+
+  /* ==========================================================================
+     INIT
+     ========================================================================== */
+  window.addEventListener("load", async () => {
+    await loadAllBgs();
+    probeRelBgs();
+    renderAll();
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    if (window.ResizeObserver) { try { new ResizeObserver(resizeCanvas).observe(cv); } catch (e) {} }
+    requestAnimationFrame(frame);
+  });
+  /* 서비스 워커(오프라인 캐시) 등록 */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* 오프라인 캐시는 선택 */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
