@@ -737,6 +737,19 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         assert report["hash_cfg_stored"]
         assert p3.locator("#fbGate").is_visible(), "#fb= 링크로 열어도 로그인 전에는 잠겨야 합니다"
         p3.screenshot(path=str(OUT / "08-hash-locked.png"))
+        # 주소의 #fb= 와 다른 설정을 저장하면, 예전 해시가 남아 새 설정을 덮지 않아야 함
+        p3.click("#fbgSettings")
+        p3.wait_for_timeout(400)
+        changed = dict(CFG, projectId="mock-project-2", appId="1:1:web:changed")
+        p3.fill("#fbConfig", json.dumps(changed))
+        p3.click("#fbSave")
+        p3.wait_for_timeout(700)
+        report["hash_after_new_cfg"] = p3.evaluate("location.href")
+        assert "#fb=" not in report["hash_after_new_cfg"], report["hash_after_new_cfg"]
+        assert "mock-project-2" in (p3.evaluate("localStorage.getItem('jeju.fb.v1')") or "")
+        p3.keyboard.press("Escape")
+        p3.wait_for_timeout(400)
+        assert p3.locator("#fbGate").is_visible()
         p3.on("dialog", lambda d: d.accept())
         p3.click("#fbgOff")
         p3.wait_for_timeout(700)

@@ -2952,6 +2952,11 @@
     try { o = fbNormalizeConfig(JSON.parse(b64d(decodeURIComponent(m[1])))); } catch (e) { o = null; }
     return o;
   }
+  function fbStripHash() {
+    try {
+      if (/[#&]fb=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+  }
   function fbLoadCfg() {
     try {
       const raw = localStorage.getItem(FB_LS);
@@ -3435,6 +3440,7 @@
     try { localStorage.setItem(FB_LS, JSON.stringify(res.cfg)); } catch (e) {}
     if (projectChanged) { fbSeen = []; fbSaveSeen(); FB.knownMeta = null; FB.knownAgendas = new Map(); }
     FB.msg = "Firebase 설정을 저장했습니다. Google 로그인을 해 주세요."; FB.msgErr = false;
+    fbStripHash();   // 주소에 남은 예전 #fb= 설정이 새 설정을 다시 덮지 않도록
     fbTeardown(); fbDestroyApp();
     FB.seeded = false; FB.tries = 0; FB.gateHidden = false;
     fbRender();
@@ -3481,7 +3487,7 @@
     FB.cfg = null;
     try { localStorage.removeItem(FB_LS); } catch (e) {}
     FB.gateHidden = false; FB.status = "off"; FB.msg = "";
-    if (fbHashCfg()) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    fbStripHash();
     fbRender(); renderSettings();
     showToast("Firebase 연결을 해제했어요 — 이 기기에서만 저장합니다");
   }
