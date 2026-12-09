@@ -9,36 +9,36 @@
   },
   "basics": "ok",
   "space_meeting": {
-    "hash": 449173992,
+    "hash": 2928967229,
     "mean": 153,
     "sd": 43,
     "w": 846,
     "h": 475
   },
   "space_field": {
-    "hash": 850410381,
+    "hash": 1112633044,
     "mean": 150,
     "sd": 37,
     "w": 846,
     "h": 475
   },
   "space_trail": {
-    "hash": 1372845118,
-    "mean": 151,
+    "hash": 1598336285,
+    "mean": 152,
     "sd": 38,
     "w": 846,
     "h": 475
   },
   "space_cafe": {
-    "hash": 3538320049,
+    "hash": 251917308,
     "mean": 140,
     "sd": 42,
     "w": 846,
     "h": 475
   },
   "space_counsel": {
-    "hash": 2490988911,
-    "mean": 136,
+    "hash": 4142058690,
+    "mean": 135,
     "sd": 34,
     "w": 846,
     "h": 475
@@ -46,15 +46,15 @@
   "spaces_render": "ok",
   "after_swipe": "meeting",
   "arrows_and_swipe": "ok",
-  "idle_moved": 6,
+  "idle_moved": 5,
   "idle_spaces": [
     "cafe",
-    "counsel",
     "field",
-    "meeting"
+    "meeting",
+    "trail"
   ],
   "idle_walk": "ok",
-  "idle_bubble": "오늘 안건 뭐지?",
+  "idle_bubble": "커피 한 잔 ☕",
   "idle_bubbles": "ok",
   "gather": {
     "space": "meeting",
