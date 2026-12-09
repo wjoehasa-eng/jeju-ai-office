@@ -595,6 +595,10 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         p1.wait_for_timeout(300)
         title = "실시간 새 안건 " + str(int(time.time()) % 100000)
         p1.fill("#inNewAgTitle", title)
+        p1.click('#newAgMode [data-mode="decision"]')
+        p1.wait_for_timeout(150)
+        p1.fill("#inNewAgOptA", "A안")
+        p1.fill("#inNewAgOptB", "B안")
         p1.click("#btnCreateAgenda")
         p1.wait_for_timeout(1200)
         assert title == p1.inner_text("#hdrTitle").strip()
@@ -612,6 +616,15 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         p2.wait_for_timeout(300)
         report["cloud_titles_after_new"] = cloud_agenda_titles()
         assert any(v == title for v in cloud_agenda_titles().values()), cloud_agenda_titles()
+        # 새 안건 필드(mode·options)도 Firestore 문서에 함께 저장되는지
+        new_doc = next((v for k, v in dump().items() if k.endswith("/agendas/" + report.get("new_agenda_id", ""))), None)
+        if new_doc is None:
+            new_doc = next((v for k, v in dump().items() if "/agendas/" in k and (v or {}).get("title") == title), None)
+        assert new_doc is not None, "새 안건 문서를 찾지 못했습니다"
+        report["new_doc_mode"] = new_doc.get("mode")
+        report["new_doc_options"] = new_doc.get("options")
+        assert new_doc.get("mode") == "decision", new_doc.get("mode")
+        assert new_doc.get("options") == ["A안", "B안"], new_doc.get("options")
     step("new_agenda_sync", new_agenda_sync)
 
     # ============================================================ 9) 링크 복사

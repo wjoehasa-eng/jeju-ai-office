@@ -1,0 +1,110 @@
+{
+  "label_style": {
+    "font": 11.5,
+    "h": 22,
+    "weight": "800",
+    "bg": "rgba(13, 17, 23, 0.93)",
+    "scale": 1.72,
+    "charH": 135.88
+  },
+  "basics": "ok",
+  "space_meeting": {
+    "hash": 449173992,
+    "mean": 153,
+    "sd": 43,
+    "w": 846,
+    "h": 475
+  },
+  "space_field": {
+    "hash": 850410381,
+    "mean": 150,
+    "sd": 37,
+    "w": 846,
+    "h": 475
+  },
+  "space_trail": {
+    "hash": 1372845118,
+    "mean": 151,
+    "sd": 38,
+    "w": 846,
+    "h": 475
+  },
+  "space_cafe": {
+    "hash": 3538320049,
+    "mean": 140,
+    "sd": 42,
+    "w": 846,
+    "h": 475
+  },
+  "space_counsel": {
+    "hash": 2490988911,
+    "mean": 136,
+    "sd": 34,
+    "w": 846,
+    "h": 475
+  },
+  "spaces_render": "ok",
+  "after_swipe": "meeting",
+  "arrows_and_swipe": "ok",
+  "idle_moved": 6,
+  "idle_spaces": [
+    "cafe",
+    "counsel",
+    "field",
+    "meeting"
+  ],
+  "idle_walk": "ok",
+  "idle_bubble": "오늘 안건 뭐지?",
+  "idle_bubbles": "ok",
+  "gather": {
+    "space": "meeting",
+    "seated": [
+      "mobong",
+      "gemini",
+      "claude"
+    ],
+    "spaces": [
+      "meeting"
+    ]
+  },
+  "gather_on_send": "ok",
+  "model_options": 16,
+  "gemini_model": "anthropic/claude-sonnet-4.6",
+  "model_dropdown": "ok",
+  "decision_agenda": "ok",
+  "bridge_prompt_has": {
+    "decision": true,
+    "optA": true,
+    "optB": true,
+    "recommend": true
+  },
+  "counsel_space": "counsel",
+  "counsel_prompt": {
+    "cbt": true,
+    "etiquette": true
+  },
+  "privacy": {
+    "masked_title": "🕯️ 상담 안건 (가림)"
+  },
+  "counsel_agenda": "ok",
+  "mobile_bar": [
+    356,
+    356
+  ],
+  "mobile_tabs": [
+    70,
+    66,
+    70,
+    55,
+    70
+  ],
+  "mobile_label": {
+    "font": 11,
+    "h": 22
+  },
+  "mobile_layout": "ok",
+  "mobile_spaces": "ok",
+  "mobile_settings": "ok",
+  "errors": [],
+  "failures": []
+}
