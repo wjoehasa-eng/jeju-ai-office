@@ -109,6 +109,9 @@ def wire(page, tag):
         # 같은 폴더의 bg-day/sunset/night.(png|jpg) 자동 탐색 404 는 기존 동작
         if txt.startswith("Failed to load resource: the server responded with a status of 404"):
             return
+        # PDF 미지원 폴백 테스트가 의도적으로 돌린 400 응답
+        if txt.startswith("Failed to load resource: the server responded with a status of 400"):
+            return
         errors.append(f"[{tag}.console] {txt}")
 
     page.on("console", console)
@@ -156,6 +159,7 @@ def wait_chips(page, n, which="cmd"):
 def main():
     make_fixtures()
     start_server()
+    fail_files = {"on": False}      # 모델이 PDF 파일 파트를 거절하는 상황 재연
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 960}, locale="ko-KR",
@@ -168,6 +172,16 @@ def main():
             body = json.loads(r.request.post_data or "{}")
             with LOCK:
                 payloads.append(body)
+            try:
+                user = (body.get("messages") or [{}, {}])[1]
+                parts = user.get("content") if isinstance(user.get("content"), list) else []
+            except Exception:
+                parts = []
+            if fail_files["on"] and any(p.get("type") == "file" for p in parts):
+                r.fulfill(status=400, content_type="application/json", body=json.dumps({
+                    "error": {"message": "No endpoints found that support the provided file input"}
+                }))
+                return
             r.fulfill(status=200, content_type="application/json", body=json.dumps({
                 "choices": [{"message": {"content": "첨부 자료를 확인했습니다. 회의 메모 기준으로 정리하면 좋겠습니다."}}],
                 "usage": {"prompt_tokens": 900, "completion_tokens": 120}
@@ -373,7 +387,31 @@ def main():
         page.eval_on_selector_all("#cmdAttStrip .att-x", "els => els.forEach(e => e.click())")
         page.wait_for_timeout(300)
 
-        # ---------------------------------------------------------------- 7) 기존 기능 회귀(핵심)        check("regression.empty_composer_when_disabled", page.eval_on_selector("#cmdInput", "e => !e.disabled"))
+        # ---------------------------------------------------------------- 8) PDF 미지원 모델 폴백
+        fail_files["on"] = True
+        before_pdf = len(payloads)
+        page.set_input_files("#attInput", [str(FIX / "reference.pdf")])
+        page.wait_for_function("document.querySelectorAll('#cmdAttStrip .att-pill').length === 1", timeout=15000)
+        page.click("#btnSend")
+        page.wait_for_function("window.__jeju && !window.__jeju.snapshot().busy", timeout=25000)
+        page.wait_for_timeout(1200)
+        clear_overlays(page)
+        with LOCK:
+            pdf_calls = payloads[before_pdf:]
+        fail_files["on"] = False
+        first_parts = (((pdf_calls[0].get("messages") or [{}, {}])[1] or {}).get("content") or []) if pdf_calls else []
+        second_parts = (((pdf_calls[1].get("messages") or [{}, {}])[1] or {}).get("content") or []) if len(pdf_calls) > 1 else []
+        second_text = next((p["text"] for p in second_parts if p.get("type") == "text"), "") if isinstance(second_parts, list) else ""
+        check("fallback.first_try_has_pdf", isinstance(first_parts, list) and any(p.get("type") == "file" for p in first_parts),
+              len(pdf_calls))
+        check("fallback.retry_without_pdf", isinstance(second_parts, list) and second_parts
+              and not any(p.get("type") == "file" for p in second_parts) and "PDF 파일을 직접 읽지 못해" in second_text,
+              [p.get("type") for p in second_parts] if isinstance(second_parts, list) else second_parts)
+        check("fallback.answer_recorded", page.evaluate("document.querySelectorAll('.msg-item .msg-body').length") > 0)
+        page.eval_on_selector_all("#cmdAttStrip .att-x", "els => els.forEach(e => e.click())")
+        page.wait_for_timeout(300)
+
+        # ---------------------------------------------------------------- 9) 기존 기능 회귀(핵심)        check("regression.empty_composer_when_disabled", page.eval_on_selector("#cmdInput", "e => !e.disabled"))
         page.click("#btnOpenAgenda")
         page.wait_for_selector("#drawerAgenda.open .ag-item")
         check("regression.agenda_drawer", page.eval_on_selector_all("#drawerAgenda .ag-item", "els => els.length") >= 2)
