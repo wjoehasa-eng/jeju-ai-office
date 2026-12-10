@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "checks": 10,
+    "failed": [],
+    "errors": [],
+    "url": "https://wjoehasa-eng.github.io/jeju-ai-office/",
+    "at": "2026-12-10 11:47 KST"
+  },
+  "report": {
+    "live.sw_v10": {
+      "ok": true,
+      "extra": "var CACHE = \"jeju-ai-office-v10\";"
+    },
+    "live.agenda_view_markup": {
+      "ok": true,
+      "extra": ""
+    },
+    "live.pickle_section_markup": {
+      "ok": true,
+      "extra": ""
+    },
+    "live.agenda_modal_shows_saved_input": {
+      "ok": true,
+      "extra": "title='이번 주말 가족 나들이 코스 결정' header='이번 주말 가족 나들이 코스 결정'"
+    },
+    "live.agenda_modal_buttons": {
+      "ok": true,
+      "extra": ""
+    },
+    "live.context_button": {
+      "ok": true,
+      "extra": ""
+    },
+    "live.progress_badge": {
+      "ok": true,
+      "extra": "제미나이 답변 생성 중 (1/3)"
+    },
+    "live.messages_after_start": {
+      "ok": true,
+      "extra": "4"
+    },
+    "live.settings_pickle_section": {
+      "ok": true,
+      "extra": ""
+    },
+    "live.console_clean": {
+      "ok": true,
+      "extra": ""
+    }
+  }
+}
