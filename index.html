@@ -6149,10 +6149,12 @@
     state.agendas = state.agendas.filter(a => a.id !== id);
     if (state.activeAgendaId === id) {
       const rest = same.filter(a => a.id !== id);
-      const next = rest[pos] || rest[pos - 1] || state.agendas[0] || null;
+      /* 같은 탭의 다음 안건 → 없으면 진행 중(미완료) 안건 순으로 이어 가고, 완료 안건은 자동으로 열지 않습니다. */
+      const next = rest[pos] || rest[pos - 1] || state.agendas.find(a => a.status !== "archived") || null;
       state.activeAgendaId = next ? next.id : "";
-      /* 지운 안건과 상태 탭이 달라 목록이 비어 보이지 않게, 다음 안건의 탭으로 맞춥니다. */
+      /* 지운 안건과 상태 탭이 달라 목록이 비어 보이지 않게, 다음 안건(또는 남은 안건)의 탭으로 맞춥니다. */
       if (next && !rest.length) ui.agTab = next.status;
+      else if (!next && state.agendas.length && !state.agendas.some(a => a.status === ui.agTab)) ui.agTab = state.agendas[0].status;
     }
     if (ui.viewAgendaId === id) ui.viewAgendaId = "";
     if (agv.id === id) agv = { id: "", mode: "meeting", missions: {} };
