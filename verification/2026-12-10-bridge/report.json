@@ -41,7 +41,7 @@
   },
   "progress.clears_after_done": {
     "ok": true,
-    "extra": "{'spaceId': 'meeting', 'meetingActive': True, 'meetingUntil': 101.9049, 'busy': False, 'pending': 0, 'progress': '', 'sheetUrl': '', 'actors': [{'id': 'mobong', 'name': '모봉', 'space': 'decision', 'x': 1092.86355015172, 'y': 609.6506468984917, 'seated': False, 'bubble': ''}, {'id': 'heeh', 'name': '희희파워', 'space': 'meeting', 'x': 353.1999411249721, 'y': 567.7021964655332, 'seated': False, 'bubble': ''}, {'id': 'kkum', 'name': '꿈동감동', 'space': 'field', 'x': 790.3364517157014, 'y': 623.1440512758401, 'seated': False, 'bubble': ''}, {'id': 'gemini', 'name': '제미나이', 'space': 'meeting', 'x': 562, 'y': 418, 'seated': True, 'bubble': ''}, {'id': 'claude', 'name': '클로드', 'space': 'meeting', 'x': 734, 'y': 418, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}, {'id': 'gpt', 'name': '지피티', 'space': 'meeting', 'x': 444, 'y': 492, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}]}"
+    "extra": "{'spaceId': 'meeting', 'meetingActive': True, 'meetingUntil': 102.3947, 'busy': False, 'pending': 0, 'progress': '', 'sheetUrl': '', 'actors': [{'id': 'mobong', 'name': '모봉', 'space': 'decision', 'x': 162.7826494442295, 'y': 631.6246477155225, 'seated': False, 'bubble': ''}, {'id': 'heeh', 'name': '희희파워', 'space': 'meeting', 'x': 549.1955667212279, 'y': 624.5356408278647, 'seated': False, 'bubble': ''}, {'id': 'kkum', 'name': '꿈동감동', 'space': 'field', 'x': 520.55947068186, 'y': 611.8718631664127, 'seated': False, 'bubble': ''}, {'id': 'gemini', 'name': '제미나이', 'space': 'meeting', 'x': 562, 'y': 418, 'seated': True, 'bubble': ''}, {'id': 'claude', 'name': '클로드', 'space': 'meeting', 'x': 734, 'y': 418, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}, {'id': 'gpt', 'name': '지피티', 'space': 'meeting', 'x': 444, 'y': 492, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}]}"
   },
   "settings.sheet_section_visible": {
     "ok": true,
@@ -53,7 +53,7 @@
   },
   "bridge.enqueued_to_sheet": {
     "ok": true,
-    "extra": "[{\"id\": \"pickle-mxgy9634vea0\", \"created_at\": \"2026-12-10T02:40:20.752Z\", \"agenda_id\": \"ag-mxgy8ygixy6t\", \"agenda_title\": \"겨울 방학 제주 실내 코스\", \"mode\": \"meeting\", \"target_id\": \"mobong\", \"target_name\": \"모봉\", \"directive\": \"겨울 방"
+    "extra": "[{\"id\": \"pickle-mxgygnat5xf5\", \"created_at\": \"2026-12-10T02:46:09.653Z\", \"agenda_id\": \"ag-mxgygfiemxuq\", \"agenda_title\": \"겨울 방학 제주 실내 코스\", \"mode\": \"meeting\", \"target_id\": \"mobong\", \"target_name\": \"모봉\", \"directive\": \"겨울 방"
   },
   "bridge.prompt_has_agenda": {
     "ok": true,
