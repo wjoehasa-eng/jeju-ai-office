@@ -1,0 +1,14 @@
+{
+  "url_auto": true,
+  "status": "on",
+  "load_calls": 1,
+  "badge": "연결됨",
+  "ledger_has_sheet_row": true,
+  "save_calls": 2,
+  "mobile_overflow": [
+    390,
+    390
+  ],
+  "mobile_ledger_ok": true,
+  "console_errors": []
+}

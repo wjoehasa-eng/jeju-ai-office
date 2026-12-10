@@ -6371,6 +6371,14 @@
   }
   function sySigAgenda(ag) { return syHash(JSON.stringify(syCanonAgenda(ag))); }
   function sySigRow(r) { return syHash(JSON.stringify(syCanonRow(r))); }
+  /* 앱에 들어 있는 예시 안건(손대지 않은 그대로)은 시트로 올리지 않습니다 — 진짜 시트에 예시 줄이 생기지 않게. */
+  const SY_SAMPLE_SIG = {};
+  try {
+    SAMPLE_AGENDAS.forEach(ag => {
+      const copy = JSON.parse(JSON.stringify(ag));
+      if (copy && copy.id) SY_SAMPLE_SIG[String(copy.id)] = sySigAgenda(copy);
+    });
+  } catch (e) {}
   /** 앱 → 시트로 보낼 기록. 시트가 읽는 13개 칸만 담습니다. */
   function syRecordOf(ag) {
     const d = ensureDecision(ag) || {};
@@ -6561,6 +6569,7 @@
       if (SY.deleted.indexOf(id) >= 0) return;
       if (!String(ag.title || "").trim()) return;
       const sig = sySigAgenda(ag);
+      if (SY_SAMPLE_SIG[id] && SY_SAMPLE_SIG[id] === sig) return;   // 예시 카드 그대로면 올리지 않음
       const m = SY.meta[id];
       if (m && m.sig === sig) return;
       jobs.push({ ag: ag, id: id, sig: sig });

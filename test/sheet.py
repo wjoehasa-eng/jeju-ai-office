@@ -255,6 +255,8 @@ with sync_playwright() as pw:
     body = page.inner_text("#decModalBody")
     check("전체 장부에 시드 제목 표시",
           "학년부장 업무분장을 맡을지" in body and "둘째 어린이집 옮길까" in body, body[:120])
+    pushes = [x for x in STATE["log"] if x["action"] == "saveRecord"]
+    check("예시 카드는 시트로 올리지 않음", len(pushes) == 0, str([x["req"].get("record", {}).get("id") for x in pushes]))
     page.screenshot(path=str(OUT / "pc-ledger-with-sheet.png"))
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
