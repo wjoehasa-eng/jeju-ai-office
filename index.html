@@ -393,6 +393,21 @@
     color: var(--ink-3);
     font-size: 13.5px;
   }
+  .empty-log.empty-desk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 44px 20px 40px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.015);
+  }
+  .empty-desk .ed-em { font-size: 30px; line-height: 1; margin-bottom: 4px; }
+  .empty-desk .ed-t { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .empty-desk .ed-d { margin: 0; max-width: 350px; line-height: 1.65; }
+  .empty-desk .ed-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .empty-desk .ed-cnt { margin-left: 3px; font-size: 11px; color: var(--ink-3); }
   .msg-item {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -549,6 +564,8 @@
     outline: none;
   }
   .cmd-input::placeholder { color: var(--ink-3); }
+  .cmd-input:disabled { color: var(--ink-3); cursor: not-allowed; }
+  .cmd-dock.no-agenda .cmd-pills { opacity: 0.45; pointer-events: none; }
   .send-btn {
     width: 34px;
     height: 34px;
@@ -2728,7 +2745,16 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p && Array.isArray(p.members) && Array.isArray(p.agendas)) { stateLoaded = true; return p; }
+        if (p && Array.isArray(p.members) && Array.isArray(p.agendas)) {
+          stateLoaded = true;
+          /* 아주 예전 저장본에는 '지금 안건' 기록이 없을 수 있습니다 — 그때만 가장 최근 미완료 안건으로 이어 갑니다.
+             ""는 '일부러 비운 첫 화면'이므로 건드리지 않습니다. */
+          if (p.activeAgendaId === undefined) {
+            const live = p.agendas.filter(a => a && a.status !== "archived");
+            p.activeAgendaId = live.length ? live[0].id : "";
+          }
+          return p;
+        }
       }
     } catch (e) {}
     return {
@@ -2765,7 +2791,20 @@
     return m.senderId === "director" ? myName() : String(m.senderName || "");
   }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
-  function getAgenda() { return state.agendas.find(a => a.id === state.activeAgendaId) || state.agendas[0] || null; }
+  /* '지금 안건'은 state.activeAgendaId 하나로만 정해집니다.
+     값이 비어 있으면 아무 안건도 열지 않은 '빈 첫 화면'이고, 예전처럼 목록의 첫 안건을
+     대신 띄우지 않습니다. 완료(archived) 안건은 서랍에서 직접 고를 때만 화면에 열립니다. */
+  function getAgenda() { return state.agendas.find(a => a.id === state.activeAgendaId) || null; }
+  /* 저장된 '지금 안건'이 완료됐거나 사라졌으면 첫 화면을 비웁니다(새로고침·클라우드 동기화 뒤에도).
+     ""는 '일부러 비워 둔 첫 화면'이라는 뜻이라 건드리지 않습니다. */
+  function restoreActiveAgenda() {
+    const id = String(state.activeAgendaId || "");
+    if (!id) return false;
+    const found = state.agendas.find(a => String(a.id) === id);
+    if (found && found.status !== "archived") return false;
+    state.activeAgendaId = "";
+    return true;
+  }
   function getMember(id) { return state.members.find(m => m.id === id) || null; }
   function nowTime() {
     try { return new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul" }).format(new Date()); }
@@ -5495,7 +5534,22 @@
     const stream = document.getElementById("logStream");
     renderDecisionStrip();
     renderCounselStrip();
-    if (!ag) { sumMount.innerHTML = ""; stream.innerHTML = `<div class="empty-log">새 안건을 열어 회의를 시작해 보세요.</div>`; return; }
+    if (!ag) {
+      /* 완료로 보낸 안건은 첫 화면에 남기지 않습니다 — 안건이 없을 때는 빈 대기 화면만 보입니다. */
+      sumMount.innerHTML = "";
+      const liveN = state.agendas.filter(a => a.status !== "archived").length;
+      const doneN = state.agendas.filter(a => a.status === "archived").length;
+      stream.innerHTML = `<div class="empty-log empty-desk">
+        <div class="ed-em">🗂️</div>
+        <p class="ed-t">지금 열린 안건이 없어요</p>
+        <p class="ed-d">새 안건을 열면 비서들이 모여 회의를 시작합니다. 완료한 안건은 서랍의 <b>완료</b> 탭에서 다시 볼 수 있어요.</p>
+        <div class="ed-acts">
+          <button type="button" class="btn btn-primary btn-sm" data-empty-new="1">+ 새 안건 열기</button>
+          <button type="button" class="btn btn-soft btn-sm" data-empty-drawer="1">안건 서랍 <span class="ed-cnt">진행 중 ${liveN} · 완료 ${doneN}</span></button>
+        </div>
+      </div>`;
+      return;
+    }
 
     const cslLocked = mindLocked() && agMode(ag) === "counsel";
     sumMount.innerHTML = (ag.summary && !cslLocked)
@@ -5580,6 +5634,20 @@
       <button type="button" class="pop-opt ${ui.modeId === x.id ? "active" : ""}" data-set-m="${x.id}">
         <span>${x.label}</span>
       </button>`).join("");
+  }
+
+  /* 열린 안건이 없으면 지시 입력창을 잠그고 안내 문구로 바꿉니다 — 빈 화면에서 엉뚝한 전송을 막습니다. */
+  function renderComposerState() {
+    const ag = getAgenda();
+    const inp = document.getElementById("cmdInput");
+    const btn = document.getElementById("btnSend");
+    const dock = document.querySelector(".cmd-dock");
+    if (!inp || !btn) return;
+    const off = !ag;
+    inp.disabled = off;
+    btn.disabled = off || !!ui.busy;
+    inp.placeholder = off ? "안건을 열면 비서들에게 지시할 수 있어요" : "안건에 대해 지시하거나 의견을 물어보세요";
+    if (dock) dock.classList.toggle("no-agenda", off);
   }
 
   function renderAgendaDrawer() {
@@ -5779,6 +5847,7 @@
     renderHeader();
     renderLog();
     renderCmdPills();
+    renderComposerState();
     renderProgress();
     syncActors();
     noteAgendaScene(getAgenda(), { notify: false });
@@ -6305,7 +6374,7 @@
   async function handleSend() {
     if (ui.busy) return;
     const ag = getAgenda();
-    if (!ag) return;
+    if (!ag) { showToast("먼저 안건을 열어 주세요"); return; }
 
     const inp = document.getElementById("cmdInput");
     const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
@@ -6395,7 +6464,7 @@
     ui.busy = false;
     setProgress("");
     ui.meetingUntil = nowSec() + 90;
-    document.getElementById("btnSend").disabled = false;
+    renderComposerState();
     renderProgress();
 
     // 시트로 보내지 못했거나 시트 미연결인 피클은 복붙 창 큐로 이어집니다.
@@ -6457,6 +6526,13 @@
   });
 
   document.getElementById("logStream").addEventListener("click", e => {
+    if (e.target.closest("[data-empty-new]")) { openNewAgendaModal(); return; }
+    if (e.target.closest("[data-empty-drawer]")) {
+      ui.agTab = getAgenda() ? getAgenda().status : "active";
+      renderAgendaDrawer();
+      openOverlay("drawerAgenda");
+      return;
+    }
     if (e.target.closest("[data-edit-myname]")) { openMyNameEditor(); return; }
     const ap = e.target.closest("[data-apply-dec]");
     if (ap) {
@@ -6601,13 +6677,18 @@
     if (e.target.id === "btnDelAgenda") { askDeleteAgenda(ag.id); return; }
     const stB = e.target.closest("[data-ag-st]");
     if (stB) {
+      const wasOpen = ag.id === state.activeAgendaId;
       ag.status = stB.dataset.agSt;
       if (ag.status === "archived") {
         ag.messages.push({ id: uid("m"), senderId: "system", senderName: "안건 종결", color: "#69B58C", caption: "아카이브", time: nowTime(), content: "안건을 완료 아카이브로 보관했습니다." });
       }
       ui.agTab = ag.status;
+      /* 완료로 보낸 안건은 그 자리에서 첫 화면에서 비웁니다 — 완료 뒤에 이전 대화가 남지 않게. */
+      if (ag.status === "archived" && wasOpen) state.activeAgendaId = "";
       saveState(); renderAll(); renderAgendaDrawer();
-      showToast(ag.status === "archived" ? "완료 아카이브로 보냈어요" : "안건 상태를 변경했어요");
+      showToast(ag.status === "archived"
+        ? (wasOpen ? "완료 아카이브로 보냈어요 — 첫 화면을 비웠습니다" : "완료 아카이브로 보냈어요")
+        : "안건 상태를 변경했어요");
     }
   });
 
@@ -6645,7 +6726,7 @@
       return `<div class="field"><label>${esc(m.name)} 역할 (선택)</label><input type="text" class="input" data-new-mis="${id}" placeholder="예: 자료 조사 / 리스크 검토" /></div>`;
     }).join("");
   }
-  document.getElementById("btnOpenNewAgenda").addEventListener("click", () => {
+  function openNewAgendaModal() {
     document.getElementById("inNewAgTitle").value = "";
     document.getElementById("inNewAgCtx").value = "";
     ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach(id => { document.getElementById(id).value = ""; });
@@ -6660,7 +6741,8 @@
       <label class="chk-pill"><input type="checkbox" value="${m.id}" ${i < 3 ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
     renderNewAgMissions();
     openOverlay("modalNewAgenda");
-  });
+  }
+  document.getElementById("btnOpenNewAgenda").addEventListener("click", openNewAgendaModal);
   document.getElementById("newAgMemGrid").addEventListener("change", renderNewAgMissions);
   document.querySelectorAll("[data-quick-pick]").forEach(b => b.addEventListener("click", () => {
     const mode = b.dataset.quickPick;
@@ -7461,12 +7543,19 @@
     ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "myName", "activeAgendaId", "sheetUrl"].forEach(k => {
       if (p[k] === undefined) return;
       if (k === "activeAgendaId") {
-        /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다. */
+        /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다.
+           클라우드가 비어 있으면(완료 뒤 빈 첫 화면) 아무 안건이나 대신 열지 않고,
+           완료(archived)된 안건도 첫 화면으로 되살리지 않습니다. */
         if (FB.got.meta) return;
         const id = String(p[k] || "");
-        if (id && state.agendas.some(a => a.id === id)) {
+        if (!id) return;
+        const target = state.agendas.find(a => String(a.id) === id);
+        if (target) {
+          if (target.status === "archived") return;
           if (state.activeAgendaId !== id) { state.activeAgendaId = id; changed = true; }
-        } else if (id) FB.pendingActiveId = id;
+        } else {
+          FB.pendingActiveId = id;
+        }
         return;
       }
       if (fbSig(state[k]) !== fbSig(p[k])) { state[k] = (k === "myName" ? normMyName(p[k]) : p[k]); changed = true; }
@@ -7490,7 +7579,9 @@
     if (!merged) return false;
     if (local && fbAgendaPlain(merged) === fbAgendaPlain(local)) return false;
     if (i >= 0) state.agendas[i] = merged; else state.agendas.push(merged);
-    if (!state.activeAgendaId) state.activeAgendaId = merged.id;
+    /* 열려 있던 안건이 다른 기기에서 완료됐다면 이 기기 첫 화면도 비웁니다.
+       (비었다고 해서 다른 안건을 자동으로 골라 열지는 않습니다.) */
+    if (String(state.activeAgendaId) === String(id) && merged.status === "archived") state.activeAgendaId = "";
     return true;
   }
   function fbApplyAgendaRemoved(id) {
@@ -7499,7 +7590,17 @@
     const i = state.agendas.findIndex(a => String(a.id) === String(id));
     if (i < 0) return false;
     state.agendas.splice(i, 1);
-    if (state.activeAgendaId === String(id)) state.activeAgendaId = state.agendas[0] ? state.agendas[0].id : "";
+    if (state.activeAgendaId === String(id)) state.activeAgendaId = "";
+    return true;
+  }
+  /** 클라우드에 적혀 있던 '지금 안건'을 이 기기에 처음 적용합니다(완료된 안건은 열지 않습니다). */
+  function applyPendingActiveId() {
+    const id = String(FB.pendingActiveId || "");
+    FB.pendingActiveId = "";
+    if (!id) return false;
+    const t = state.agendas.find(a => String(a.id) === id);
+    if (!t || t.status === "archived" || state.activeAgendaId === id) return false;
+    state.activeAgendaId = id;
     return true;
   }
   /** 첫 스냅샷(메타 + 안건 목록)이 서버에서 도착한 뒤에만 이 기기 데이터를 올립니다.
@@ -7517,13 +7618,14 @@
       if (cloudHas) {
         /* 새 기기(저장된 상태 없음)의 기본 예시 안건은 클라우드에 올리지 않고 버립니다. */
         state.agendas = state.agendas.filter(a => FB.knownAgendas.has(String(a.id)) || (a.id !== "ag-weekend" && a.id !== "ag-garmin"));
-        if (!state.agendas.some(a => a.id === state.activeAgendaId)) state.activeAgendaId = state.agendas[0] ? state.agendas[0].id : "";
-        if (FB.pendingActiveId && state.agendas.some(a => a.id === FB.pendingActiveId)) state.activeAgendaId = FB.pendingActiveId;
+        /* 남은 기본 예시가 완료된 안건이면 첫 화면을 비우고, 클라우드가 가리키는 안건만 이어 갑니다. */
+        restoreActiveAgenda();
+        applyPendingActiveId();
         saveLocalState(); renderAll(); fbRenderSettings();
       }
       stateLoaded = true;
-    } else if (FB.pendingActiveId && state.agendas.some(a => a.id === FB.pendingActiveId)) {
-      state.activeAgendaId = FB.pendingActiveId; saveLocalState(); renderAll();
+    } else if (applyPendingActiveId()) {
+      saveLocalState(); renderAll();
     }
     FB.pendingActiveId = "";
     fbMirror();
@@ -8618,7 +8720,7 @@
       const gone = state.agendas.find(a => String(a.id) === id);
       if (gone) {
         state.agendas = state.agendas.filter(a => String(a.id) !== id);
-        if (state.activeAgendaId === id) state.activeAgendaId = (state.agendas[0] || {}).id || "";
+        if (state.activeAgendaId === id) state.activeAgendaId = "";
         st.removed++;
       }
       return;
@@ -8998,7 +9100,7 @@
       return;
     }
     state.agendas = state.agendas.filter(a => agMode(a) !== "counsel");
-    if (!state.agendas.some(a => a.id === state.activeAgendaId)) state.activeAgendaId = (state.agendas[0] || {}).id || "";
+    if (!state.agendas.some(a => a.id === state.activeAgendaId)) state.activeAgendaId = "";
     saveLocalState();
     const api = document.getElementById("inApiKey"); if (api) api.value = "";
     renderAll(); renderSettings();
@@ -11202,6 +11304,8 @@
   window.addEventListener("load", async () => {
     await loadAllBgs();
     probeRelBgs();
+    /* 새로고침·재실행 직후: 저장된 '지금 안건'이 완료됐거나 사라졌으면 빈 첫 화면으로 시작합니다. */
+    if (restoreActiveAgenda()) saveLocalState();
     renderAll();
     resizeCanvas();
     if ((state.pickleQueue || []).length && sheetReady()) startPicklePoll();

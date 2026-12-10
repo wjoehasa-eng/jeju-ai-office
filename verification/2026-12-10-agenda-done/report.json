@@ -1,0 +1,73 @@
+{
+  "start_header": "이번 주말 가족 나들이 코스 결정",
+  "start_agendas": [
+    "이번 주말 가족 나들이 코스 결정",
+    "가민 워치 운동 루틴 정리"
+  ],
+  "start_active": "ag-weekend",
+  "initial_agenda_open": "ok",
+  "after_complete": {
+    "header": "안건 없음",
+    "active": "",
+    "empty_desk": true,
+    "msgs": 0
+  },
+  "complete_clears_first_screen": "ok",
+  "empty_screen_locks_composer": "ok",
+  "after_reload": {
+    "header": "안건 없음",
+    "active": "",
+    "empty_desk": true,
+    "msgs": 0
+  },
+  "reload_keeps_empty_first_screen": "ok",
+  "archived_rows": [
+    "⚖️ 이번 주말 가족 나들이 코스 결정",
+    "💼 가민 워치 운동 루틴 정리"
+  ],
+  "archived_open": {
+    "header": "이번 주말 가족 나들이 코스 결정",
+    "active": "ag-weekend",
+    "msgs": 3
+  },
+  "archived_opens_when_clicked": "ok",
+  "after_view_reload": {
+    "header": "안건 없음",
+    "active": ""
+  },
+  "reload_after_viewing_archived_is_empty": "ok",
+  "new_agenda_msgs": [
+    "msg-item director"
+  ],
+  "new_agenda_and_chat_work": "ok",
+  "complete_with_other_live": {
+    "header": "안건 없음",
+    "active": "",
+    "titles": [
+      "남겨 둘 진행 안건",
+      "완료 뒤 새 안건",
+      "이번 주말 가족 나들이 코스 결정",
+      "가민 워치 운동 루틴 정리"
+    ]
+  },
+  "complete_does_not_auto_open_other": "ok",
+  "after_resume_reload_header": "완료 뒤 새 안건",
+  "resume_archived_keeps_open": "ok",
+  "empty_state_buttons_work": "ok",
+  "mobile_empty": {
+    "overflow": false,
+    "acts": [
+      [
+        89,
+        32
+      ],
+      [
+        157,
+        32
+      ]
+    ]
+  },
+  "mobile_empty_state": "ok",
+  "errors": [],
+  "failures": []
+}
