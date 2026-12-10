@@ -583,6 +583,157 @@
   .send-btn:active { transform: scale(0.95); }
   .send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 
+  /* ==========================================================================
+     📎 파일 첨부 (입력창 · 안건 모달 · 회의록 말풍선)
+     ========================================================================== */
+  .cmd-attach {
+    width: 34px; height: 34px; flex: 0 0 34px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 16px;
+    transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+  .cmd-attach:hover { background: var(--surface-hover); color: var(--gold); }
+  .cmd-attach:active { transform: scale(0.94); }
+  .cmd-attach.on { background: var(--gold-soft); color: var(--gold); }
+  .cmd-attach:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .att-strip {
+    display: flex; align-items: center; gap: 8px;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
+  }
+  .att-strip:empty { display: none; }
+  .att-strip::-webkit-scrollbar { display: none; }
+  .att-pill {
+    position: relative; flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    max-width: 228px; height: 44px;
+    padding: 4px 26px 4px 5px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    text-align: left;
+  }
+  .att-pill img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--bg); display: block; }
+  .att-pill .att-ic {
+    width: 34px; height: 34px; flex: 0 0 34px;
+    border-radius: 8px; display: grid; place-items: center;
+    background: var(--gold-soft); font-size: 15px;
+  }
+  .att-pill .att-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .att-pill .att-nm { font-size: 11.5px; font-weight: 600; color: var(--ink); max-width: 132px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att-pill .att-sz { font-size: 10px; color: var(--ink-3); }
+  .att-pill .att-x {
+    position: absolute; top: -5px; right: -5px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--danger); color: #FFF;
+    font-size: 10px; font-weight: 800;
+    display: grid; place-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+  .att-pill.pending { opacity: 0.6; }
+  .cmd-bar.dragover {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold-soft), 0 18px 40px -14px rgba(0, 0, 0, 0.75);
+  }
+  .cmd-bar.dragover::after {
+    content: "여기에 놓으면 첨부됩니다";
+    position: absolute; inset: 0;
+    border-radius: 22px;
+    display: grid; place-items: center;
+    background: rgba(15, 20, 27, 0.86);
+    color: var(--gold); font-size: 12.5px; font-weight: 700;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* 회의록 말풍선 안의 첨부 */
+  .msg-atts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .msg-att-img {
+    width: 104px; height: 104px;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    display: block;
+  }
+  .msg-att-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msg-att-file {
+    display: inline-flex; align-items: center; gap: 8px;
+    max-width: 100%;
+    padding: 7px 11px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    font-size: 12px; color: var(--ink-2);
+  }
+  .msg-att-file .att-ic2 { font-size: 14px; }
+  .msg-att-file b { color: var(--ink); font-weight: 600; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msg-att-txt { width: 100%; }
+  .msg-att-txt > summary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 11px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    font-size: 12px; color: var(--ink-2); cursor: pointer;
+    list-style: none;
+  }
+  .msg-att-txt > summary::-webkit-details-marker { display: none; }
+  .msg-att-txt > summary b { color: var(--ink); font-weight: 600; }
+  .att-pre {
+    margin-top: 6px; padding: 10px 12px;
+    max-height: 190px; overflow: auto;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    font-size: 11.5px; line-height: 1.55; color: var(--ink-2);
+    white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* 안건 자료 줄 (회의록 위) */
+  .ag-files {
+    margin: 0 0 10px;
+    padding: 9px 11px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .ag-files-lb { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+  .ag-files .msg-att-file { background: var(--surface); padding: 5px 9px; }
+  .ag-files .msg-att-img { width: 40px; height: 40px; border-radius: 9px; }
+  .ag-files .ag-del-att {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(224, 108, 108, 0.16); color: var(--danger);
+    font-size: 10px; font-weight: 800; display: grid; place-items: center;
+  }
+
+  /* 첨부 확대 보기 (라이트박스) */
+  .att-viewer {
+    position: fixed; inset: 0; z-index: 70;
+    background: rgba(8, 11, 16, 0.95);
+    display: none; flex-direction: column;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .att-viewer.open { display: flex; }
+  .att-viewer-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px; font-weight: 600; color: var(--ink);
+  }
+  .att-viewer-head > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att-viewer-body { flex: 1; min-height: 0; display: grid; place-items: center; overflow: auto; }
+  .att-viewer-body img { max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; }
+  .att-viewer-body iframe { width: 100%; height: 100%; border: none; border-radius: 12px; background: #FFF; }
+  .att-viewer-body pre {
+    width: 100%; height: 100%; overflow: auto;
+    background: var(--surface); border-radius: 12px; padding: 14px;
+    font-size: 12.5px; line-height: 1.6; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .newag-attach-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
   /* Popovers */
   .popover {
     position: absolute;
@@ -1754,6 +1905,7 @@
   <div id="decisionStripMount"></div>
   <div id="counselStripMount"></div>
   <div id="summaryMount"></div>
+  <div id="agFilesMount"></div>
   <div id="progressMount" hidden></div>
   <section class="log-stream" id="logStream" aria-live="polite"></section>
 </main>
@@ -1778,7 +1930,11 @@
     <div class="popover" id="popTarget"></div>
     <div class="popover" id="popMode"></div>
 
+    <div class="att-strip" id="cmdAttStrip"></div>
     <div class="cmd-row">
+      <input type="file" id="attInput" multiple hidden
+             accept="image/*,.pdf,.txt,.md,.markdown,.csv,.json,.html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.py,.yml,.yaml,.xml,.log,.ini,.conf,.sh,.sql,.gs,.tsv" />
+      <button type="button" class="cmd-attach" id="btnAttach" aria-label="파일 첨부" title="사진 · PDF · 문서 첨부">📎</button>
       <textarea class="cmd-input" id="cmdInput" rows="1" placeholder="안건에 대해 지시하거나 의견을 물어보세요"></textarea>
       <button type="button" class="send-btn" id="btnSend" aria-label="지시 보내기">↑</button>
     </div>
@@ -2175,6 +2331,16 @@
       <textarea class="textarea" id="inNewAgCtx" placeholder="핵심 조건이나 배경을 간단히 적어 주세요"></textarea>
     </div>
     <div class="field">
+      <div class="newag-attach-row">
+        <label>📎 참고 파일 첨부 (사진·PDF·문서)</label>
+        <button type="button" class="btn btn-soft btn-sm" id="btnNewAgAttach">파일 선택</button>
+      </div>
+      <input type="file" id="newAgAttInput" multiple hidden
+             accept="image/*,.pdf,.txt,.md,.markdown,.csv,.json,.html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.py,.yml,.yaml,.xml,.log,.ini,.conf,.sh,.sql,.gs,.tsv" />
+      <div class="att-strip" id="newAgAttStrip"></div>
+      <p class="card-desc">첨부한 자료는 <b>안건에 저장되어 첫 회의부터 모든 AI가 함께 봅니다.</b> 사진은 긴 변 1280px로 자동 축소되고, 텍스트 파일은 30,000자까지 읽습니다.</p>
+    </div>
+    <div class="field">
       <div class="row-between">
         <label>소집할 비서</label>
         <div class="row-gap">
@@ -2394,6 +2560,15 @@
       <button type="button" id="fbgOff">이 기기에서만 쓰기</button>
     </div>
   </div>
+</div>
+
+<!-- ATTACHMENT VIEWER (사진 확대 · PDF · 텍스트) -->
+<div class="att-viewer" id="attViewer" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="att-viewer-head">
+    <span id="attViewerName">첨부 파일</span>
+    <button type="button" class="icon-btn" id="btnAttViewerClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="att-viewer-body" id="attViewerBody"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2773,7 +2948,14 @@
     };
   }
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) {
+      /* 첨부로 저장 공간이 찬 경우: 조용히 실패하면 앱이 이전 화면으로 돌아간 것처럼 보입니다. */
+      if (!ui.quotaWarned) {
+        ui.quotaWarned = true;
+        showToast("이 기기 저장 공간이 가득 찼어요 — 오래된 첨부나 완료 안건을 정리해 주세요");
+      }
+    }
     fbMirrorSoon();
     sheetPushSoon();
   }
@@ -5532,6 +5714,7 @@
     const ag = getAgenda();
     const sumMount = document.getElementById("summaryMount");
     const stream = document.getElementById("logStream");
+    renderAgendaFiles();
     renderDecisionStrip();
     renderCounselStrip();
     if (!ag) {
@@ -5598,6 +5781,7 @@
             </div>
           </div>
           <div class="msg-body">${fmtMd(m.content)}</div>
+          ${msgAttsHtml(m)}
           ${m.error ? `<div class="msg-err">${esc(m.error)}</div>` : ""}
         </article>`;
     }).join("");
@@ -6214,6 +6398,315 @@
   }
 
   /* ==========================================================================
+     📎 파일 첨부 (사진 · PDF · 텍스트/코드 문서)
+     --------------------------------------------------------------------------
+     · 이미지: Canvas로 긴 변 1280px · JPEG 0.82(투명 PNG는 PNG 유지)로 줄여 dataURL 저장
+     · 텍스트: UTF-8로 읽어 파일당 30,000자까지 (넘으면 잘라 안내)
+     · PDF: Base64 dataURL로 저장해 OpenRouter 파일 파트로 전달
+     · 용량: Firestore 1MB 문서 제한을 넘지 않도록 안건 하나 전체 첨부 합계를 620KB로,
+             메시지·안건자료 각각 450KB로 막고 넘으면 토스트로 알립니다.
+     ========================================================================== */
+  const ATT_TEXT_MAX = 30000;
+  const ATT_MSG_MAX = 450 * 1024;
+  const ATT_AGENDA_MAX = 450 * 1024;
+  const ATT_DOC_MAX = 620 * 1024;
+  const ATT_PROMPT_BIN_MAX = 4 * 1024 * 1024;
+  const ATT_IMG_EDGE = 1280;
+  const ATT_IMG_Q = 0.82;
+  const ATT_TEXT_EXT = ["txt", "text", "md", "markdown", "csv", "tsv", "json", "html", "htm", "css", "scss", "js", "mjs", "cjs", "ts", "tsx", "jsx", "py", "yml", "yaml", "xml", "log", "ini", "conf", "cfg", "sh", "bat", "sql", "gs", "java", "c", "cpp", "h", "rb", "go", "rs", "svg"];
+  let pendingAtts = [];   // 입력창에 붙여 둔 파일 (전송하면 메시지로 이동)
+  let newAgAtts = [];     // 새 안건 모달에 붙여 둔 참고 파일
+
+  function attUtf8(s) {
+    try { return new TextEncoder().encode(String(s || "")).length; } catch (e) { return String(s || "").length; }
+  }
+  function attDataBytes(data) {
+    const s = String(data || "");
+    const i = s.indexOf(",");
+    if (i < 0) return 0;
+    return Math.max(0, Math.round((s.length - i - 1) * 0.75));
+  }
+  function attSize(bytes) {
+    const b = Number(bytes) || 0;
+    if (b < 1024) return b + "B";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(b < 10 * 1024 ? 1 : 0) + "KB";
+    return (b / (1024 * 1024)).toFixed(1) + "MB";
+  }
+  function attExt(name) {
+    const m = /[.]([A-Za-z0-9]+)$/.exec(String(name || ""));
+    return m ? m[1].toLowerCase() : "";
+  }
+  function attKindOf(file) {
+    const type = String((file && file.type) || "").toLowerCase();
+    const ext = attExt(file && file.name);
+    if (type === "application/pdf" || ext === "pdf") return "pdf";
+    if (type.indexOf("image/") === 0 && ext !== "svg") return "image";
+    if (type.indexOf("text/") === 0 || ATT_TEXT_EXT.indexOf(ext) >= 0) return "text";
+    if (/json|javascript|xml|csv|yaml|x-sh|sql/.test(type)) return "text";
+    return "";
+  }
+  function attIcon(kind) { return kind === "pdf" ? "📄" : kind === "image" ? "🖼️" : "📝"; }
+  function attLabel(kind) { return kind === "pdf" ? "PDF" : kind === "image" ? "사진" : "텍스트"; }
+  function attTotal(list) { return (list || []).reduce((n, f) => n + (Number(f && f.bytes) || 0), 0); }
+  function attAgendaUsed(ag) {
+    if (!ag) return 0;
+    let n = attTotal(ag.files);
+    (ag.messages || []).forEach(m => { n += attTotal(m.files); });
+    return n;
+  }
+
+  /* 불러온(클라우드·백업) 첨부도 안전한 모양으로만 받습니다. */
+  function attSanitize(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    let total = 0;
+    list.forEach(f => {
+      if (!f || !f.name) return;
+      const kind = ["image", "pdf", "text"].indexOf(f.kind) >= 0 ? f.kind : "";
+      if (!kind) return;
+      const data = kind === "text" ? "" : String(f.data || "");
+      const text = kind === "text" ? String(f.text || "").slice(0, ATT_TEXT_MAX) : "";
+      const bytes = Number(f.bytes) || (data ? attDataBytes(data) : attUtf8(text));
+      if (!bytes || total + bytes > ATT_DOC_MAX) return;
+      total += bytes;
+      const rec = { id: String(f.id || uid("att")), name: String(f.name).slice(0, 120), kind, mime: String(f.mime || ""), bytes };
+      if (kind === "text") { rec.text = text; rec.chars = text.length; rec.truncated = !!f.truncated || text.length >= ATT_TEXT_MAX; }
+      else rec.data = data;
+      out.push(rec);
+    });
+    return out;
+  }
+
+  function fileToDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result || ""));
+      r.onerror = () => rej(new Error("파일을 읽지 못했어요"));
+      r.readAsDataURL(file);
+    });
+  }
+  function canvasHasAlpha(ctx, w, h) {
+    try {
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const step = Math.max(4, Math.floor((w * h) / 40000) * 4);
+      for (let i = 3; i < data.length; i += step) { if (data[i] < 250) return true; }
+    } catch (e) { return true; }
+    return false;
+  }
+  async function attReadImage(file) {
+    const url = URL.createObjectURL(file);
+    let img;
+    try {
+      img = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = () => rej(new Error("이미지를 열지 못했어요"));
+        i.src = url;
+      });
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 1500); }
+    const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+    if (!w0 || !h0) throw new Error("이미지 크기를 읽지 못했어요");
+    const scale = Math.min(1, ATT_IMG_EDGE / Math.max(w0, h0));
+    const w = Math.max(1, Math.round(w0 * scale)), h = Math.max(1, Math.round(h0 * scale));
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, w, h);
+    const keepAlpha = canvasHasAlpha(ctx, w, h);
+    const mime = keepAlpha ? "image/png" : "image/jpeg";
+    const data = keepAlpha ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", ATT_IMG_Q);
+    return { kind: "image", mime, data, bytes: attDataBytes(data), w, h };
+  }
+  async function attFromFile(file) {
+    const kind = attKindOf(file);
+    if (!kind) throw new Error(`${file.name} — 지원하지 않는 형식이에요`);
+    const name = String(file.name || "file").slice(0, 120);
+    if (kind === "image") {
+      const img = await attReadImage(file);
+      return Object.assign({ name }, img);
+    }
+    if (kind === "pdf") {
+      if (file.size > ATT_DOC_MAX) throw new Error(`${name} — PDF가 너무 커요(${attSize(file.size)})`);
+      const data = await fileToDataURL(file);
+      return { name, kind, mime: "application/pdf", data, bytes: attDataBytes(data) };
+    }
+    const raw = await file.text();
+    const text = raw.slice(0, ATT_TEXT_MAX);
+    return {
+      name, kind, mime: String(file.type || "text/plain"), text, chars: text.length,
+      truncated: raw.length > ATT_TEXT_MAX, bytes: attUtf8(text) + attUtf8(name)
+    };
+  }
+
+  function attHolder(which) { return which === "newAg" ? newAgAtts : pendingAtts; }
+  function attDuplicated(list, rec) {
+    return (list || []).some(f => f.name === rec.name && f.kind === rec.kind && Math.abs((f.bytes || 0) - (rec.bytes || 0)) < 6);
+  }
+  async function addAttFiles(fileList, which) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return 0;
+    const holder = attHolder(which);
+    const cap = which === "newAg" ? ATT_AGENDA_MAX : ATT_MSG_MAX;
+    const ag = getAgenda();
+    const skipped = [];
+    let added = 0;
+    setAttBusy(which, true);
+    try {
+      for (const f of files) {
+        try {
+          const rec = await attFromFile(f);
+          if (attDuplicated(holder, rec)) { skipped.push(`${rec.name} — 이미 붙였어요`); continue; }
+          if (attTotal(holder) + rec.bytes > cap) { skipped.push(`${rec.name} — ${which === "newAg" ? "안건 자료" : "메시지"} 첨부는 ${attSize(cap)}까지예요`); continue; }
+          const used = ag ? attAgendaUsed(ag) + (which === "newAg" ? 0 : attTotal(newAgAtts)) : 0;
+          if (ag && used + rec.bytes > ATT_DOC_MAX) { skipped.push(`${rec.name} — 이 안건 첨부 한도(${attSize(ATT_DOC_MAX)})에 걸려요`); continue; }
+          rec.id = uid("att");
+          holder.push(rec);
+          added++;
+        } catch (err) { skipped.push(err && err.message ? err.message : String(err)); }
+      }
+    } finally { setAttBusy(which, false); }
+    renderAttStrip(which);
+    if (skipped.length) showToast(skipped[0] + (skipped.length > 1 ? ` 외 ${skipped.length - 1}건` : ""));
+    else if (added) showToast(`📎 ${added}개 첨부했어요`);
+    return added;
+  }
+  function setAttBusy(which, busy) {
+    const btn = document.getElementById(which === "newAg" ? "btnNewAgAttach" : "btnAttach");
+    if (!btn) return;
+    if (which === "newAg") { btn.disabled = busy; btn.textContent = busy ? "읽는 중…" : "파일 선택"; }
+    else btn.classList.toggle("on", busy || pendingAtts.length > 0);
+  }
+
+  function attPillHtml(f, i, which) {
+    const thumb = f.kind === "image"
+      ? `<img src="${f.data}" alt="" />`
+      : `<span class="att-ic">${attIcon(f.kind)}</span>`;
+    const sub = attSize(f.bytes) + (f.kind === "text" && f.truncated ? " · 앞 3만자" : "");
+    return `<div class="att-pill" data-att-which="${which}" data-att-idx="${i}" title="${esc(f.name)} — 눌러서 보기">
+      ${thumb}
+      <span class="att-meta"><span class="att-nm">${esc(f.name)}</span><span class="att-sz">${esc(sub)}</span></span>
+      <button type="button" class="att-x" data-att-del="${i}" data-att-delwhich="${which}" aria-label="${esc(f.name)} 첨부 삭제">✕</button>
+    </div>`;
+  }
+  function renderAttStrip(which) {
+    const el = document.getElementById(which === "newAg" ? "newAgAttStrip" : "cmdAttStrip");
+    if (!el) return;
+    const list = attHolder(which);
+    el.innerHTML = list.map((f, i) => attPillHtml(f, i, which)).join("");
+    if (which === "cmd") {
+      const btn = document.getElementById("btnAttach");
+      if (btn) btn.classList.toggle("on", list.length > 0);
+    }
+  }
+  function removeAtt(which, idx) {
+    const list = attHolder(which);
+    if (idx < 0 || idx >= list.length) return;
+    list.splice(idx, 1);
+    renderAttStrip(which);
+  }
+
+  /* ---- 첨부 미리보기(라이트박스) ---- */
+  function openAttViewer(att) {
+    if (!att) return;
+    const v = document.getElementById("attViewer");
+    const body = document.getElementById("attViewerBody");
+    if (!v || !body) return;
+    document.getElementById("attViewerName").textContent = `${attIcon(att.kind)} ${att.name} · ${attSize(att.bytes)}`;
+    if (att.kind === "image") body.innerHTML = `<img src="${att.data}" alt="${esc(att.name)}" />`;
+    else if (att.kind === "pdf") body.innerHTML = `<iframe src="${att.data}" title="${esc(att.name)}"></iframe>`;
+    else body.innerHTML = `<pre>${esc(att.text || "")}${att.truncated ? "\n\n…(앞 30,000자까지 저장)" : ""}</pre>`;
+    v.classList.add("open");
+    v.setAttribute("aria-hidden", "false");
+  }
+  function closeAttViewer() {
+    const v = document.getElementById("attViewer");
+    if (!v) return;
+    v.classList.remove("open");
+    v.setAttribute("aria-hidden", "true");
+    const body = document.getElementById("attViewerBody");
+    if (body) body.innerHTML = "";
+  }
+
+  /* ---- 회의록 말풍선 렌더 ---- */
+  function msgAttsHtml(m) {
+    const list = Array.isArray(m && m.files) ? m.files : [];
+    if (!list.length) return "";
+    return `<div class="msg-atts">${list.map((f, i) => {
+      if (f.kind === "image") {
+        return `<button type="button" class="msg-att-img" data-att-msg="${esc(m.id)}" data-att-i="${i}" title="${esc(f.name)} — 눌러서 크게 보기"><img src="${f.data}" alt="${esc(f.name)}" loading="lazy" /></button>`;
+      }
+      if (f.kind === "pdf") {
+        return `<button type="button" class="msg-att-file" data-att-msg="${esc(m.id)}" data-att-i="${i}"><span class="att-ic2">📄</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`;
+      }
+      return `<details class="msg-att-txt"><summary><span>📝</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span>${f.truncated ? `<span>· 앞 3만자</span>` : ""}</summary><pre class="att-pre">${esc(f.text || "")}${f.truncated ? "\n\n…(앞 30,000자까지)" : ""}</pre></details>`;
+    }).join("")}</div>`;
+  }
+  function findMsgAtt(msgId, idx) {
+    const ag = getAgenda();
+    const m = ag && (ag.messages || []).find(x => x.id === msgId);
+    const list = m && m.files;
+    return list && list[idx] ? list[idx] : null;
+  }
+
+  /* ---- 안건 자료 줄 (회의록 위) ---- */
+  function renderAgendaFiles() {
+    const mount = document.getElementById("agFilesMount");
+    if (!mount) return;
+    const ag = getAgenda();
+    const files = (ag && Array.isArray(ag.files)) ? ag.files : [];
+    if (!files.length || (mindLocked() && agMode(ag) === "counsel")) { mount.innerHTML = ""; return; }
+    mount.innerHTML = `<div class="ag-files">
+      <span class="ag-files-lb">📎 안건 자료 ${files.length}</span>
+      ${files.map((f, i) => f.kind === "image"
+        ? `<button type="button" class="msg-att-img" data-agfile="${i}" title="${esc(f.name)}"><img src="${f.data}" alt="${esc(f.name)}" loading="lazy" /></button>`
+        : `<button type="button" class="msg-att-file" data-agfile="${i}"><span class="att-ic2">${attIcon(f.kind)}</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`).join("")}
+    </div>`;
+  }
+
+  /* ---- AI 전달: 프롬프트 글 + 멀티모달 파트 ---- */
+  function attTextBlock(list, cap) {
+    const texts = (list || []).filter(f => f && f.kind === "text" && f.text);
+    if (!texts.length) return "";
+    return texts.map(f => {
+      const body = cap && f.text.length > cap ? f.text.slice(0, cap) + `\n…(${f.text.length - cap}자 생략)` : f.text;
+      const note = f.truncated ? ` (앞 ${ATT_TEXT_MAX.toLocaleString()}자까지 읽음)` : "";
+      return `[첨부 파일: ${f.name}]${note}\n${body}`;
+    }).join("\n\n");
+  }
+  function attNameLine(list) {
+    const items = (list || []).filter(Boolean);
+    if (!items.length) return "";
+    return "첨부 파일: " + items.map(f => `${f.name}(${attLabel(f.kind)}, ${attSize(f.bytes)})`).join(", ");
+  }
+  function attPromptList(ag) {
+    const out = [];
+    const seen = new Set();
+    const push = f => { if (f && f.id && !seen.has(f.id)) { seen.add(f.id); out.push(f); } else if (f && !f.id) out.push(f); };
+    (ag && ag.files || []).forEach(push);
+    ((ag && ag.messages) || []).slice(-8).forEach(m => (m.files || []).forEach(push));
+    return out;
+  }
+  function attBinaryParts(list) {
+    const parts = [];
+    let total = 0;
+    let skipped = 0;
+    (list || []).forEach(f => {
+      if (!f || (f.kind !== "image" && f.kind !== "pdf") || !f.data) return;
+      if (total + (f.bytes || 0) > ATT_PROMPT_BIN_MAX) { skipped++; return; }
+      total += f.bytes || 0;
+      if (f.kind === "image") parts.push({ type: "image_url", image_url: { url: f.data } });
+      else parts.push({ type: "file", file: { filename: f.name, file_data: f.data } });
+    });
+    return { parts, skipped };
+  }
+  function buildUserContent(prompt, parts) {
+    if (!parts || !parts.length) return prompt;   // 이미지·PDF가 없으면 기존 문자열 포맷 그대로
+    return [{ type: "text", text: prompt }].concat(parts);
+  }
+
+  /* ==========================================================================
      ORCHESTRATION (OPENROUTER API + DEMO MODE + MANUAL BRIDGE)
      ========================================================================== */
   function modeBrief(ag, m) {
@@ -6256,30 +6749,45 @@
     return "";
   }
 
-  function buildPrompt(ag, m, directive, md) {
+  function buildPrompt(ag, m, directive, md, atts) {
     const mis = (ag.missions && ag.missions[m.id]) || "";
-    const recent = (ag.messages || []).slice(-8).map(x => `[${senderLabel(x)}] ${x.content}`).join("\n");
+    const recent = (ag.messages || []).slice(-8).map(x => {
+      const block = attTextBlock(x.files, 1500);
+      return `[${senderLabel(x)}] ${x.content}${block ? "\n" + block : ""}`;
+    }).join("\n");
+    const agendaText = attTextBlock(ag.files);
+    const nowText = attTextBlock(atts);
+    const nowBin = (atts || []).filter(f => f.kind === "image" || f.kind === "pdf");
     return [
       `# 안건: ${ag.title}`,
       ag.context ? `배경: ${ag.context}` : "",
+      (ag.files && ag.files.length)
+        ? `# 안건 참고 파일 (${ag.files.length}개) — 첫 회의부터 함께 봐야 하는 자료입니다\n${attNameLine(ag.files)}${agendaText ? "\n\n" + agendaText : ""}`
+        : "",
       state.globalCtx ? `사용자 배경지식: ${state.globalCtx}` : "",
       ag.summary ? `요약 메모리: ${ag.summary}` : "",
       mis ? `이번 안건 당신의 역할: ${mis}` : "",
       modeBrief(ag, m),
       recent ? `\n# 최근 회의록\n${recent}` : "",
-      `\n# ${myName()} 지시 (${md.label})\n${directive}`
+      `\n# ${myName()} 지시 (${md.label})\n${directive}`,
+      (atts && atts.length)
+        ? `${attNameLine(atts)}${nowBin.length ? " — 사진·PDF는 이 요청에 파일로 함께 전달했습니다." : ""}${nowText ? "\n\n" + nowText : ""}`
+        : ""
     ].filter(Boolean).join("\n");
   }
 
-  async function callApi(m, ag, directive, md) {
+  async function callApi(m, ag, directive, md, atts) {
     const baseModel = getActiveModelId(m);
     const modelId = baseModel + (state.webSearch ? ":online" : "");
     const mis = (ag.missions && ag.missions[m.id]) || "";
+    const prompt = buildPrompt(ag, m, directive, md, atts);
+    const bin = attBinaryParts(attPromptList(ag));
     const sys = [
       `당신은 제주 AI 비서실의 '${m.name}' 비서입니다.`,
       m.basePrompt || "",
       mis ? `이번 안건 역할: ${mis}` : "",
       modeBrief(ag, m),
+      bin.parts.length ? "요청에 첨부된 사진·PDF·텍스트 자료를 직접 확인하고, 자료의 내용을 근거로 답하세요. 자료에 없는 내용은 추측이라고 밝히세요." : "",
       agMode(ag) === "counsel"
         ? "한국어로 담백하고 진정성 있게 대화하세요. 반드시 위 '# 현재 상담 단계 지침'의 규칙(특히 1단계 조언 금지)과 분량을 철저히 따르세요."
         : "한국어로 간결하고 실용적으로 3~5문장 내외로 답변하세요."
@@ -6297,7 +6805,7 @@
         model: modelId,
         messages: [
           { role: "system", content: sys },
-          { role: "user", content: buildPrompt(ag, m, directive, md) }
+          { role: "user", content: buildUserContent(prompt, bin.parts) }
         ]
       })
     });
@@ -6380,7 +6888,21 @@
 
     const inp = document.getElementById("cmdInput");
     const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
-    const directive = inp.value.trim() || md.prompt;
+    const msgAtts = pendingAtts.slice();
+    const typed = inp.value.trim();
+    /* 파일만 붙이고 글 없이 보내도 동작 — 첨부를 가리키는 기본 지시문을 씁니다. */
+    const ATT_ASK = {
+      opinion: "의견을 주세요", research: "내용을 조사해 보고해 주세요",
+      critique: "허점과 리스크를 비판적으로 검토해 주세요", blindspot: "빠뜨린 경우의 수와 숨은 전제를 짚어 주세요",
+      summary: "핵심을 최종 정리해 주세요"
+    };
+    const directive = typed || (msgAtts.length
+      ? `첨부한 자료 ${msgAtts.length}개를 확인하고 ${ATT_ASK[md.id] || "의견을 주세요"}.`
+      : md.prompt);
+    if (msgAtts.length && attAgendaUsed(ag) + attTotal(msgAtts) > ATT_DOC_MAX) {
+      showToast(`이 안건의 첨부가 ${attSize(ATT_DOC_MAX)} 한도에 가까워요 — 회의록의 오래된 첨부를 지우거나 새 안건으로 나눠 주세요`);
+      return;
+    }
     const att = (ag.attendees || []).map(getMember).filter(Boolean);
     const targets = ui.targetId === "ALL" ? att : [getMember(ui.targetId)].filter(Boolean);
     if (!targets.length) { showToast("먼저 참석자를 소집해 주세요"); return; }
@@ -6395,17 +6917,25 @@
     ag.messages.push({
       id: uid("m"), senderId: "director", senderName: myName(), color: "#E5AC53",
       mission: `${ui.targetId === "ALL" ? "참석자 전원" : targets[0].name} · ${md.label}`,
-      caption: "", time: nowTime(), content: directive
+      caption: "", time: nowTime(), content: directive,
+      files: msgAtts.length ? JSON.parse(JSON.stringify(msgAtts)) : undefined
     });
     ag.updatedAt = todayStr();
+    pendingAtts = [];
+    renderAttStrip("cmd");
     inp.value = ""; inp.style.height = "auto";
     saveState(); renderLog();
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 
+    /* 시트 브릿지 행의 지시 열에도 파일 이름이 남게 합니다. */
+    const sheetDirective = msgAtts.length
+      ? `${directive} [\uCCA8\uBD80: ${msgAtts.map(f => f.name).join(", ")}]`
+      : directive;
+
     // 수동 브릿지 대상자만 있고 시트 브릿지도 없으면: 복붙 창을 순서대로(큐) 엽니다.
     if (!apiTargets.length && manualTargets.length && !useSheet) {
       ui.bridgeTotal = manualTargets.length;
-      ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
+      ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md, msgAtts) }));
       openNextBridgeInQueue();
       return;
     }
@@ -6420,7 +6950,7 @@
       setProgress(`${m.name} 답변 생성 중 (${i}/${apiTargets.length})`);
       setActorStatus(m.id, { thinking: true, bubbleText: "생각 정리 중..." });
       try {
-        const res = state.apiKey ? await callApi(m, ag, directive, md) : await runDemo(m, ag, directive, md);
+        const res = state.apiKey ? await callApi(m, ag, directive, md, msgAtts) : await runDemo(m, ag, directive, md);
         state.spendKrw = (state.spendKrw || 0) + res.krw;
         ag.messages.push({
           id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
@@ -6447,7 +6977,7 @@
       for (const m of manualTargets) {
         setProgress(`피클에게 요청 전달 중 (${m.name})`);
         try {
-          await pickleEnqueue(ag, m, directive, md, buildPrompt(ag, m, directive, md));
+          await pickleEnqueue(ag, m, sheetDirective, md, buildPrompt(ag, m, directive, md, msgAtts));
           sentToSheet.push(m.name);
         } catch (err) {
           showToast(`${m.name} — 시트 전송 실패, 복붙 창으로 넘어갑니다`);
@@ -6473,7 +7003,7 @@
     const bridgeRemaining = manualTargets.filter(m => sentToSheet.indexOf(m.name) < 0);
     if (bridgeRemaining.length) {
       ui.bridgeTotal = bridgeRemaining.length;
-      ui.bridgeQueue = bridgeRemaining.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
+      ui.bridgeQueue = bridgeRemaining.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md, msgAtts) }));
       openNextBridgeInQueue();
     }
   }
@@ -6596,6 +7126,108 @@
   cmdInput.addEventListener("input", () => { cmdInput.style.height = "auto"; cmdInput.style.height = Math.min(cmdInput.scrollHeight, 128) + "px"; });
   cmdInput.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } });
   document.getElementById("btnSend").addEventListener("click", handleSend);
+
+  /* ==========================================================================
+     📎 첨부 배선 — 버튼·드래그&드롭·클립보드 붙여넣기·말풍선 열기
+     ========================================================================== */
+  const attInput = document.getElementById("attInput");
+  document.getElementById("btnAttach").addEventListener("click", () => {
+    if (!getAgenda()) { showToast("먼저 안건을 열어 주세요"); return; }
+    attInput.click();
+  });
+  attInput.addEventListener("change", async () => {
+    const picked = Array.from(attInput.files || []);
+    attInput.value = "";
+    await addAttFiles(picked, "cmd");
+  });
+  document.getElementById("cmdAttStrip").addEventListener("click", e => {
+    const x = e.target.closest("[data-att-del]");
+    if (x) { removeAtt("cmd", Number(x.dataset.attDel)); return; }
+    const pill = e.target.closest("[data-att-idx]");
+    if (pill) { const a = pendingAtts[Number(pill.dataset.attIdx)]; if (a) openAttViewer(a); }
+  });
+  document.getElementById("btnNewAgAttach").addEventListener("click", () => document.getElementById("newAgAttInput").click());
+  const newAgAttInput = document.getElementById("newAgAttInput");
+  newAgAttInput.addEventListener("change", async () => {
+    const picked = Array.from(newAgAttInput.files || []);
+    newAgAttInput.value = "";
+    await addAttFiles(picked, "newAg");
+  });
+  document.getElementById("newAgAttStrip").addEventListener("click", e => {
+    const x = e.target.closest("[data-att-del]");
+    if (x) { removeAtt("newAg", Number(x.dataset.attDel)); return; }
+    const pill = e.target.closest("[data-att-idx]");
+    if (pill) { const a = newAgAtts[Number(pill.dataset.attIdx)]; if (a) openAttViewer(a); }
+  });
+
+  /* 드래그&드롭: 입력창·새 안건 모달에 파일을 떨어뜨리면 붙습니다. */
+  function wireAttDrop(el, which, isOn) {
+    if (!el) return;
+    let depth = 0;
+    el.addEventListener("dragenter", e => {
+      if (!isOn()) return;
+      e.preventDefault(); depth++;
+      el.classList.add("dragover");
+    });
+    el.addEventListener("dragover", e => { if (isOn()) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+    el.addEventListener("dragleave", e => { if (!isOn()) return; depth = Math.max(0, depth - 1); if (!depth) el.classList.remove("dragover"); });
+    el.addEventListener("drop", async e => {
+      if (!isOn()) return;
+      e.preventDefault(); depth = 0;
+      el.classList.remove("dragover");
+      const files = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files : null;
+      if (files && files.length) await addAttFiles(files, which);
+    });
+  }
+  wireAttDrop(document.querySelector(".cmd-bar"), "cmd", () => !!getAgenda());
+  wireAttDrop(document.querySelector("#modalNewAgenda .sheet-body"), "newAg", () => document.getElementById("modalNewAgenda").classList.contains("open"));
+
+  /* 클립보드 이미지 붙여넣기: 입력창(또는 화면 빈 곳)에 붙이면 입력창 첨부로 들어갑니다. */
+  document.addEventListener("paste", e => {
+    const cd = e.clipboardData;
+    if (!cd) return;
+    const items = Array.from(cd.items || []);
+    const files = items.filter(it => it.kind === "file").map(it => it.getAsFile()).filter(Boolean);
+    if (!files.length) return;
+    const t = e.target;
+    const inNewAg = !!(t && t.closest && t.closest("#modalNewAgenda"));
+    const inComposer = !t || t === document.body || (t.closest && (t.closest(".cmd-dock") || t === cmdInput));
+    const which = inNewAg ? "newAg" : inComposer ? "cmd" : "";
+    if (!which) return;
+    if (which === "cmd" && !getAgenda()) { showToast("먼저 안건을 열어 주세요"); return; }
+    e.preventDefault();
+    addAttFiles(files.map((f, i) => {
+      /* 붙여넣은 이미지는 이름이 없어 "image.png"로 붙이고 시각을 덧붙입니다. */
+      if (!f.name || f.name === "image.png") {
+        const ext = (f.type.split("/")[1] || "png").replace("jpeg", "jpg");
+        return new File([f], `\uBD99\uC5EC\uB123\uAE30-${nowTime().replace(":", "")}${i ? "-" + (i + 1) : ""}.${ext}`, { type: f.type });
+      }
+      return f;
+    }), which);
+  });
+
+  /* 말풍선·안건 자료 열기 · 라이트박스 닫기 */
+  document.getElementById("logStream").addEventListener("click", e => {
+    const av = e.target.closest("[data-att-msg]");
+    if (av) {
+      const a = findMsgAtt(av.dataset.attMsg, Number(av.dataset.attI));
+      if (a) openAttViewer(a);
+      return;
+    }
+  });
+  document.getElementById("agFilesMount").addEventListener("click", e => {
+    const af = e.target.closest("[data-agfile]");
+    if (!af) return;
+    const ag = getAgenda();
+    const list = (ag && ag.files) || [];
+    const a = list[Number(af.dataset.agfile)];
+    if (a) openAttViewer(a);
+  });
+  document.getElementById("btnAttViewerClose").addEventListener("click", closeAttViewer);
+  document.getElementById("attViewer").addEventListener("click", e => {
+    if (e.target === e.currentTarget || e.target.id === "attViewerBody") closeAttViewer();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAttViewer(); });
 
   // Manual Bridge Modal
   document.getElementById("btnCopyBridgePrompt").addEventListener("click", () => copyText(document.getElementById("bridgePromptBox").value));
@@ -6731,6 +7363,8 @@
   function openNewAgendaModal() {
     document.getElementById("inNewAgTitle").value = "";
     document.getElementById("inNewAgCtx").value = "";
+    newAgAtts = [];
+    renderAttStrip("newAg");
     ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach(id => { document.getElementById(id).value = ""; });
     newAgCatManual = false; newAgDtypeManual = false;
     newAgMindCatManual = false; setNewAgMindCatUI("나·감정"); setNewAgMoodUI(2);
@@ -6884,7 +7518,8 @@
       id: uid("ag"), title, context: ctx,
       mode: newAgMode, options: newAgMode === "decision" ? options : [],
       status: "active", updatedAt: today,
-      attendees, missions, summary: "", messages: []
+      attendees, missions, summary: "", messages: [],
+      files: newAgAtts.length ? JSON.parse(JSON.stringify(newAgAtts)) : []
     };
     if (newAgMode === "decision") {
       const sug = suggestDecisionMeta(title, ctx);
@@ -6913,8 +7548,11 @@
     state.agendas.unshift(ag);
     state.activeAgendaId = ag.id;
     ui.agTab = "active";
+    const attachedCount = newAgAtts.length;
+    newAgAtts = [];
+    renderAttStrip("newAg");
     saveState(); renderAll(); closeAll();
-    showToast(AG_MODES[newAgMode].emoji + " 새 안건을 열었어요");
+    showToast(AG_MODES[newAgMode].emoji + " 새 안건을 열었어요" + (attachedCount ? ` · 참고 파일 ${attachedCount}개` : ""));
   });
 
   // Attendee & Role Sheet
@@ -7338,6 +7976,7 @@
       decision: (mode === "decision" || ag.decision) ? cleanDecisionObj(ag.decision, ag.options) : null,
       counsel: (mode === "counsel" || ag.counsel) ? cleanCounselObj(ag.counsel, ag) : null,
       updatedAt: ag.updatedAt || "", attendees: ag.attendees || [], missions: ag.missions || {},
+      files: ag.files || [],
       summary: ag.summary || "", messages: ag.messages || []
     });
   }
@@ -7370,6 +8009,12 @@
     ag.missions = (ag.missions && typeof ag.missions === "object") ? ag.missions : {};
     ag.summary = String(ag.summary || "");
     ag.messages = Array.isArray(ag.messages) ? ag.messages.filter(m => m && m.id) : [];
+    ag.files = attSanitize(ag.files);
+    ag.messages.forEach(m => {
+      if (!m.files) return;
+      const safe = attSanitize(m.files);
+      if (safe.length) m.files = safe; else delete m.files;
+    });
     return ag;
   }
   /** 두 기기에서 같은 안건을 고쳤을 때: 최신 rev 쪽을 기준으로 하되, 회의록과 경우의 수 결정 필드를 안전하게 합칩니다. */
@@ -7390,6 +8035,7 @@
     out.missions = Object.assign({}, other.missions || {}, base.missions || {});
     if (!(out.options && out.options.length)) out.options = other.options || [];
     if (!(out.attendees && out.attendees.length)) out.attendees = other.attendees || [];
+    if (!(out.files && out.files.length)) out.files = other.files || [];
     if (out.mode === "decision" || out.decision || other.decision) {
       const bd = cleanDecisionObj(out.decision, out.options);
       const od = cleanDecisionObj(other.decision, other.options);
@@ -11346,6 +11992,20 @@
       };
     },
     endMeeting() { ui.meetingActive = false; ui.meetingUntil = 0; layoutCast(false); renderSpaceTabs(); },
+    /* 첨부 상태 (읽기 전용) — 검증 스크립트가 칩·저장 상태를 확인합니다. */
+    attachments() {
+      const ag = getAgenda();
+      const brief = list => (list || []).map(f => ({ id: f.id, name: f.name, kind: f.kind, bytes: f.bytes, chars: f.chars || 0, truncated: !!f.truncated }));
+      return {
+        pending: brief(pendingAtts),
+        newAgenda: brief(newAgAtts),
+        agendaFiles: brief(ag && ag.files),
+        messageFiles: ((ag && ag.messages) || []).filter(m => (m.files || []).length)
+          .map(m => ({ id: m.id, sender: m.senderId, files: brief(m.files) })),
+        usedBytes: ag ? attAgendaUsed(ag) : 0,
+        msgMax: ATT_MSG_MAX, agendaMax: ATT_AGENDA_MAX, docMax: ATT_DOC_MAX, textMax: ATT_TEXT_MAX
+      };
+    },
     gather() { gatherForMeeting(getAgenda()); },
     setSpace(id) { setSpace(id); },
     /* 경우의 수 시트 연동 상태(읽기 전용) */

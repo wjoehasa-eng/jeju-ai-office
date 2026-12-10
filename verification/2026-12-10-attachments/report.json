@@ -1,0 +1,154 @@
+{
+  "setup.api_key_saved": {
+    "ok": true,
+    "extra": "test-key"
+  },
+  "composer.attach_button_visible": {
+    "ok": true,
+    "extra": ""
+  },
+  "composer.agenda_open": {
+    "ok": true,
+    "extra": "ag-weekend"
+  },
+  "payload.plain_message_stays_string": {
+    "ok": true,
+    "extra": "<class 'str'>"
+  },
+  "attach.three_files": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhdsbwfsujh\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsbwlzlqh\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsbwwhzy4\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}]"
+  },
+  "attach.kinds": {
+    "ok": true,
+    "extra": "['image', 'pdf', 'text']"
+  },
+  "attach.chips_show_name_size": {
+    "ok": true,
+    "extra": "jeju-hallasan.png\n11KB\n✕ | 📝\nmeeting-notes.txt\n297B\n✕ | 📄\nreference.pdf\n423B\n✕"
+  },
+  "attach.image_resized_1280": {
+    "ok": true,
+    "extra": "1280x788"
+  },
+  "attach.image_jpeg_dataurl": {
+    "ok": true,
+    "extra": "data:image/jpeg;base64"
+  },
+  "attach.chip_opens_viewer": {
+    "ok": true,
+    "extra": ""
+  },
+  "attach.remove_chip": {
+    "ok": true,
+    "extra": ""
+  },
+  "attach.paste_image": {
+    "ok": true,
+    "extra": "['붙여넣기-1855.png']"
+  },
+  "attach.drag_drop": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhdscmp7m7r\", \"name\": \"drop-note.txt\", \"kind\": \"text\", \"bytes\": 44, \"chars\": 13, \"truncated\": false}]"
+  },
+  "attach.drop_visual_reset": {
+    "ok": true,
+    "extra": ""
+  },
+  "send.default_directive_when_attachment_only": {
+    "ok": true,
+    "extra": "첨부한 자료 3개를 확인하고 의견을 주세요."
+  },
+  "send.bubble_renders_attachments": {
+    "ok": true,
+    "extra": "{\"body\": \"첨부한 자료 3개를 확인하고 의견을 주세요.\", \"atts\": 3, \"img\": true, \"file\": 1, \"txt\": 1}"
+  },
+  "send.pending_cleared": {
+    "ok": true,
+    "extra": ""
+  },
+  "send.message_files_saved": {
+    "ok": true,
+    "extra": "[{\"id\": \"m-mxhdscuen4ri\", \"sender\": \"director\", \"files\": [{\"id\": \"att-mxhdsbwfsujh\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \""
+  },
+  "payload.called": {
+    "ok": true,
+    "extra": "2 calls"
+  },
+  "payload.multimodal_array": {
+    "ok": true,
+    "extra": "<class 'list'>"
+  },
+  "payload.parts_types": {
+    "ok": true,
+    "extra": "['text', 'image_url', 'file']"
+  },
+  "payload.text_file_inlined": {
+    "ok": true,
+    "extra": "[첨부 파일: meeting-notes.txt]\n제주 비서실 회의 메모\n- 이번 주 안건: 희윤이 겨울 방학 계획\n- 예산: 30만원 이내\n- 후보: 스케이트장,"
+  },
+  "payload.image_dataurl": {
+    "ok": true,
+    "extra": ""
+  },
+  "payload.pdf_file_part": {
+    "ok": true,
+    "extra": "{\"filename\": \"reference.pdf\", \"file_data\": \"data:application/pdf;base64,JVBERi0xLjQK\"}"
+  },
+  "newagenda.chips": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhdsg97chs0\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsg98vwot\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsgafq9d5\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+  },
+  "newagenda.saved_to_agenda": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhdsg97chs0\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsg98vwot\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsgafq9d5\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+  },
+  "newagenda.cleared_pending": {
+    "ok": true,
+    "extra": ""
+  },
+  "newagenda.files_row_visible": {
+    "ok": true,
+    "extra": "📎 안건 자료 3\n📝\nmeeting-notes.txt\n297B\n📄\nreference.pdf\n423B"
+  },
+  "newagenda.first_meeting_multimodal": {
+    "ok": true,
+    "extra": "['text', 'file', 'image_url']"
+  },
+  "newagenda.first_meeting_prompt": {
+    "ok": true,
+    "extra": "# 안건 참고 파일 (3개) — 첫 회의부터 함께 봐야 하는 자료입니다\n첨부 파일: meeting-notes.txt(텍스트, 297B), ref"
+  },
+  "guard.rejects_oversized_single": {
+    "ok": true,
+    "extra": "0 vs 0"
+  },
+  "guard.toast_shown": {
+    "ok": true,
+    "extra": "big-700k.pdf — PDF가 너무 커요(700KB)"
+  },
+  "guard.accepts_300k": {
+    "ok": true,
+    "extra": "1 vs 1"
+  },
+  "guard.rejects_message_total_over_450k": {
+    "ok": true,
+    "extra": "1 vs 1"
+  },
+  "regression.agenda_drawer": {
+    "ok": true,
+    "extra": ""
+  },
+  "mobile.390_no_horizontal_overflow": {
+    "ok": true,
+    "extra": "{\"doc\": 390, \"win\": 390, \"bar\": 356, \"barW\": 356}"
+  },
+  "mobile.viewer_fits": {
+    "ok": true,
+    "extra": ""
+  },
+  "console.no_errors": {
+    "ok": true,
+    "extra": ""
+  }
+}
