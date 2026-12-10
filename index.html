@@ -8696,6 +8696,15 @@
     if (mm && mm.classList.contains("open")) renderMindModal();
     showToast("🔒 마음기록을 잠갔습니다");
   }
+  /** 잠금 단추 한 번: PIN이 있으면 바로 잠그고, 없으면 설정의 프라이버시 칸으로 안내합니다. */
+  function mindLockButtonClick() {
+    if (mindPinOn()) { mindLockNow(); return; }
+    renderSettings();
+    openOverlay("modalSettings");
+    const sec = document.getElementById("mindPrivacySection");
+    if (sec) setTimeout(() => { try { sec.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }, 120);
+    showToast("PIN 4자리를 정하면 한 번에 잠글 수 있어요");
+  }
   function mindPinSetFromInputs() {
     const a = (document.getElementById("inPin1") || {}).value || "";
     const b = (document.getElementById("inPin2") || {}).value || "";
@@ -8738,7 +8747,7 @@
     const clr = document.getElementById("btnPinClear");
     if (clr) clr.disabled = !mindPinOn();
     const lockBtn = document.getElementById("btnMindLockNow");
-    if (lockBtn) lockBtn.hidden = !mindPinOn();
+    if (lockBtn) { lockBtn.hidden = false; lockBtn.textContent = mindPinOn() ? "🔒 즉시 잠금" : "🔒 PIN 켜기"; }
   }
   /** 공용 PC 마무리 — 이 기기의 민감한 사본(마음기록·시트 주소·PIN·API 키)만 지웁니다. */
   function mindWipeLocal() {
@@ -8778,7 +8787,7 @@
     on("btnPinLock", "click", mindLockNow);
     on("btnPinClear", "click", mindPinClear);
     on("btnWipeLocal", "click", mindWipeLocal);
-    on("btnMindLockNow", "click", mindLockNow);
+    on("btnMindLockNow", "click", mindLockButtonClick);
     mindRenderSettings();
   }
   msInit();
@@ -9999,7 +10008,7 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     const lockBtn = document.getElementById("btnMindLockNow");
-    if (lockBtn) lockBtn.hidden = !mindPinOn();
+    if (lockBtn) { lockBtn.hidden = false; lockBtn.textContent = mindPinOn() ? "🔒 즉시 잠금" : "🔒 PIN 켜기"; }
     if (mindLocked()) { renderMindLockScreen(); return; }
     if (ui.mindView === "card") renderMindCardView();
     else if (ui.mindView === "stats") renderMindStatsView();

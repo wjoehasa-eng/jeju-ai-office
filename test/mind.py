@@ -429,6 +429,7 @@ with sync_playwright() as pw:
     page.evaluate("() => window.__jeju.openMind('ledger')")
     page.wait_for_timeout(500)
     check("장부는 그대로 열림", "마음기록" in page.inner_text("#mindModalBody"))
+    check("PIN 없으면 'PIN 켜기' 단추", "PIN 켜기" in page.inner_text("#btnMindLockNow"), page.inner_text("#btnMindLockNow"))
     page.screenshot(path=str(OUT / "pc-settings-mind-error.png"))
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
