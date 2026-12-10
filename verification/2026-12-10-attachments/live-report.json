@@ -1,0 +1,43 @@
+{
+  "live.sw_v14": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.attach_button": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.new_agenda_attach_ui": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.chips_three": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhe0v0uqno9\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe0v12pzi4\", \"name\": \"live-note.txt\", \"kind\": \"text\", \"bytes\": 72, \"chars\": 25, \"truncated\": false}, {\"id\": \"att-mxhe0v13d1a2\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false}]"
+  },
+  "live.image_resized": {
+    "ok": true,
+    "extra": "{'w': 1280, 'h': 853}"
+  },
+  "live.viewer": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.new_agenda_chips": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.agenda_files_row": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhe0wbpgj3v\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe0wbqysx9\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false}]"
+  },
+  "live.mobile_no_overflow": {
+    "ok": true,
+    "extra": "{\"doc\": 390, \"win\": 390}"
+  },
+  "live.no_console_errors": {
+    "ok": true,
+    "extra": ""
+  },
+  "_checked_at": "2026-12-10T19:01:51+0900"
+}

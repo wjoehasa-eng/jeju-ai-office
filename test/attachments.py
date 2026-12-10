@@ -346,6 +346,16 @@ def main():
         check("newagenda.first_meeting_prompt", "# 안건 참고 파일" in fm_text and "[첨부 파일: meeting-notes.txt]" in fm_text,
               fm_text[fm_text.find("# 안건 참고 파일"):][:80])
 
+        # 안건 자료 빼기 — 두 번 눌러 확인
+        page.click("#agFilesMount [data-agfdel='1']")
+        page.wait_for_timeout(300)
+        check("newagenda.delete_needs_second_click", len(att(page)["agendaFiles"]) == 3)
+        page.click("#agFilesMount [data-agfdel='1']")
+        page.wait_for_timeout(400)
+        check("newagenda.delete_agenda_file", len(att(page)["agendaFiles"]) == 2,
+              json.dumps(att(page)["agendaFiles"], ensure_ascii=False))
+        page.screenshot(path=str(OUT / "05b-agenda-file-deleted.png"))
+
         # ---------------------------------------------------------------- 6) 용량 가드
         n0 = len(att(page)["pending"])
         page.set_input_files("#attInput", [str(FIX / "big-700k.pdf")])

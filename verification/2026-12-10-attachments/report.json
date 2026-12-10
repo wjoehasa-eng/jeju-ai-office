@@ -17,7 +17,7 @@
   },
   "attach.three_files": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhdsbwfsujh\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsbwlzlqh\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsbwwhzy4\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhe1rj8je1o\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe1rje5rm0\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe1rjogl01\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}]"
   },
   "attach.kinds": {
     "ok": true,
@@ -45,11 +45,11 @@
   },
   "attach.paste_image": {
     "ok": true,
-    "extra": "['붙여넣기-1855.png']"
+    "extra": "['붙여넣기-1902.png']"
   },
   "attach.drag_drop": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhdscmp7m7r\", \"name\": \"drop-note.txt\", \"kind\": \"text\", \"bytes\": 44, \"chars\": 13, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhe1sagswwf\", \"name\": \"drop-note.txt\", \"kind\": \"text\", \"bytes\": 44, \"chars\": 13, \"truncated\": false}]"
   },
   "attach.drop_visual_reset": {
     "ok": true,
@@ -69,7 +69,7 @@
   },
   "send.message_files_saved": {
     "ok": true,
-    "extra": "[{\"id\": \"m-mxhdscuen4ri\", \"sender\": \"director\", \"files\": [{\"id\": \"att-mxhdsbwfsujh\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \""
+    "extra": "[{\"id\": \"m-mxhe1simkc7l\", \"sender\": \"director\", \"files\": [{\"id\": \"att-mxhe1rj8je1o\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \""
   },
   "payload.called": {
     "ok": true,
@@ -97,11 +97,11 @@
   },
   "newagenda.chips": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhdsg97chs0\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsg98vwot\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsgafq9d5\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhe1w1fpvkz\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe1w1iyqq1\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe1w2oj8nd\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "newagenda.saved_to_agenda": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhdsg97chs0\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhdsg98vwot\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhdsgafq9d5\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhe1w1fpvkz\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe1w1iyqq1\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe1w2oj8nd\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "newagenda.cleared_pending": {
     "ok": true,
@@ -109,7 +109,7 @@
   },
   "newagenda.files_row_visible": {
     "ok": true,
-    "extra": "📎 안건 자료 3\n📝\nmeeting-notes.txt\n297B\n📄\nreference.pdf\n423B"
+    "extra": "📎 안건 자료 3\n📝\nmeeting-notes.txt\n297B\n✕\n📄\nreference.pdf\n423B\n✕\n✕"
   },
   "newagenda.first_meeting_multimodal": {
     "ok": true,
@@ -118,6 +118,14 @@
   "newagenda.first_meeting_prompt": {
     "ok": true,
     "extra": "# 안건 참고 파일 (3개) — 첫 회의부터 함께 봐야 하는 자료입니다\n첨부 파일: meeting-notes.txt(텍스트, 297B), ref"
+  },
+  "newagenda.delete_needs_second_click": {
+    "ok": true,
+    "extra": ""
+  },
+  "newagenda.delete_agenda_file": {
+    "ok": true,
+    "extra": "[{\"id\": \"att-mxhe1w1fpvkz\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe1w2oj8nd\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "guard.rejects_oversized_single": {
     "ok": true,
