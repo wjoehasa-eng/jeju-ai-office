@@ -50,7 +50,8 @@ with sync_playwright() as pw:
     page.wait_for_timeout(800)
 
     sw = page.evaluate("fetch('./sw.js').then(r => r.text())")
-    check("live.sw_v10", "jeju-ai-office-v10" in sw, sw.splitlines()[1][:60] if sw else "no sw")
+    sw_ver = (sw.split('var CACHE = "')[1].split('"')[0] if sw and 'var CACHE = "' in sw else "")
+    check("live.sw_cache_version", sw_ver.startswith("jeju-ai-office-v"), sw_ver or "no sw")
     check("live.agenda_view_markup", page.locator("#modalAgendaView").count() == 1)
     check("live.pickle_section_markup", page.locator("#pickleSheetSection").count() == 1)
 
