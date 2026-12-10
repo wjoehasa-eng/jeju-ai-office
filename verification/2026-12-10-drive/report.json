@@ -1,0 +1,154 @@
+{
+  "report": {
+    "settings.drive_ready": {
+      "ok": true,
+      "extra": ""
+    },
+    "settings.drive_badge": {
+      "ok": true,
+      "extra": "연결됨"
+    },
+    "settings.ping_ok": {
+      "ok": true,
+      "extra": "연결 성공 · 폴더 「제주AI비서실_첨부파일」 · 파일 0개 · 오후 8:02:43"
+    },
+    "settings.ping_called": {
+      "ok": true,
+      "extra": "1"
+    },
+    "attach.big_pdf_allowed": {
+      "ok": true,
+      "extra": "[{\"id\": \"att-mxhg78u82ggb\", \"name\": \"drive-big-guide.pdf\", \"kind\": \"pdf\", \"bytes\": 921801, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhg78vb5tpg\", \"name\": \"drive-photo.png\", \"kind\": \"image\", \"bytes\": 23493, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
+    },
+    "attach.no_upload_before_send": {
+      "ok": true,
+      "extra": "0"
+    },
+    "upload.two_files": {
+      "ok": true,
+      "extra": "['drive-big-guide.pdf', 'drive-photo.png']"
+    },
+    "upload.pdf_is_big": {
+      "ok": true,
+      "extra": "921801"
+    },
+    "upload.agenda_id_included": {
+      "ok": true,
+      "extra": "ag-weekend"
+    },
+    "save.message_has_two": {
+      "ok": true,
+      "extra": "[{'id': 'att-mxhg78u82ggb', 'name': 'drive-big-guide.pdf', 'kind': 'pdf', 'bytes': 921801, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-1', 'hasData': False, 'hasThumb': False}, {'id': 'att-mxhg78vb5tpg', 'name': 'drive-photo.png', 'kind': 'image', 'bytes': 23493, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-2', 'hasData': False, 'hasThumb': True}]"
+    },
+    "save.drive_ids_saved": {
+      "ok": true,
+      "extra": "['drv-1', 'drv-2']"
+    },
+    "save.no_inline_data": {
+      "ok": true,
+      "extra": "[{'id': 'att-mxhg78u82ggb', 'name': 'drive-big-guide.pdf', 'kind': 'pdf', 'bytes': 921801, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-1', 'hasData': False, 'hasThumb': False}, {'id': 'att-mxhg78vb5tpg', 'name': 'drive-photo.png', 'kind': 'image', 'bytes': 23493, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-2', 'hasData': False, 'hasThumb': True}]"
+    },
+    "save.image_thumb_saved": {
+      "ok": true,
+      "extra": "[{'id': 'att-mxhg78u82ggb', 'name': 'drive-big-guide.pdf', 'kind': 'pdf', 'bytes': 921801, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-1', 'hasData': False, 'hasThumb': False}, {'id': 'att-mxhg78vb5tpg', 'name': 'drive-photo.png', 'kind': 'image', 'bytes': 23493, 'chars': 0, 'truncated': False, 'driveFileId': 'drv-2', 'hasData': False, 'hasThumb': True}]"
+    },
+    "save.state_doc_small": {
+      "ok": true,
+      "extra": "6KB"
+    },
+    "save.no_pdf_base64_in_state": {
+      "ok": true,
+      "extra": "[{\"name\": \"drive-big-guide.pdf\", \"kind\": \"pdf\", \"driveFileId\": true, \"hasData\": false, \"thumbLen\": 0, \"bytes\": 921801}, {\"name\": \"drive-photo.png\", \"kind\": \"image\", \"driveFileId\": true, \"hasData\": false, \"thumbLen\": 1639, \"bytes\": 23493}]"
+    },
+    "ai.multimodal_parts": {
+      "ok": true,
+      "extra": "['text', 'file', 'image_url']"
+    },
+    "ai.image_multimodal_dataurl": {
+      "ok": true,
+      "extra": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+    },
+    "reload.files_kept": {
+      "ok": true,
+      "extra": "[('pdf', 'drv-1', False), ('image', 'drv-2', False)]"
+    },
+    "reload.thumb_visible": {
+      "ok": true,
+      "extra": ""
+    },
+    "viewer.image_from_drive": {
+      "ok": true,
+      "extra": "data:image/jpeg;base64 / ['drv-2']"
+    },
+    "viewer.pdf_from_drive": {
+      "ok": true,
+      "extra": "['drv-2', 'drv-1']"
+    },
+    "ai.after_reload_multimodal": {
+      "ok": true,
+      "extra": "['text', 'file', 'image_url']"
+    },
+    "newagenda.file_on_drive": {
+      "ok": true,
+      "extra": "[{\"id\": \"att-mxhg8uwn77hx\", \"name\": \"drive-big-guide.pdf\", \"kind\": \"pdf\", \"bytes\": 921801, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"drv-3\", \"hasData\": false, \"hasThumb\": false}]"
+    },
+    "delete.called_on_drive": {
+      "ok": true,
+      "extra": "['drv-3']"
+    },
+    "delete.removed_locally": {
+      "ok": true,
+      "extra": "[]"
+    },
+    "off.drive_not_ready": {
+      "ok": true,
+      "extra": ""
+    },
+    "off.big_pdf_rejected": {
+      "ok": true,
+      "extra": "drive-big-guide.pdf — PDF가 너무 커요(900KB · 한도 620KB)"
+    },
+    "off.no_pending_chip": {
+      "ok": true,
+      "extra": "[]"
+    },
+    "off.small_text_still_works": {
+      "ok": true,
+      "extra": "[{'id': 'att-mxhg8yb6y01m', 'name': 'drive-memo.txt', 'kind': 'text', 'bytes': 76, 'chars': 26, 'truncated': False, 'driveFileId': '', 'hasData': False, 'hasThumb': False}]"
+    },
+    "mobile.settings_no_overflow": {
+      "ok": true,
+      "extra": "{'doc': 390, 'win': 390, 'sheet': 362}"
+    },
+    "console.no_errors": {
+      "ok": true,
+      "extra": "[]"
+    },
+    "errors": [],
+    "uploads": [
+      {
+        "name": "drive-big-guide.pdf",
+        "mime": "application/pdf",
+        "bytes": 921801,
+        "agendaId": "ag-weekend"
+      },
+      {
+        "name": "drive-photo.png",
+        "mime": "image/jpeg",
+        "bytes": 23493,
+        "agendaId": "ag-weekend"
+      },
+      {
+        "name": "drive-big-guide.pdf",
+        "mime": "application/pdf",
+        "bytes": 921801,
+        "agendaId": "ag-mxhg8v7ubida"
+      }
+    ],
+    "deletes": [
+      "drv-3"
+    ]
+  },
+  "failures": [],
+  "errors": []
+}

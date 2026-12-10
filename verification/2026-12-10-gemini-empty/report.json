@@ -1,0 +1,128 @@
+{
+  "report": {
+    "setup.api_key": {
+      "ok": true,
+      "extra": ""
+    },
+    "payload.gemini_called": {
+      "ok": true,
+      "extra": "1"
+    },
+    "payload.max_tokens_present": {
+      "ok": true,
+      "extra": "4096"
+    },
+    "payload.gemini_reasoning_low": {
+      "ok": true,
+      "extra": "{'effort': 'low'}"
+    },
+    "payload.two_images_multimodal": {
+      "ok": true,
+      "extra": "['text', 'image_url', 'image_url']"
+    },
+    "payload.other_model_has_max_tokens": {
+      "ok": true,
+      "extra": "4096"
+    },
+    "payload.other_model_no_reasoning": {
+      "ok": true,
+      "extra": "['model', 'messages', 'max_tokens']"
+    },
+    "parse.array_content_used": {
+      "ok": true,
+      "extra": "사진 두 장 보고 의견 주세요 / 사진 두 장을 보니 바다와 오름이 함께 있습니다. / 좋습니다. 사진을 보니 이동 동선부터 정리하는 게 좋겠습니다."
+    },
+    "parse.no_error_bubble": {
+      "ok": true,
+      "extra": "['', '', '']"
+    },
+    "retry.called_twice": {
+      "ok": true,
+      "extra": "2"
+    },
+    "retry.first_attempt_budget": {
+      "ok": true,
+      "extra": "(4096, {'effort': 'low'})"
+    },
+    "retry.second_attempt_raised_budget": {
+      "ok": true,
+      "extra": "8192"
+    },
+    "retry.second_attempt_minimal_effort": {
+      "ok": true,
+      "extra": "{'effort': 'minimal'}"
+    },
+    "retry.answer_recorded": {
+      "ok": true,
+      "extra": "['빈 응답 재시도 확인', '좋습니다. 사진을 보니 이동 동선부터 정리하는 게 좋겠', '좋습니다. 사진을 보니 이동 동선부터 정리하는 게 좋겠']"
+    },
+    "retry.no_error_bubble": {
+      "ok": true,
+      "extra": "['', '', '']"
+    },
+    "empty.called_twice": {
+      "ok": true,
+      "extra": "2"
+    },
+    "empty.error_message_shown": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "empty.reason_in_message": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "empty.reasoning_only_hint": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "empty.app_not_stuck_busy": {
+      "ok": true,
+      "extra": ""
+    },
+    "param.retried_without_reasoning": {
+      "ok": true,
+      "extra": "2"
+    },
+    "param.first_had_reasoning": {
+      "ok": true,
+      "extra": "['model', 'messages', 'max_tokens', 'reasoning']"
+    },
+    "param.second_without_reasoning": {
+      "ok": true,
+      "extra": "['model', 'messages', 'max_tokens']"
+    },
+    "param.answer_recorded": {
+      "ok": true,
+      "extra": "['reasoning 파라미터 거부 확인', '좋습니다. 사진을 보니 이동 동선부터 정리하', '좋습니다. 사진을 보니 이동 동선부터 정리하']"
+    },
+    "param.no_error_bubble": {
+      "ok": true,
+      "extra": "['', '', '']"
+    },
+    "mobile.390_no_horizontal_overflow": {
+      "ok": true,
+      "extra": "{'doc': 390, 'win': 390}"
+    },
+    "console.no_errors": {
+      "ok": true,
+      "extra": "[]"
+    },
+    "errors": [],
+    "payload_models": [
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5"
+    ]
+  },
+  "failures": [],
+  "errors": []
+}

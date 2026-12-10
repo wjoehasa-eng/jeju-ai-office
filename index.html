@@ -2196,6 +2196,37 @@
       </details>
     </section>
 
+    <!-- ☁️ 구글 드라이브 첨부 저장소 -->
+    <section class="card-block" id="driveSection">
+      <div class="row-between">
+        <span class="card-title">☁️ 드라이브 첨부 저장소 <span class="fb-badge" id="driveBadge">미연결</span></span>
+      </div>
+      <p class="card-desc">사진·PDF를 <b>내 구글 드라이브</b>의 「제주AI비서실_첨부파일」 폴더에 올리고, 안건에는 <b>파일 정보만</b> 남깁니다. 그래서 안건 620KB·Firestore 1MB 제한 없이 <b>파일당 15MB까지</b> 쓸 수 있습니다. 연결하지 않으면 지금처럼 작은 파일을 앱 안에 직접 저장합니다.</p>
+      <div class="field">
+        <label for="inDriveUrl">Apps Script 웹앱 URL (…/exec)</label>
+        <div class="row-gap">
+          <input type="text" class="input" id="inDriveUrl" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;" spellcheck="false" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveDrive">저장</button>
+        </div>
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft btn-sm" id="btnDriveTest">연결 테스트</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnDriveOff">연결 해제</button>
+        <a class="btn btn-outline btn-sm" href="https://github.com/wjoehasa-eng/jeju-ai-office/blob/main/apps-script/DriveBridge.gs" target="_blank" rel="noopener">DriveBridge.gs 보기</a>
+      </div>
+      <div class="fb-status" id="driveInfo"></div>
+      <div class="fb-msg" id="driveMsg"></div>
+      <details class="sheet-help">
+        <summary>처음 한 번만 — 드라이브 저장소 준비 순서</summary>
+        <ol>
+          <li>script.google.com → 새 프로젝트 → <code>DriveBridge.gs</code> 전체를 붙여넣고 저장합니다.</li>
+          <li>배포 → <b>새 배포 → 웹 앱</b> · 실행 계정 <b>나</b> · 액세스 권한 <b>모든 사용자</b>로 배포합니다.</li>
+          <li>나온 웹앱 URL(<code>…/exec</code>)을 위 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b>를 누릅니다.</li>
+        </ol>
+        <p style="margin-top:8px;">파일은 내 드라이브에 <b>비공개</b>로 저장되고, 앱에서 볼 때만 이 웹앱을 거쳐 읽습니다. URL은 Firebase 동기화로 PC·휴대폰에 함께 저장됩니다.</p>
+      </details>
+    </section>
+
     <!-- 커스텀 배경 (선택) -->
     <section class="card-block">
       <div class="card-title">🖼️ 커스텀 배경 (선택)</div>
@@ -2341,7 +2372,7 @@
       <input type="file" id="newAgAttInput" multiple hidden
              accept="image/*,.pdf,.txt,.md,.markdown,.csv,.json,.html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.py,.yml,.yaml,.xml,.log,.ini,.conf,.sh,.sql,.gs,.tsv" />
       <div class="att-strip" id="newAgAttStrip"></div>
-      <p class="card-desc">첨부한 자료는 <b>안건에 저장되어 첫 회의부터 모든 AI가 함께 봅니다.</b> 사진은 긴 변 1280px로 자동 축소되고, 텍스트 파일은 30,000자까지 읽습니다.</p>
+      <p class="card-desc">첨부한 자료는 <b>안건에 저장되어 첫 회의부터 모든 AI가 함께 봅니다.</b> 사진은 긴 변 1280px로 자동 축소되고, 텍스트 파일은 30,000자까지 읽습니다. <b>☁️ 드라이브 저장소</b>를 연결하면 파일당 15MB까지 붙일 수 있습니다.</p>
     </div>
     <div class="field">
       <div class="row-between">
@@ -2919,6 +2950,7 @@
   };
   state.pickleQueue = Array.isArray(state.pickleQueue) ? state.pickleQueue : [];
   state.sheetUrl = String(state.sheetUrl || "");
+  state.driveUrl = String(state.driveUrl || "");   // ☁️ 드라이브 첨부 저장소(Apps Script 웹앱) 주소 — Firebase 설정과 함께 동기화
   state.myName = normMyName(state.myName);   // 내 호칭(발화자 이름) — 기본값 "지휘자"
 
   function loadState() {
@@ -2947,6 +2979,7 @@
       myName: DEFAULT_MY_NAME,
       spendKrw: 0,
       sheetUrl: "",
+      driveUrl: "",
       pickleQueue: [],
       members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
       agendas: JSON.parse(JSON.stringify(SAMPLE_AGENDAS)),
@@ -5995,6 +6028,7 @@
     const su = document.getElementById("inSheetUrl");
     if (su) su.value = state.sheetUrl || "";
     renderSheetBridge();
+    renderDriveBridge();
     fbRenderSettings();
     syRenderSettings();
     msRenderSettings();
@@ -6222,6 +6256,61 @@
       : "URL이 없으면 예전처럼 프롬프트를 복사해 붙여넣는 창이 뜹니다. (API 키·안건과 달리 이 URL은 Firebase 동기화로 두 기기에 함께 저장됩니다.)";
   }
 
+  /* ---------------------------------------------------------------- ☁️ 드라이브 첨부 저장소 (설정 화면) */
+  function renderDriveBridge() {
+    const badge = document.getElementById("driveBadge");
+    const info = document.getElementById("driveInfo");
+    if (!badge || !info) return;
+    const on = driveReady();
+    badge.textContent = on ? "연결됨" : "미연결";
+    badge.style.color = on ? "var(--green)" : "var(--ink-3)";
+    badge.style.borderColor = on ? "rgba(105,181,140,0.45)" : "var(--border-strong)";
+    const box = document.getElementById("inDriveUrl");
+    if (box && document.activeElement !== box) box.value = state.driveUrl || "";
+    const msg = document.getElementById("driveMsg");
+    if (msg) { msg.textContent = ui.driveMsg || ""; msg.className = "fb-msg" + (ui.driveErr ? " err" : ""); }
+    const testBtn = document.getElementById("btnDriveTest");
+    if (testBtn) testBtn.disabled = !on || !!ui.driveBusy;
+    const offBtn = document.getElementById("btnDriveOff");
+    if (offBtn) offBtn.disabled = !on;
+    info.textContent = on
+      ? `연결됨 · 사진·PDF는 드라이브에 올리고 안건에는 파일 정보만 남깁니다 · 파일당 ${attSize(ATT_DRIVE_FILE_MAX)}까지`
+      : "미연결 · 지금처럼 앱 안에 직접 저장합니다(안건 620KB까지).";
+  }
+  function saveDriveUrl() {
+    const box = document.getElementById("inDriveUrl");
+    const v = String(box ? box.value : "").trim();
+    if (v && !/^https?:\/\//i.test(v)) {
+      ui.driveMsg = "Apps Script 웹앱 주소(…/exec)를 넣어 주세요. 예: https://script.google.com/macros/s/…/exec";
+      ui.driveErr = true; renderDriveBridge();
+      showToast("드라이브 주소를 읽지 못했어요");
+      return;
+    }
+    state.driveUrl = v;
+    ui.driveMsg = v ? "저장했어요. [연결 테스트]로 배포 상태를 확인해 보세요." : "";
+    ui.driveErr = false;
+    saveState(); renderDriveBridge();
+    showToast(v ? "☁️ 드라이브 첨부 저장소를 연결했어요" : "드라이브 연결을 껐어요 (620KB 방식으로 동작)");
+  }
+  async function testDriveBridge() {
+    if (!driveReady()) { showToast("먼저 웹앱 URL을 저장해 주세요"); return; }
+    ui.driveBusy = true; ui.driveErr = false; ui.driveMsg = "드라이브에 연결해 보는 중…";
+    renderDriveBridge();
+    try {
+      const d = await driveGet({ action: "ping" });
+      ui.driveMsg = `연결 성공 · 폴더 「${d.folder || "제주AI비서실_첨부파일"}」${d.count != null ? ` · 파일 ${d.count}개` : ""} · ${new Date().toLocaleTimeString("ko-KR")}`;
+      ui.driveErr = false;
+      showToast("드라이브 저장소 연결 OK");
+    } catch (err) {
+      ui.driveMsg = "연결 실패 — " + err.message;
+      ui.driveErr = true;
+      showToast("드라이브 연결 실패");
+    } finally {
+      ui.driveBusy = false;
+      renderDriveBridge();
+    }
+  }
+
   async function testSheetBridge() {
     if (!sheetReady()) { showToast("먼저 웹앱 URL을 저장해 주세요"); return; }
     const info = document.getElementById("pickleSheetInfo");
@@ -6409,14 +6498,19 @@
      · 이미지: Canvas로 긴 변 1280px · JPEG 0.82(투명 PNG는 PNG 유지)로 줄여 dataURL 저장
      · 텍스트: UTF-8로 읽어 파일당 30,000자까지 (넘으면 잘라 안내)
      · PDF: Base64 dataURL로 저장해 OpenRouter 파일 파트로 전달
-     · 용량: Firestore 1MB 문서 제한을 넘지 않도록 안건 하나 전체 첨부 합계를 620KB로,
-             메시지·안건자료 각각 450KB로 막고 넘으면 토스트로 알립니다.
+     · 용량(드라이브 미연결): Firestore 1MB 문서 제한을 넘지 않도록 안건 하나 전체
+       첨부 합계를 620KB, 메시지·안건자료 각각 450KB로 막고 넘으면 토스트로 알립니다.
+     · 용량(☁️ 드라이브 연결): 사진·PDF는 내 구글 드라이브에 올리고 안건 문서에는
+       파일 정보(＋작은 썸네일)만 남깁니다 — 안건 620KB·Firestore 1MB 제한 없이
+       파일당 15MB까지 쓸 수 있고, AI에는 필요할 때 드라이브에서 받아 전달합니다.
      ========================================================================== */
   const ATT_TEXT_MAX = 30000;
   const ATT_MSG_MAX = 450 * 1024;
   const ATT_AGENDA_MAX = 450 * 1024;
   const ATT_DOC_MAX = 620 * 1024;
-  const ATT_PROMPT_BIN_MAX = 4 * 1024 * 1024;
+  const ATT_PROMPT_BIN_MAX = 8 * 1024 * 1024;
+  const ATT_DRIVE_FILE_MAX = 15 * 1024 * 1024;
+  const ATT_THUMB_EDGE = 320;
   const ATT_IMG_EDGE = 1280;
   const ATT_IMG_Q = 0.82;
   const ATT_TEXT_EXT = ["txt", "text", "md", "markdown", "csv", "tsv", "json", "html", "htm", "css", "scss", "js", "mjs", "cjs", "ts", "tsx", "jsx", "py", "yml", "yaml", "xml", "log", "ini", "conf", "cfg", "sh", "bat", "sql", "gs", "java", "c", "cpp", "h", "rb", "go", "rs", "svg"];
@@ -6461,7 +6555,8 @@
     return n;
   }
 
-  /* 불러온(클라우드·백업) 첨부도 안전한 모양으로만 받습니다. */
+  /* 불러온(클라우드·백업) 첨부도 안전한 모양으로만 받습니다.
+     ☁️ 드라이브에 있는 파일은 본문(data) 대신 파일 ID·썸네일만 남기고 620KB 합계 검사에서 뺍니다. */
   function attSanitize(list) {
     if (!Array.isArray(list)) return [];
     const out = [];
@@ -6470,17 +6565,137 @@
       if (!f || !f.name) return;
       const kind = ["image", "pdf", "text"].indexOf(f.kind) >= 0 ? f.kind : "";
       if (!kind) return;
-      const data = kind === "text" ? "" : String(f.data || "");
+      const driveFileId = String(f.driveFileId || "").trim();
+      const data = (kind === "text" || driveFileId) ? "" : String(f.data || "");
       const text = kind === "text" ? String(f.text || "").slice(0, ATT_TEXT_MAX) : "";
       const bytes = Number(f.bytes) || (data ? attDataBytes(data) : attUtf8(text));
-      if (!bytes || total + bytes > ATT_DOC_MAX) return;
-      total += bytes;
+      if (!bytes) return;
+      if (!driveFileId) {
+        if (total + bytes > ATT_DOC_MAX) return;
+        total += bytes;
+      }
       const rec = { id: String(f.id || uid("att")), name: String(f.name).slice(0, 120), kind, mime: String(f.mime || ""), bytes };
       if (kind === "text") { rec.text = text; rec.chars = text.length; rec.truncated = !!f.truncated || text.length >= ATT_TEXT_MAX; }
-      else rec.data = data;
+      else if (driveFileId) {
+        rec.driveFileId = driveFileId;
+        rec.viewUrl = String(f.viewUrl || "");
+        if (f.thumb) rec.thumb = String(f.thumb);
+      } else rec.data = data;
       out.push(rec);
     });
     return out;
+  }
+
+  /* ---------------------------------------------------------------- ☁️ 구글 드라이브 첨부 저장소 (Apps Script 브리지) */
+  function driveUrl() { return String(state.driveUrl || "").trim(); }
+  function driveReady() { return /^https?:\/\//i.test(driveUrl()); }
+  async function driveJson(res) {
+    const txt = await res.text();
+    let data = null;
+    try { data = JSON.parse(txt); } catch (e) {}
+    if (!data) throw new Error("드라이브 응답을 읽지 못했습니다 (웹앱 액세스를 '모든 사용자'로 배포했는지 확인)");
+    if (data.ok === false) throw new Error(data.error || "드라이브 오류");
+    return data;
+  }
+  async function drivePost(payload) {
+    if (!driveReady()) throw new Error("드라이브 저장소 URL이 설정되지 않았습니다");
+    const res = await fetch(driveUrl(), {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return driveJson(res);
+  }
+  async function driveGet(params) {
+    if (!driveReady()) throw new Error("드라이브 저장소 URL이 설정되지 않았습니다");
+    const u = new URL(driveUrl());
+    Object.keys(params || {}).forEach(k => {
+      const v = params[k];
+      if (v !== undefined && v !== null && v !== "") u.searchParams.set(k, v);
+    });
+    const res = await fetch(u.toString(), { method: "GET", redirect: "follow" });
+    return driveJson(res);
+  }
+  const attDriveCache = new Map();   // fileId → data URL (이번 화면에서만 쓰는 메모리 캐시)
+  async function driveAttData(att) {
+    if (!att || !att.driveFileId) return "";
+    if (attDriveCache.has(att.driveFileId)) return attDriveCache.get(att.driveFileId);
+    const d = await driveGet({ id: att.driveFileId });
+    const mime = d.mimeType || att.mime || "application/octet-stream";
+    const url = `data:${mime};base64,${d.base64}`;
+    attDriveCache.set(att.driveFileId, url);
+    return url;
+  }
+  async function driveAttDelete(fileId) {
+    if (!fileId) return;
+    attDriveCache.delete(fileId);
+    if (!driveReady()) return;
+    try { await drivePost({ action: "delete", fileId }); } catch (e) { showToast("드라이브 정리에 실패했어요 — 파일은 내 드라이브에 그대로 있어요"); }
+  }
+
+  /* 첨부 목록에 보여 줄 그림 — 드라이브 파일은 작은 썸네일을 씁니다. */
+  function attThumbSrc(f) { return String((f && (f.data || f.thumb)) || ""); }
+  async function attThumb(dataUrl) {
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("이미지를 열지 못했어요"));
+      i.src = dataUrl;
+    });
+    const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+    const scale = Math.min(1, ATT_THUMB_EDGE / Math.max(w0, h0));
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w0 * scale));
+    cv.height = Math.max(1, Math.round(h0 * scale));
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL("image/jpeg", 0.62);
+  }
+
+  /* 보내기·안건 만들기 직전: 드라이브가 연결돼 있으면 사진·PDF를 드라이브로 옮기고
+     안건 문서에는 파일 정보(+작은 썸네일)만 남깁니다. 올리지 못한 파일은 작을 때만
+     예전처럼 앱 안에 담아 보냅니다. */
+  async function attPrepareForSave(list, agendaId) {
+    const out = [];
+    const warnings = [];
+    for (const f of (list || [])) {
+      if (!f) continue;
+      if (!driveReady() || f.kind === "text" || f.driveFileId || !f.data) { out.push(f); continue; }
+      const bytes = Number(f.bytes) || attDataBytes(f.data);
+      if (bytes > ATT_DRIVE_FILE_MAX) { warnings.push(`${f.name} — ${attSize(ATT_DRIVE_FILE_MAX)}를 넘어 첨부하지 않았어요`); continue; }
+      try {
+        const up = await drivePost({
+          action: "upload",
+          name: f.name,
+          mimeType: f.mime || "application/octet-stream",
+          base64: f.data,
+          agendaId: agendaId || ""
+        });
+        const rec = Object.assign({}, f);
+        rec.driveFileId = String(up.fileId || "");
+        rec.viewUrl = String(up.viewUrl || "");
+        rec.mime = String(up.mimeType || f.mime || "");
+        rec.bytes = Number(up.size) || bytes;
+        if (f.kind === "image") {
+          try { rec.thumb = f.thumb || await attThumb(f.data); } catch (e) { rec.thumb = ""; }
+          rec.w = f.w; rec.h = f.h;
+        }
+        delete rec.data;
+        if (rec.driveFileId) attDriveCache.set(rec.driveFileId, f.data);
+        out.push(rec);
+      } catch (err) {
+        if (bytes <= ATT_DOC_MAX) {
+          warnings.push(`${f.name} — 드라이브에 올리지 못해 이 기기·클라우드에 작게 저장했어요 (${err.message})`);
+          out.push(f);
+        } else {
+          warnings.push(`${f.name} — 드라이브 업로드 실패로 첨부에서 뺐어요 (${err.message})`);
+        }
+      }
+    }
+    return { list: out, warnings };
   }
 
   function fileToDataURL(file) {
@@ -6534,9 +6749,10 @@
       return Object.assign({ name }, img);
     }
     if (kind === "pdf") {
-      if (file.size > ATT_DOC_MAX) throw new Error(`${name} — PDF가 너무 커요(${attSize(file.size)})`);
+      const limit = driveReady() ? ATT_DRIVE_FILE_MAX : ATT_DOC_MAX;
+      if (file.size > limit) throw new Error(`${name} — PDF가 너무 커요(${attSize(file.size)} · 한도 ${attSize(limit)})`);
       const data = await fileToDataURL(file);
-      return { name, kind, mime: "application/pdf", data, bytes: attDataBytes(data) };
+      return { name, kind, mime: "application/pdf", data, bytes: attDataBytes(data), srcBytes: file.size };
     }
     const raw = await file.text();
     const text = raw.slice(0, ATT_TEXT_MAX);
@@ -6564,9 +6780,15 @@
         try {
           const rec = await attFromFile(f);
           if (attDuplicated(holder, rec)) { skipped.push(`${rec.name} — 이미 붙였어요`); continue; }
-          if (attTotal(holder) + rec.bytes > cap) { skipped.push(`${rec.name} — ${which === "newAg" ? "안건 자료" : "메시지"} 첨부는 ${attSize(cap)}까지예요`); continue; }
-          const used = ag ? attAgendaUsed(ag) + (which === "newAg" ? 0 : attTotal(newAgAtts)) : 0;
-          if (ag && used + rec.bytes > ATT_DOC_MAX) { skipped.push(`${rec.name} — 이 안건 첨부 한도(${attSize(ATT_DOC_MAX)})에 걸려요`); continue; }
+          if (driveReady()) {
+            /* ☁️ 드라이브 연결 시: 본문이 문서에 들어가지 않으므로 620KB 합계 대신 파일 한 개 한도만 봅니다. */
+            const one = Number(rec.srcBytes) || Number(rec.bytes) || 0;
+            if (rec.kind !== "text" && one > ATT_DRIVE_FILE_MAX) { skipped.push(`${rec.name} — 파일 하나 ${attSize(ATT_DRIVE_FILE_MAX)}까지예요`); continue; }
+          } else {
+            if (attTotal(holder) + rec.bytes > cap) { skipped.push(`${rec.name} — ${which === "newAg" ? "안건 자료" : "메시지"} 첨부는 ${attSize(cap)}까지예요`); continue; }
+            const used = ag ? attAgendaUsed(ag) + (which === "newAg" ? 0 : attTotal(newAgAtts)) : 0;
+            if (ag && used + rec.bytes > ATT_DOC_MAX) { skipped.push(`${rec.name} — 이 안건 첨부 한도(${attSize(ATT_DOC_MAX)})에 걸려요`); continue; }
+          }
           rec.id = uid("att");
           holder.push(rec);
           added++;
@@ -6587,9 +6809,9 @@
 
   function attPillHtml(f, i, which) {
     const thumb = f.kind === "image"
-      ? `<img src="${f.data}" alt="" />`
+      ? `<img src="${attThumbSrc(f)}" alt="" />`
       : `<span class="att-ic">${attIcon(f.kind)}</span>`;
-    const sub = attSize(f.bytes) + (f.kind === "text" && f.truncated ? " · 앞 3만자" : "");
+    const sub = attSize(f.bytes) + (f.driveFileId ? " · ☁️" : "") + (f.kind === "text" && f.truncated ? " · 앞 3만자" : "");
     return `<div class="att-pill" data-att-which="${which}" data-att-idx="${i}" title="${esc(f.name)} — 눌러서 보기">
       ${thumb}
       <span class="att-meta"><span class="att-nm">${esc(f.name)}</span><span class="att-sz">${esc(sub)}</span></span>
@@ -6631,25 +6853,42 @@
     const link = document.getElementById("attViewerOpen");
     if (link) { link.hidden = true; link.removeAttribute("href"); }
   }
-  function openAttViewer(att) {
+  /*
+   * 라이트박스: 본문이 없고 드라이브에만 있는 파일은 그때 받아옵니다(로딩 표시 → 그림/PDF 본문).
+   * PDF는 Blob URL로 띄우고 '새 창' 길도 둡니다(모바일 Chrome은 data: PDF를 iframe에서 못 보여 주기도 함).
+   */
+  function renderAttViewerBody(att, data) {
+    const body = document.getElementById("attViewerBody");
+    if (!body) return;
+    if (att.kind === "image") body.innerHTML = `<img src="${data || attThumbSrc(att)}" alt="${esc(att.name)}" />`;
+    else if (att.kind === "pdf") {
+      const blob = dataUrlBlob(data);
+      const src = blob ? URL.createObjectURL(blob) : data;
+      if (blob) attViewerBlobUrl = src;
+      body.innerHTML = `<iframe src="${src}" title="${esc(att.name)}"></iframe>`;
+      const link = document.getElementById("attViewerOpen");
+      if (link) { link.href = src; link.hidden = false; }
+    } else body.innerHTML = `<pre>${esc(att.text || "")}${att.truncated ? "\n\n…(앞 30,000자까지 저장)" : ""}</pre>`;
+  }
+  async function openAttViewer(att) {
     if (!att) return;
     const v = document.getElementById("attViewer");
     const body = document.getElementById("attViewerBody");
     if (!v || !body) return;
     revokeAttViewerUrl();
     document.getElementById("attViewerName").textContent = `${attIcon(att.kind)} ${att.name} · ${attSize(att.bytes)}`;
-    if (att.kind === "image") body.innerHTML = `<img src="${att.data}" alt="${esc(att.name)}" />`;
-    else if (att.kind === "pdf") {
-      /* 모바일 Chrome은 data: URL PDF를 iframe에서 못 보여 주기도 합니다 — Blob URL로 바꿔 띄우고 '새 창' 길도 둡니다. */
-      const blob = dataUrlBlob(att.data);
-      const src = blob ? URL.createObjectURL(blob) : att.data;
-      if (blob) attViewerBlobUrl = src;
-      body.innerHTML = `<iframe src="${src}" title="${esc(att.name)}"></iframe>`;
-      const link = document.getElementById("attViewerOpen");
-      if (link) { link.href = src; link.hidden = false; }
-    } else body.innerHTML = `<pre>${esc(att.text || "")}${att.truncated ? "\n\n…(앞 30,000자까지 저장)" : ""}</pre>`;
     v.classList.add("open");
     v.setAttribute("aria-hidden", "false");
+    const needDrive = !att.data && !!att.driveFileId && att.kind !== "text";
+    if (!needDrive) { renderAttViewerBody(att, att.data); return; }
+    if (att.kind === "image" && att.thumb) renderAttViewerBody(att, "");
+    body.innerHTML = `<p style="color:var(--ink-2);font-size:13px;">☁️ 드라이브에서 불러오는 중…</p>`;
+    try {
+      const data = await driveAttData(att);
+      renderAttViewerBody(att, data);
+    } catch (err) {
+      body.innerHTML = `<p style="color:var(--ink-2);font-size:13px;line-height:1.6;">드라이브에서 파일을 불러오지 못했어요.<br>${esc(err.message)}</p>`;
+    }
   }
   function closeAttViewer() {
     const v = document.getElementById("attViewer");
@@ -6667,7 +6906,9 @@
     if (!list.length) return "";
     return `<div class="msg-atts">${list.map((f, i) => {
       if (f.kind === "image") {
-        return `<button type="button" class="msg-att-img" data-att-msg="${esc(m.id)}" data-att-i="${i}" title="${esc(f.name)} — 눌러서 크게 보기"><img src="${f.data}" alt="${esc(f.name)}" loading="lazy" /></button>`;
+        const src = attThumbSrc(f);
+        if (!src) return `<button type="button" class="msg-att-file" data-att-msg="${esc(m.id)}" data-att-i="${i}" title="${esc(f.name)} — 눌러서 보기"><span class="att-ic2">☁️</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`;
+        return `<button type="button" class="msg-att-img" data-att-msg="${esc(m.id)}" data-att-i="${i}" title="${esc(f.name)} — 눌러서 크게 보기"><img src="${src}" alt="${esc(f.name)}" loading="lazy" /></button>`;
       }
       if (f.kind === "pdf") {
         return `<button type="button" class="msg-att-file" data-att-msg="${esc(m.id)}" data-att-i="${i}"><span class="att-ic2">📄</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`;
@@ -6694,7 +6935,9 @@
       <span class="ag-files-lb">📎 안건 자료 ${files.length}</span>
       ${files.map((f, i) => {
         const open = f.kind === "image"
-          ? `<button type="button" class="msg-att-img" data-agfile="${i}" title="${esc(f.name)}"><img src="${f.data}" alt="${esc(f.name)}" loading="lazy" /></button>`
+          ? (attThumbSrc(f)
+            ? `<button type="button" class="msg-att-img" data-agfile="${i}" title="${esc(f.name)}"><img src="${attThumbSrc(f)}" alt="${esc(f.name)}" loading="lazy" /></button>`
+            : `<button type="button" class="msg-att-file" data-agfile="${i}" title="${esc(f.name)}"><span class="att-ic2">☁️</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`)
           : `<button type="button" class="msg-att-file" data-agfile="${i}"><span class="att-ic2">${attIcon(f.kind)}</span><b>${esc(f.name)}</b><span>${attSize(f.bytes)}</span></button>`;
         return `<span style="display:inline-flex;align-items:center;gap:3px;">${open}<button type="button" class="ag-del-att" data-agfdel="${i}" aria-label="${esc(f.name)} 안건 자료 빼기" title="안건 자료 빼기">${pendingDel === i ? "삭제?" : "✕"}</button></span>`;
       }).join("")}
@@ -6725,22 +6968,152 @@
     ((ag && ag.messages) || []).slice(-8).forEach(m => (m.files || []).forEach(push));
     return out;
   }
-  function attBinaryParts(list) {
+  /* OpenRouter 멀티모달 파트 — 드라이브에 있는 파일은 그때그때 받아옵니다(메모리 캐시). */
+  async function attBinaryParts(list) {
     const parts = [];
     let total = 0;
     let skipped = 0;
-    (list || []).forEach(f => {
-      if (!f || (f.kind !== "image" && f.kind !== "pdf") || !f.data) return;
-      if (total + (f.bytes || 0) > ATT_PROMPT_BIN_MAX) { skipped++; return; }
-      total += f.bytes || 0;
-      if (f.kind === "image") parts.push({ type: "image_url", image_url: { url: f.data } });
-      else parts.push({ type: "file", file: { filename: f.name, file_data: f.data } });
-    });
+    for (const f of (list || [])) {
+      if (!f || (f.kind !== "image" && f.kind !== "pdf")) continue;
+      let data = String(f.data || "");
+      if (!data && f.driveFileId) {
+        try { data = await driveAttData(f); }
+        catch (e) { skipped++; continue; }
+      }
+      if (!data) { skipped++; continue; }
+      const bytes = attDataBytes(data);
+      if (total + bytes > ATT_PROMPT_BIN_MAX) { skipped++; continue; }
+      total += bytes;
+      if (f.kind === "image") parts.push({ type: "image_url", image_url: { url: data } });
+      else parts.push({ type: "file", file: { filename: f.name, file_data: data } });
+    }
     return { parts, skipped };
   }
   function buildUserContent(prompt, parts) {
     if (!parts || !parts.length) return prompt;   // 이미지·PDF가 없으면 기존 문자열 포맷 그대로
     return [{ type: "text", text: prompt }].concat(parts);
+  }
+
+  /* --------------------------------------------------------------------------
+     OpenRouter 공통 호출
+     · max_tokens를 반드시 지정합니다 — Gemini 같은 추론 모델은 내부 추론(thinking)
+       토큰도 이 예산을 함께 쓰기 때문에, 비워 두면 추론이 예산을 다 먹고 본문이 빈
+       응답(finish_reason: "length")이 돌아옵니다.
+     · google/gemini-* 계열에만 reasoning.effort를 낮춰 보내 과도한 추론을 줄입니다.
+       추론을 모르는 모델에는 보내지 않고, 모델이 거부하면 빼고 한 번 더 시도합니다.
+     · message.content가 문자열이 아니어도([{type:"text",text:"…"}] 배열) 텍스트를
+       뽑고, 그래도 비면 한 번 더 시도한 뒤 실제 사유를 오류 문구에 담습니다.
+     -------------------------------------------------------------------------- */
+  const OR_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+  const OR_MAX_TOKENS = 4096;
+  const OR_MAX_TOKENS_RETRY = 8192;
+  const OR_RETRY_DELAY = 600;
+
+  function orHeaders() {
+    return {
+      "Authorization": "Bearer " + state.apiKey,
+      "Content-Type": "application/json",
+      "HTTP-Referer": location.href,
+      "X-Title": "Jeju AI Office"
+    };
+  }
+  function orIsGemini(modelId) { return /^google\/gemini/i.test(String(modelId || "")); }
+  function orSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+  function orErrMsg(res, data) { return (data && data.error && data.error.message) || `HTTP ${res.status}`; }
+
+  /* content: 문자열 · [{type:"text", text:"…"}] 배열 · {text} 객체 모두 허용 */
+  function orContentText(content) {
+    if (typeof content === "string") return content.trim();
+    if (Array.isArray(content)) {
+      return content.map(part => {
+        if (typeof part === "string") return part;
+        if (!part || typeof part !== "object") return "";
+        if (typeof part.text === "string") return part.text;
+        if (typeof part.value === "string") return part.value;
+        return "";
+      }).join("").trim();
+    }
+    if (content && typeof content === "object" && typeof content.text === "string") return content.text.trim();
+    return "";
+  }
+  function orChoice(data) { return (data && Array.isArray(data.choices) && data.choices[0]) || {}; }
+  function orFinishReason(data) {
+    const ch = orChoice(data);
+    return String(ch.finish_reason || ch.native_finish_reason || "");
+  }
+  function orReasonText(msg) {
+    const r = msg && (msg.reasoning || msg.reasoning_content);
+    return typeof r === "string" ? r.trim() : "";
+  }
+  /* 빈 응답의 실제 사유 — finish_reason · 출력/추론 토큰 · 추론만 온 경우 */
+  function orDiag(data) {
+    const ch = orChoice(data), msg = ch.message || {}, u = (data && data.usage) || {};
+    const rt = (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
+    const bits = [];
+    if (ch.finish_reason) bits.push(`finish_reason=${ch.finish_reason}`);
+    if (u.completion_tokens != null) bits.push(`출력 토큰 ${u.completion_tokens}${rt ? ` · 추론 ${rt}` : ""}`);
+    if (orReasonText(msg)) bits.push("추론 내용만 반환");
+    return bits.join(" · ");
+  }
+
+  async function orPost(body) {
+    const res = await fetch(OR_ENDPOINT, { method: "POST", headers: orHeaders(), body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    return { res, data };
+  }
+
+  /* opts: { model, messages, fallbackMessages?, maxTokens?, effort? }
+     → { text, data, pdfDropped, retried } */
+  async function orChat(opts) {
+    const model = opts.model;
+    const maxFirst = opts.maxTokens || OR_MAX_TOKENS;
+    let messages = opts.messages;
+    let maxTokens = maxFirst;
+    let effort = opts.effort || "low";
+    let noReasoning = !orIsGemini(model);   // 추론 미지원 모델에는 reasoning 파라미터를 보내지 않습니다
+    let pdfDropped = false;
+
+    const send = async () => {
+      const body = { model, messages, max_tokens: maxTokens };
+      if (!noReasoning) body.reasoning = { effort };
+      return orPost(body);
+    };
+    const failed = r => !r.res.ok || !!r.data.error;
+    const looksParam = r => /reasoning|effort|thinking|unsupported (parameter|value)|invalid (parameter|request)/i.test(orErrMsg(r.res, r.data));
+
+    let out = await send();
+
+    /* 1) 모델이 PDF(file) 파트를 받지 못하면 파일 이름·텍스트만 담아 한 번 더 */
+    if (failed(out) && opts.fallbackMessages
+        && /file|unsupported|invalid|content|modality|input/i.test(orErrMsg(out.res, out.data))) {
+      messages = opts.fallbackMessages;
+      pdfDropped = true;
+      out = await send();
+    }
+    /* 2) reasoning 파라미터를 모르는 모델이면 빼고 한 번 더 */
+    if (failed(out) && looksParam(out)) { noReasoning = true; out = await send(); }
+    if (failed(out)) throw new Error(orErrMsg(out.res, out.data));
+
+    let text = orContentText((orChoice(out.data).message || {}).content);
+    let retried = false;
+
+    /* 3) content가 비면 한 번 더 — 길이 제한으로 잘린 경우엔 예산을 늘리고 추론을 더 줄입니다 */
+    if (!text) {
+      if (orFinishReason(out.data) === "length") { maxTokens = Math.max(maxFirst, OR_MAX_TOKENS_RETRY); effort = "minimal"; }
+      await orSleep(OR_RETRY_DELAY);
+      retried = true;
+      out = await send();
+      if (failed(out) && looksParam(out)) { noReasoning = true; out = await send(); }
+      if (failed(out)) throw new Error(orErrMsg(out.res, out.data));
+      text = orContentText((orChoice(out.data).message || {}).content);
+    }
+
+    if (!text) {
+      const why = orDiag(out.data);
+      throw new Error("빈 응답이 반환되었습니다" + (why ? ` (${why})` : "")
+        + " — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요.");
+    }
+    return { text, data: out.data, pdfDropped, retried };
   }
 
   /* ==========================================================================
@@ -6818,7 +7191,7 @@
     const modelId = baseModel + (state.webSearch ? ":online" : "");
     const mis = (ag.missions && ag.missions[m.id]) || "";
     const prompt = buildPrompt(ag, m, directive, md, atts);
-    const bin = attBinaryParts(attPromptList(ag));
+    const bin = await attBinaryParts(attPromptList(ag));
     const sys = [
       `당신은 제주 AI 비서실의 '${m.name}' 비서입니다.`,
       m.basePrompt || "",
@@ -6830,39 +7203,24 @@
         : "한국어로 간결하고 실용적으로 3~5문장 내외로 답변하세요."
     ].filter(Boolean).join("\n");
 
-    const post = (userContent) => fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + state.apiKey,
-        "Content-Type": "application/json",
-        "HTTP-Referer": location.href,
-        "X-Title": "Jeju AI Office"
-      },
-      body: JSON.stringify({
-        model: modelId,
-        messages: [
-          { role: "system", content: sys },
-          { role: "user", content: userContent }
-        ]
-      })
-    });
-
-    let res = await post(buildUserContent(prompt, bin.parts));
-    let data = await res.json().catch(() => ({}));
-    let pdfDropped = false;
-    const errMsg = () => (data.error && data.error.message) || `HTTP ${res.status}`;
-
+    const messages = [
+      { role: "system", content: sys },
+      { role: "user", content: buildUserContent(prompt, bin.parts) }
+    ];
     /* 모델이 PDF 파일 파트(file)를 지원하지 않는다고 답하면, 파일 이름·텍스트만 담아 한 번 다시 시도합니다. */
-    if ((!res.ok || data.error) && bin.parts.some(p => p.type === "file")
-        && /file|unsupported|invalid|content|modality|input/i.test(errMsg())) {
-      const fallback = prompt + "\n\n# 첨부 안내\n이 모델은 PDF 파일을 직접 읽지 못해 파일 본문을 전달하지 못했습니다. 파일 이름과 텍스트 첨부만 참고하고, PDF 내용은 필요하면 사용자에게 한 줄로 확인해 주세요.";
-      res = await post(buildUserContent(fallback, bin.parts.filter(p => p.type !== "file")));
-      data = await res.json().catch(() => ({}));
-      pdfDropped = true;
-    }
-    if (!res.ok || data.error) throw new Error(errMsg());
-    const content = data.choices?.[0]?.message?.content;
-    if (!content) throw new Error("빈 응답이 반환되었습니다.");
+    const fallbackMessages = bin.parts.some(p => p.type === "file")
+      ? [{ role: "system", content: sys }, {
+          role: "user",
+          content: buildUserContent(
+            prompt + "\n\n# 첨부 안내\n이 모델은 PDF 파일을 직접 읽지 못해 파일 본문을 전달하지 못했습니다. 파일 이름과 텍스트 첨부만 참고하고, PDF 내용은 필요하면 사용자에게 한 줄로 확인해 주세요.",
+            bin.parts.filter(p => p.type !== "file"))
+        }]
+      : null;
+
+    const out = await orChat({ model: modelId, messages, fallbackMessages });
+    const data = out.data;
+    const content = out.text;
+    const pdfDropped = out.pdfDropped;
 
     const meta = getModelMeta(baseModel);
     const inTok = data.usage?.prompt_tokens || 600;
@@ -6938,7 +7296,7 @@
 
     const inp = document.getElementById("cmdInput");
     const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
-    const msgAtts = pendingAtts.slice();
+    let msgAtts = pendingAtts.slice();
     const typed = inp.value.trim();
     /* 파일만 붙이고 글 없이 보내도 동작 — 첨부를 가리키는 기본 지시문을 씁니다. */
     const ATT_ASK = {
@@ -6949,8 +7307,8 @@
     const directive = typed || (msgAtts.length
       ? `첨부한 자료 ${msgAtts.length}개를 확인하고 ${ATT_ASK[md.id] || "의견을 주세요"}.`
       : md.prompt);
-    if (msgAtts.length && attAgendaUsed(ag) + attTotal(msgAtts) > ATT_DOC_MAX) {
-      showToast(`이 안건의 첨부가 ${attSize(ATT_DOC_MAX)} 한도에 가까워요 — 회의록의 오래된 첨부를 지우거나 새 안건으로 나눠 주세요`);
+    if (!driveReady() && msgAtts.length && attAgendaUsed(ag) + attTotal(msgAtts) > ATT_DOC_MAX) {
+      showToast(`이 안건의 첨부가 ${attSize(ATT_DOC_MAX)} 한도에 가까워요 — ☁️ 드라이브 저장소를 연결하거나 오래된 첨부를 지워 주세요`);
       return;
     }
     const att = (ag.attendees || []).map(getMember).filter(Boolean);
@@ -6963,6 +7321,23 @@
     const manualTargets = targets.filter(m => m.execMode === "manual");
     const apiTargets = targets.filter(m => m.execMode !== "manual");
     const useSheet = manualTargets.length > 0 && sheetReady();
+
+    /* ☁️ 드라이브가 연결돼 있으면 사진·PDF를 먼저 드라이브에 올리고, 안건 문서에는 파일 정보만 남깁니다. */
+    if (msgAtts.length) {
+      ui.busy = true;
+      document.getElementById("btnSend").disabled = true;
+      setProgress("첨부를 드라이브에 올리는 중…");
+      const prep = await attPrepareForSave(msgAtts, ag.id);
+      msgAtts = prep.list;
+      setProgress("");
+      if (prep.warnings.length) showToast(prep.warnings.join(" / "));
+      if (!msgAtts.length && !typed) {
+        ui.busy = false;
+        renderComposerState();
+        showToast("보낼 수 있는 첨부가 없어 전송을 멈췄어요");
+        return;
+      }
+    }
 
     ag.messages.push({
       id: uid("m"), senderId: "director", senderName: myName(), color: "#E5AC53",
@@ -6986,6 +7361,8 @@
     if (!apiTargets.length && manualTargets.length && !useSheet) {
       ui.bridgeTotal = manualTargets.length;
       ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md, msgAtts) }));
+      ui.busy = false;                 // 첨부 업로드로 잡아 둔 잠금 해제
+      renderComposerState();
       openNextBridgeInQueue();
       return;
     }
@@ -7273,11 +7650,15 @@
       if (!ag || !ag.files || !ag.files[idx]) return;
       /* 두 번 눌러 빼기 — 실수로 지우지 않게 3초 안에 한 번 더 확인합니다. */
       if (ui.attDelAsk === idx && ui.attDelAt > Date.now()) {
-        const name = ag.files[idx].name;
+        const gone = ag.files[idx];
+        const name = gone.name;
         ag.files.splice(idx, 1);
         ui.attDelAsk = null; ui.attDelAt = 0;
         saveState(); renderLog();
-        showToast(`${name} — 안건 자료에서 뺐어요`);
+        if (gone && gone.driveFileId) {
+          driveAttDelete(gone.driveFileId);
+          showToast(`${name} — 안건 자료와 내 드라이브에서 함께 뺐어요`);
+        } else showToast(`${name} — 안건 자료에서 뺐어요`);
         return;
       }
       ui.attDelAsk = idx; ui.attDelAt = Date.now() + 3000;
@@ -7572,7 +7953,7 @@
     });
     showToast("⚡ 선택지 뼈대를 채웠어요");
   });
-  document.getElementById("btnCreateAgenda").addEventListener("click", () => {
+  document.getElementById("btnCreateAgenda").addEventListener("click", async () => {
     const title = document.getElementById("inNewAgTitle").value.trim();
     if (!title) { showToast("안건 제목을 입력해 주세요"); return; }
     const attendees = Array.from(document.querySelectorAll("#newAgMemGrid input:checked")).map(i => i.value);
@@ -7583,12 +7964,25 @@
       .filter(Boolean);
     const ctx = document.getElementById("inNewAgCtx").value.trim();
     const today = todayStr();
+    const agId = uid("ag");
+    /* ☁️ 드라이브가 연결돼 있으면 참고 파일을 먼저 드라이브에 올리고 파일 정보만 안건에 남깁니다. */
+    let agFiles = newAgAtts.slice();
+    if (agFiles.length && driveReady()) {
+      const btnCreate = document.getElementById("btnCreateAgenda");
+      if (btnCreate) btnCreate.disabled = true;
+      showToast("☁️ 첨부를 드라이브에 올리는 중…");
+      try {
+        const prep = await attPrepareForSave(agFiles, agId);
+        agFiles = prep.list;
+        if (prep.warnings.length) showToast(prep.warnings.join(" / "));
+      } finally { if (btnCreate) btnCreate.disabled = false; }
+    }
     const ag = {
-      id: uid("ag"), title, context: ctx,
+      id: agId, title, context: ctx,
       mode: newAgMode, options: newAgMode === "decision" ? options : [],
       status: "active", updatedAt: today,
       attendees, missions, summary: "", messages: [],
-      files: newAgAtts.length ? JSON.parse(JSON.stringify(newAgAtts)) : []
+      files: agFiles.length ? JSON.parse(JSON.stringify(agFiles)) : []
     };
     if (newAgMode === "decision") {
       const sug = suggestDecisionMeta(title, ctx);
@@ -7617,7 +8011,7 @@
     state.agendas.unshift(ag);
     state.activeAgendaId = ag.id;
     ui.agTab = "active";
-    const attachedCount = newAgAtts.length;
+    const attachedCount = agFiles.length;
     newAgAtts = [];
     renderAttStrip("newAg");
     saveState(); renderAll(); closeAll();
@@ -7748,6 +8142,20 @@
     showToast(v ? "피클 시트 브릿지를 연결했어요" : "시트 브릿지를 다음었어요 (복붙 창으로 동작)");
   });
   document.getElementById("btnSheetTest").addEventListener("click", testSheetBridge);
+  document.getElementById("btnSaveDrive").addEventListener("click", saveDriveUrl);
+  document.getElementById("btnDriveTest").addEventListener("click", testDriveBridge);
+  document.getElementById("btnDriveOff").addEventListener("click", () => {
+    state.driveUrl = "";
+    ui.driveMsg = "";
+    ui.driveErr = false;
+    saveState(); renderDriveBridge();
+    showToast("드라이브 연결을 껐어요 — 드라이브에 있는 기존 첨부는 다시 열 수 없습니다");
+  });
+  document.getElementById("inDriveUrl").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    saveDriveUrl();
+  });
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const copy = Object.assign({}, state, { apiKey: "" });
     const a = document.createElement("a");
@@ -8022,6 +8430,7 @@
       myName: myName(),
       spendKrw: Number(state.spendKrw) || 0,
       sheetUrl: state.sheetUrl || "",
+      driveUrl: state.driveUrl || "",
       activeAgendaId: state.activeAgendaId || ""
     };
   }
@@ -8257,7 +8666,7 @@
       if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
     }
     const p = data.prefs || {};
-    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "myName", "activeAgendaId", "sheetUrl"].forEach(k => {
+    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "myName", "activeAgendaId", "sheetUrl", "driveUrl"].forEach(k => {
       if (p[k] === undefined) return;
       if (k === "activeAgendaId") {
         /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다.
@@ -10396,25 +10805,15 @@
     const baseModel = getActiveModelId(apiMem);
     showToast("✨ 회의록에서 경우의 수를 추출하는 중…");
     try {
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + state.apiKey,
-          "Content-Type": "application/json",
-          "HTTP-Referer": location.href,
-          "X-Title": "Jeju AI Office"
-        },
-        body: JSON.stringify({
-          model: baseModel,
-          messages: [
-            { role: "system", content: "당신은 의사결정 기록 정리 비서입니다. 회의록에서 경우의 수(선택지·장점·단점·전제조건·추천)를 정확히 뽑아 요청된 JSON 형식으로만 답하세요." },
-            { role: "user", content: prompt }
-          ]
-        })
+      const out = await orChat({
+        model: baseModel,
+        messages: [
+          { role: "system", content: "당신은 의사결정 기록 정리 비서입니다. 회의록에서 경우의 수(선택지·장점·단점·전제조건·추천)를 정확히 뽑아 요청된 JSON 형식으로만 답하세요." },
+          { role: "user", content: prompt }
+        ]
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.error) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
-      const content = data.choices?.[0]?.message?.content || "";
+      const data = out.data;
+      const content = out.text;
       const meta = getModelMeta(baseModel);
       const usd = ((data.usage?.prompt_tokens || 700) / 1e6) * meta.inP + ((data.usage?.completion_tokens || 350) / 1e6) * meta.outP;
       state.spendKrw = (state.spendKrw || 0) + Math.max(1, Math.round(usd * KRW_RATE));
@@ -11482,25 +11881,15 @@
     const baseModel = getActiveModelId(apiMem);
     showToast("✨ 상담 대화에서 마음기록을 정리하는 중…");
     try {
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + state.apiKey,
-          "Content-Type": "application/json",
-          "HTTP-Referer": location.href,
-          "X-Title": "Jeju AI Office"
-        },
-        body: JSON.stringify({
-          model: baseModel,
-          messages: [
-            { role: "system", content: "당신은 심리상담 기록 정리 비서입니다. 대화에서 상황·자동적 사고·감정·반복 생각 습관·대처·핵심 통찰을 뽑아 요청된 JSON 형식으로만 답하세요." },
-            { role: "user", content: buildMindExtractionPrompt(ag) }
-          ]
-        })
+      const out = await orChat({
+        model: baseModel,
+        messages: [
+          { role: "system", content: "당신은 심리상담 기록 정리 비서입니다. 대화에서 상황·자동적 사고·감정·반복 생각 습관·대처·핵심 통찰을 뽑아 요청된 JSON 형식으로만 답하세요." },
+          { role: "user", content: buildMindExtractionPrompt(ag) }
+        ]
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.error) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
-      const content = data.choices?.[0]?.message?.content || "";
+      const data = out.data;
+      const content = out.text;
       const meta = getModelMeta(baseModel);
       const usd = ((data.usage?.prompt_tokens || 700) / 1e6) * meta.inP + ((data.usage?.completion_tokens || 350) / 1e6) * meta.outP;
       state.spendKrw = (state.spendKrw || 0) + Math.max(1, Math.round(usd * KRW_RATE));
@@ -12064,7 +12453,10 @@
     /* 첨부 상태 (읽기 전용) — 검증 스크립트가 칩·저장 상태를 확인합니다. */
     attachments() {
       const ag = getAgenda();
-      const brief = list => (list || []).map(f => ({ id: f.id, name: f.name, kind: f.kind, bytes: f.bytes, chars: f.chars || 0, truncated: !!f.truncated }));
+      const brief = list => (list || []).map(f => ({
+        id: f.id, name: f.name, kind: f.kind, bytes: f.bytes, chars: f.chars || 0, truncated: !!f.truncated,
+        driveFileId: f.driveFileId || "", hasData: !!f.data, hasThumb: !!f.thumb
+      }));
       return {
         pending: brief(pendingAtts),
         newAgenda: brief(newAgAtts),
@@ -12072,8 +12464,14 @@
         messageFiles: ((ag && ag.messages) || []).filter(m => (m.files || []).length)
           .map(m => ({ id: m.id, sender: m.senderId, files: brief(m.files) })),
         usedBytes: ag ? attAgendaUsed(ag) : 0,
-        msgMax: ATT_MSG_MAX, agendaMax: ATT_AGENDA_MAX, docMax: ATT_DOC_MAX, textMax: ATT_TEXT_MAX
+        driveReady: driveReady(),
+        msgMax: ATT_MSG_MAX, agendaMax: ATT_AGENDA_MAX, docMax: ATT_DOC_MAX, textMax: ATT_TEXT_MAX,
+        driveFileMax: ATT_DRIVE_FILE_MAX
       };
+    },
+    /* ☁️ 드라이브 저장소 상태(읽기 전용) */
+    drive() {
+      return { ready: driveReady(), url: driveUrl(), busy: !!ui.driveBusy, msg: ui.driveMsg || "", err: !!ui.driveErr };
     },
     gather() { gatherForMeeting(getAgenda()); },
     setSpace(id) { setSpace(id); },
