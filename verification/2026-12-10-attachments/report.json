@@ -17,7 +17,7 @@
   },
   "attach.three_files": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhe6kewnvgs\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe6kf54ucy\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe6kfhfsss\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhea44vps42\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhea451o7qw\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhea4521eaf\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}]"
   },
   "attach.kinds": {
     "ok": true,
@@ -39,17 +39,21 @@
     "ok": true,
     "extra": ""
   },
+  "attach.pdf_viewer_opens": {
+    "ok": true,
+    "extra": ""
+  },
   "attach.remove_chip": {
     "ok": true,
     "extra": ""
   },
   "attach.paste_image": {
     "ok": true,
-    "extra": "['붙여넣기-1906.png']"
+    "extra": "['붙여넣기-1908.png']"
   },
   "attach.drag_drop": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhe6l5tbhl7\", \"name\": \"drop-note.txt\", \"kind\": \"text\", \"bytes\": 44, \"chars\": 13, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhea55yi6r5\", \"name\": \"drop-note.txt\", \"kind\": \"text\", \"bytes\": 44, \"chars\": 13, \"truncated\": false}]"
   },
   "attach.drop_visual_reset": {
     "ok": true,
@@ -69,7 +73,7 @@
   },
   "send.message_files_saved": {
     "ok": true,
-    "extra": "[{\"id\": \"m-mxhe6le0kvuo\", \"sender\": \"director\", \"files\": [{\"id\": \"att-mxhe6kewnvgs\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \""
+    "extra": "[{\"id\": \"m-mxhea5e4m29k\", \"sender\": \"director\", \"files\": [{\"id\": \"att-mxhea44vps42\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \""
   },
   "payload.called": {
     "ok": true,
@@ -97,11 +101,11 @@
   },
   "newagenda.chips": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhe6pagenmt\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe6paihtdf\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe6pcau39f\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhea94kce2g\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhea94l0ft3\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhea963u863\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "newagenda.saved_to_agenda": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhe6pagenmt\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe6paihtdf\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhe6pcau39f\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhea94kce2g\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhea94l0ft3\", \"name\": \"reference.pdf\", \"kind\": \"pdf\", \"bytes\": 423, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhea963u863\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "newagenda.cleared_pending": {
     "ok": true,
@@ -125,7 +129,7 @@
   },
   "newagenda.delete_agenda_file": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhe6pagenmt\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhe6pcau39f\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhea94kce2g\", \"name\": \"meeting-notes.txt\", \"kind\": \"text\", \"bytes\": 297, \"chars\": 129, \"truncated\": false}, {\"id\": \"att-mxhea963u863\", \"name\": \"jeju-hallasan.png\", \"kind\": \"image\", \"bytes\": 11391, \"chars\": 0, \"truncated\": false}]"
   },
   "guard.rejects_oversized_single": {
     "ok": true,
@@ -164,6 +168,10 @@
     "extra": "{\"doc\": 390, \"win\": 390, \"bar\": 356, \"barW\": 356}"
   },
   "mobile.viewer_fits": {
+    "ok": true,
+    "extra": ""
+  },
+  "mobile.pdf_viewer_blob_link": {
     "ok": true,
     "extra": ""
   },

@@ -2569,7 +2569,10 @@
 <div class="att-viewer" id="attViewer" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="att-viewer-head">
     <span id="attViewerName">첨부 파일</span>
-    <button type="button" class="icon-btn" id="btnAttViewerClose" aria-label="닫기">✕</button>
+    <span style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
+      <a id="attViewerOpen" class="btn btn-soft btn-sm" href="#" target="_blank" rel="noopener" hidden>새 창으로 열기</a>
+      <button type="button" class="icon-btn" id="btnAttViewerClose" aria-label="닫기">✕</button>
+    </span>
   </div>
   <div class="att-viewer-body" id="attViewerBody"></div>
 </div>
@@ -6611,15 +6614,40 @@
   }
 
   /* ---- 첨부 미리보기(라이트박스) ---- */
+  function dataUrlBlob(url) {
+    const s = String(url || "");
+    const i = s.indexOf(",");
+    const mime = (/data:([^;]+)/.exec(s) || [])[1] || "application/octet-stream";
+    try {
+      const bin = atob(s.slice(i + 1));
+      const arr = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
+  let attViewerBlobUrl = "";
+  function revokeAttViewerUrl() {
+    if (attViewerBlobUrl) { try { URL.revokeObjectURL(attViewerBlobUrl); } catch (e) {} attViewerBlobUrl = ""; }
+    const link = document.getElementById("attViewerOpen");
+    if (link) { link.hidden = true; link.removeAttribute("href"); }
+  }
   function openAttViewer(att) {
     if (!att) return;
     const v = document.getElementById("attViewer");
     const body = document.getElementById("attViewerBody");
     if (!v || !body) return;
+    revokeAttViewerUrl();
     document.getElementById("attViewerName").textContent = `${attIcon(att.kind)} ${att.name} · ${attSize(att.bytes)}`;
     if (att.kind === "image") body.innerHTML = `<img src="${att.data}" alt="${esc(att.name)}" />`;
-    else if (att.kind === "pdf") body.innerHTML = `<iframe src="${att.data}" title="${esc(att.name)}"></iframe>`;
-    else body.innerHTML = `<pre>${esc(att.text || "")}${att.truncated ? "\n\n…(앞 30,000자까지 저장)" : ""}</pre>`;
+    else if (att.kind === "pdf") {
+      /* 모바일 Chrome은 data: URL PDF를 iframe에서 못 보여 주기도 합니다 — Blob URL로 바꿔 띄우고 '새 창' 길도 둡니다. */
+      const blob = dataUrlBlob(att.data);
+      const src = blob ? URL.createObjectURL(blob) : att.data;
+      if (blob) attViewerBlobUrl = src;
+      body.innerHTML = `<iframe src="${src}" title="${esc(att.name)}"></iframe>`;
+      const link = document.getElementById("attViewerOpen");
+      if (link) { link.href = src; link.hidden = false; }
+    } else body.innerHTML = `<pre>${esc(att.text || "")}${att.truncated ? "\n\n…(앞 30,000자까지 저장)" : ""}</pre>`;
     v.classList.add("open");
     v.setAttribute("aria-hidden", "false");
   }
@@ -6630,6 +6658,7 @@
     v.setAttribute("aria-hidden", "true");
     const body = document.getElementById("attViewerBody");
     if (body) body.innerHTML = "";
+    revokeAttViewerUrl();
   }
 
   /* ---- 회의록 말풍선 렌더 ---- */

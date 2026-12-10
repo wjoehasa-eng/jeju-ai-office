@@ -245,6 +245,13 @@ def main():
         page.screenshot(path=str(OUT / "02-viewer-image.png"))
         page.click("#btnAttViewerClose")
         page.wait_for_timeout(150)
+        page.click("#cmdAttStrip .att-pill:nth-child(3)")
+        page.wait_for_selector("#attViewer.open")
+        check("attach.pdf_viewer_opens", page.is_visible("#attViewerBody iframe"))
+        page.screenshot(path=str(OUT / "02b-viewer-pdf.png"))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+
         # × 삭제 후 다시 붙이기
         page.click("#cmdAttStrip .att-pill:nth-child(2) .att-x")
         page.wait_for_function("document.querySelectorAll('#cmdAttStrip .att-pill').length === 2", timeout=5000)
@@ -437,6 +444,7 @@ def main():
         mob.wait_for_selector("#attViewer.open")
         mob.wait_for_timeout(300)
         check("mobile.viewer_fits", mob.evaluate("document.getElementById('attViewerBody').getBoundingClientRect().width <= window.innerWidth"))
+        check("mobile.pdf_viewer_blob_link", mob.evaluate("(() => { const f = document.querySelector('#attViewerBody iframe'); const a = document.getElementById('attViewerOpen'); return !!f && f.getAttribute('src').startsWith('blob:') && !a.hidden && a.href.startsWith('blob:'); })()"))
         mob.screenshot(path=str(OUT / "08-mobile-viewer.png"))
 
         check("console.no_errors", not errors, " | ".join(errors[:3]))
