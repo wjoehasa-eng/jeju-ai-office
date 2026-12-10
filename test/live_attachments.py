@@ -76,6 +76,21 @@ def main():
         check("live.sw_v15", 'jeju-ai-office-v15' in sw, sw.split('var CACHE = "')[1].split('"')[0] if 'var CACHE = "' in sw else "")
         check("live.attach_button", page.is_visible("#btnAttach"))
         check("live.new_agenda_attach_ui", page.evaluate("!!document.getElementById('btnNewAgAttach')"))
+        check("live.drive_section", page.evaluate(
+            "!!document.getElementById('inDriveUrl') && !!document.getElementById('btnDriveTest') && !!document.getElementById('btnSaveDrive')"))
+        # ☁️ 드라이브 저장소 칸: 가짜 주소로 저장/해제 UI만 확인 (실제 호출 없음)
+        page.evaluate("window.__jeju.openSettings()")
+        page.wait_for_selector("#modalSettings.open")
+        page.fill("#inDriveUrl", "https://script.google.com/macros/s/LIVE-CHECK/exec")
+        page.click("#btnSaveDrive")
+        page.wait_for_timeout(250)
+        check("live.drive_save_ui", page.evaluate("window.__jeju.drive().ready") and "연결됨" in page.inner_text("#driveBadge"),
+              page.inner_text("#driveBadge"))
+        page.click("#btnDriveOff")
+        page.wait_for_timeout(250)
+        check("live.drive_off_ui", not page.evaluate("window.__jeju.drive().ready"), page.inner_text("#driveBadge"))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(250)
 
         page.set_input_files("#attInput", [str(img), str(txt), str(pdf)])
         page.wait_for_function("document.querySelectorAll('#cmdAttStrip .att-pill').length === 3", timeout=25000)

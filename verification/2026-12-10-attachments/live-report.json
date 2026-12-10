@@ -1,7 +1,7 @@
 {
-  "live.sw_v14": {
+  "live.sw_v15": {
     "ok": true,
-    "extra": ""
+    "extra": "jeju-ai-office-v15"
   },
   "live.attach_button": {
     "ok": true,
@@ -11,9 +11,21 @@
     "ok": true,
     "extra": ""
   },
+  "live.drive_section": {
+    "ok": true,
+    "extra": ""
+  },
+  "live.drive_save_ui": {
+    "ok": true,
+    "extra": "연결됨"
+  },
+  "live.drive_off_ui": {
+    "ok": true,
+    "extra": "미연결"
+  },
   "live.chips_three": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhecvbyu7h8\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhecvc6appj\", \"name\": \"live-note.txt\", \"kind\": \"text\", \"bytes\": 72, \"chars\": 25, \"truncated\": false}, {\"id\": \"att-mxhecvc9sqpd\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhgbdjymhye\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhgbdk3pm80\", \"name\": \"live-note.txt\", \"kind\": \"text\", \"bytes\": 72, \"chars\": 25, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": false, \"hasThumb\": false}, {\"id\": \"att-mxhgbdk6pu8h\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
   },
   "live.image_resized": {
     "ok": true,
@@ -29,7 +41,7 @@
   },
   "live.agenda_files_row": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhecwmgxx8g\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false}, {\"id\": \"att-mxhecwmk13mp\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false}]"
+    "extra": "[{\"id\": \"att-mxhgbes0grhz\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhgbes2jpfq\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
   },
   "live.mobile_no_overflow": {
     "ok": true,
@@ -39,5 +51,5 @@
     "ok": true,
     "extra": ""
   },
-  "_checked_at": "2026-12-10T19:11:12+0900"
+  "_checked_at": "2026-12-10T20:06:01+0900"
 }
