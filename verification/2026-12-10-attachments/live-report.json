@@ -1,7 +1,7 @@
 {
-  "live.sw_v15": {
+  "live.sw_v16": {
     "ok": true,
-    "extra": "jeju-ai-office-v15"
+    "extra": "jeju-ai-office-v16"
   },
   "live.attach_button": {
     "ok": true,
@@ -25,7 +25,7 @@
   },
   "live.chips_three": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhgbdjymhye\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhgbdk3pm80\", \"name\": \"live-note.txt\", \"kind\": \"text\", \"bytes\": 72, \"chars\": 25, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": false, \"hasThumb\": false}, {\"id\": \"att-mxhgbdk6pu8h\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
+    "extra": "[{\"id\": \"att-mxhha6gvp6r4\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhha6h0my4k\", \"name\": \"live-note.txt\", \"kind\": \"text\", \"bytes\": 72, \"chars\": 25, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": false, \"hasThumb\": false}, {\"id\": \"att-mxhha6h6hk1u\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
   },
   "live.image_resized": {
     "ok": true,
@@ -41,7 +41,7 @@
   },
   "live.agenda_files_row": {
     "ok": true,
-    "extra": "[{\"id\": \"att-mxhgbes0grhz\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhgbes2jpfq\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
+    "extra": "[{\"id\": \"att-mxhha7m0tbut\", \"name\": \"live-shot.png\", \"kind\": \"image\", \"bytes\": 7242, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}, {\"id\": \"att-mxhha7m7liu0\", \"name\": \"live-ref.pdf\", \"kind\": \"pdf\", \"bytes\": 69, \"chars\": 0, \"truncated\": false, \"driveFileId\": \"\", \"hasData\": true, \"hasThumb\": false}]"
   },
   "live.mobile_no_overflow": {
     "ok": true,
@@ -51,5 +51,5 @@
     "ok": true,
     "extra": ""
   },
-  "_checked_at": "2026-12-10T20:06:01+0900"
+  "_checked_at": "2026-12-10T20:33:04+0900"
 }
