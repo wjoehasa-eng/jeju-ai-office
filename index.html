@@ -1444,6 +1444,172 @@
   .d-rate-neutral { background: var(--surface-2); color: var(--ink-2); }
   .d-rate-regret { background: rgba(224, 108, 108, 0.18); color: #F5A3A3; }
 
+  /* ==========================================================================
+     COUNSELING ROOM & MIND LOG LEDGER (상담실 · 마음기록 통합 v6)
+     ========================================================================== */
+  .stage-ledger-btn.mind {
+    border-color: rgba(232, 168, 124, 0.58);
+    color: #F4C49B;
+  }
+  .stage-ledger-btn.mind:hover {
+    border-color: #F4C49B;
+  }
+  .stage-ledger-btn.mind .sl-badge {
+    background: rgba(232, 168, 124, 0.2);
+    color: #FFE4CE;
+  }
+  .stage-divider-btn.rose { color: #F4C49B; }
+  .stage-divider-btn.rose:hover { color: #FFE4CE; background: rgba(232, 168, 124, 0.14); }
+
+  /* Layer 1 Compact Counseling Session Strip */
+  .csl-strip {
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid rgba(232, 168, 124, 0.34);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .csl-strip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .csl-strip-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .csl-phase-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .csl-phase-btn {
+    height: 28px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .csl-phase-btn:hover { color: var(--ink); background: var(--surface-2); }
+  .csl-phase-btn.active {
+    background: rgba(232, 168, 124, 0.18);
+    color: #F6CBA4;
+    box-shadow: inset 0 0 0 1px rgba(232, 168, 124, 0.42);
+  }
+
+  /* Mind Mood Badges */
+  .m-badge {
+    display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px;
+    border-radius: 7px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .m-s1 { background: rgba(232, 96, 138, 0.18); color: #F79CB8; }
+  .m-s2 { background: rgba(240, 160, 75, 0.18); color: #F8C082; }
+  .m-s3 { background: var(--surface-2); color: var(--ink-2); }
+  .m-s4 { background: rgba(105, 181, 140, 0.18); color: #8ADBB0; }
+  .m-s5 { background: rgba(79, 152, 246, 0.18); color: #8AC2FF; }
+  .m-delta-up { background: rgba(105, 181, 140, 0.22); color: #96E6BB; }
+  .m-delta-dn { background: rgba(224, 108, 108, 0.2); color: #F7A3A3; }
+
+  .m-who {
+    display: inline-flex; align-items: center; height: 21px; padding: 0 7px;
+    border-radius: 6px; font-size: 10.5px; font-weight: 700;
+    background: var(--surface-2); color: var(--ink-2);
+  }
+  .m-pat-tag {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: 7px; font-size: 11px; font-weight: 700;
+    background: rgba(240, 160, 75, 0.16); color: #F6BC79;
+  }
+
+  /* Mood 1~5 picker */
+  .csl-mood-pick {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .csl-mood-btn {
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 7px 2px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--ink-2);
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  }
+  .csl-mood-btn b { font-size: 13.5px; font-weight: 800; line-height: 1.1; }
+  .csl-mood-btn span { font-size: 10px; font-weight: 600; }
+  .csl-mood-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .csl-mood-btn.active {
+    border-color: #E8A87C;
+    background: rgba(232, 168, 124, 0.16);
+    color: #F6CBA4;
+  }
+
+  /* Mind SVG Chart & Weekday Bars */
+  .csl-chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .csl-chart-grid { stroke: var(--border); stroke-width: 1; }
+  .csl-chart-line { fill: none; stroke: #E8A87C; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .csl-chart-line-before { fill: none; stroke: #68768A; stroke-width: 1.6; stroke-dasharray: 4 3; stroke-linecap: round; }
+  .csl-chart-dot { stroke: var(--bg); stroke-width: 2; }
+  .csl-chart-lbl { font-size: 9.5px; fill: #93A0B2; }
+  .csl-chart-ylbl { font-size: 9px; fill: #68768A; }
+
+  .csl-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    align-items: end;
+  }
+  .csl-week-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .csl-week-val { height: 14px; font-size: 10.5px; font-weight: 700; color: var(--ink); }
+  .csl-week-track {
+    width: 100%; max-width: 28px; height: 84px; border-radius: 8px;
+    background: var(--surface-2); position: relative; overflow: hidden;
+  }
+  .csl-week-track i {
+    position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px;
+    background: #E8A87C; transition: height 0.25s ease;
+  }
+  .csl-week-day { font-size: 11px; font-weight: 700; color: var(--ink-2); }
+  .csl-week-cnt { height: 13px; font-size: 10px; color: var(--ink-3); }
+
+  .csl-tip-card {
+    width: 100%; text-align: left; padding: 11px 12px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color 0.14s ease;
+  }
+  .csl-tip-card:hover { border-color: rgba(232, 168, 124, 0.5); }
+
+  .msg-apply-csl {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(232, 168, 124, 0.16);
+    border: 1px solid rgba(232, 168, 124, 0.45);
+    color: #F4C49B;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .msg-apply-csl:hover { background: rgba(232, 168, 124, 0.28); }
+
 </style>
 </head>
 <body>
@@ -1498,15 +1664,21 @@
           <span>⚖️ 경우의 수 장부</span>
           <span class="sl-badge" id="stageLedgerBadge" hidden></span>
         </button>
+        <button type="button" class="stage-ledger-btn mind" id="btnStageMind" hidden aria-label="마음기록 장부 열기">
+          <span>🕯️ 마음기록 장부</span>
+          <span class="sl-badge" id="stageMindBadge" hidden></span>
+        </button>
       </div>
     </div>
     <div class="stage-divider">
       <button type="button" class="stage-divider-btn" id="btnToggleStage">▲ 무대 접기</button>
       <button type="button" class="stage-divider-btn gold" id="btnFoldLedger" hidden>⚖️ 경우의 수 장부</button>
+      <button type="button" class="stage-divider-btn rose" id="btnFoldMind" hidden>🕯️ 마음기록 장부</button>
     </div>
   </section>
 
   <div id="decisionStripMount"></div>
+  <div id="counselStripMount"></div>
   <div id="summaryMount"></div>
   <section class="log-stream" id="logStream" aria-live="polite"></section>
 </main>
@@ -1664,6 +1836,52 @@
       <div class="fb-msg" id="sheetMsg"></div>
     </section>
 
+    <!-- 마음기록 시트 연동 (구글 시트 /exec) -->
+    <section class="card-block" id="mindSheetSection">
+      <div class="row-between">
+        <span class="card-title">🕯️ 마음기록 시트 연동 <span class="fb-badge" id="msBadge">미연결</span></span>
+      </div>
+      <p class="card-desc">「[비공개] 마음기록」 시트의 웹 앱(<code>…/exec</code>) 주소를 넣으면 <b>마음기록 장부</b>가 그 시트의 <b>기록</b> 탭과 저절로 맞춰집니다. 시트에 쌓인 다른 피클의 기록도 이 장부로 들어오고, 여기서 저장한 마음카드는 시트에도 함께 남습니다. <b>주소는 이 기기에만</b> 저장됩니다. 상담 내용은 이 시트 밖으로 나가지 않습니다.</p>
+      <div class="field">
+        <label for="msUrl">마음기록 시트 웹 앱 주소 (/exec)</label>
+        <input type="url" class="input" id="msUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="msSave">저장하고 연결</button>
+        <button type="button" class="btn btn-soft btn-sm" id="msPull">지금 불러오기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="msCopyLink">이 페이지 링크 복사(#ms=)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="msOff">연결 해제</button>
+      </div>
+      <div class="fb-status" id="msInfo"></div>
+      <div class="fb-msg" id="msMsg"></div>
+    </section>
+
+    <!-- 마음기록 프라이버시 잠금 · 공용 PC 정리 -->
+    <section class="card-block" id="mindPrivacySection">
+      <div class="row-between">
+        <span class="card-title">🔒 마음기록 프라이버시 잠금 <span class="fb-badge" id="pinBadge">꺼짐</span></span>
+      </div>
+      <p class="card-desc">4자리 PIN을 정하면 <b>상담실 요약·마음기록 장부·합동회의 자료·상담 회의록</b>이 가려지고 PIN을 넣어야 다시 보입니다. PIN은 평문으로 저장하지 않고 <b>SHA-256 해시</b>로만 이 기기에 남깁니다(잊으면 되돌릴 수 없으니 잊지 마세요).</p>
+      <div class="field">
+        <label for="inPin1">PIN 4자리</label>
+        <div class="row-gap">
+          <input type="password" class="input" id="inPin1" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="flex:1;letter-spacing:6px;" />
+          <input type="password" class="input" id="inPin2" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="한 번 더" style="flex:1;letter-spacing:6px;" />
+        </div>
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnPinSet">PIN 설정 · 변경</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnPinLock">🔒 지금 잠그기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnPinClear">PIN 해제</button>
+      </div>
+      <div class="fb-status" id="pinInfo"></div>
+      <div class="row-between" style="padding-top:10px;margin-top:2px;border-top:1px solid var(--border);">
+        <span style="font-size:12px;color:var(--ink-2);">🧹 공용 PC에서 쓰셨나요?</span>
+        <button type="button" class="btn btn-danger btn-sm" id="btnWipeLocal">이 기기 민감 데이터 지우기</button>
+      </div>
+      <p class="card-desc" style="margin-top:2px;">마음기록 사본·시트 주소(2개)·PIN·API 키를 이 기기에서만 지웁니다. <b>시트·Firebase 클라우드 기록은 그대로 남아</b> 다시 연결하거나 로그인하면 돌아옵니다. 되돌릴 수 없으니 확인 창에서 한 번 더 묻습니다.</p>
+    </section>
+
     <!-- OpenRouter API -->
     <section class="card-block">
       <div class="row-between">
@@ -1785,6 +2003,44 @@
       <input type="text" class="input" id="inNewAgOptB" placeholder="선택지 B — 예: 한림 곽지 코스" />
       <input type="text" class="input" id="inNewAgOptC" placeholder="선택지 C (선택)" />
     </div>
+    <div class="field" id="newAgCounselBox" hidden>
+      <div class="row-between">
+        <label>🕯️ 1:1 전담 상담가 (상담은 1명과 깊게 나눌 때 효과가 가장 커요)</label>
+      </div>
+      <div class="dec-chip-row" id="newAgCounselorChips"></div>
+      <p class="card-desc" id="newAgCounselorDesc" style="margin-top:2px;"></p>
+      <div class="row-between" style="margin-top:4px;">
+        <label>상담 주제 영역</label>
+        <span id="newAgMindAutoHint" style="font-size:11px;color:#F4C49B;font-weight:700;"></span>
+      </div>
+      <div class="dec-chip-row" id="newAgMindCatChips">
+        <button type="button" class="dec-chip" data-new-mcat="교직·일">교직·일</button>
+        <button type="button" class="dec-chip" data-new-mcat="가정·육아">가정·육아</button>
+        <button type="button" class="dec-chip" data-new-mcat="관계">관계</button>
+        <button type="button" class="dec-chip active" data-new-mcat="나·감정">나·감정</button>
+        <button type="button" class="dec-chip" data-new-mcat="미래·재테크">미래·재테크</button>
+        <button type="button" class="dec-chip" data-new-mcat="기타">기타</button>
+      </div>
+      <label style="margin-top:4px;">지금 내 마음 온도 (상담 전 체크인)</label>
+      <div class="csl-mood-pick" id="newAgMoodPick">
+        <button type="button" class="csl-mood-btn" data-new-mood="1"><b>1</b><span>매우 무거움</span></button>
+        <button type="button" class="csl-mood-btn active" data-new-mood="2"><b>2</b><span>무거움</span></button>
+        <button type="button" class="csl-mood-btn" data-new-mood="3"><b>3</b><span>보통</span></button>
+        <button type="button" class="csl-mood-btn" data-new-mood="4"><b>4</b><span>괜찮음</span></button>
+        <button type="button" class="csl-mood-btn" data-new-mood="5"><b>5</b><span>편안함</span></button>
+      </div>
+      <label style="margin-top:4px;" for="inNewAgMoodLabel">지금 느껴지는 감정 단어 (선택)</label>
+      <input type="text" class="input" id="inNewAgMoodLabel" maxlength="24" placeholder="예: 지침, 서운함, 답답함, 불안" />
+      <div class="dec-chip-row" id="newAgEmotionSuggest">
+        <button type="button" class="dec-auto-chip" data-new-emo="불안">불안</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="서운함">서운함</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="분노">분노</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="지침">지침</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="죄책감">죄책감</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="무기력">무기력</button>
+        <button type="button" class="dec-auto-chip" data-new-emo="답답함">답답함</button>
+      </div>
+    </div>
     <div class="field">
       <label for="inNewAgCtx">안건 배경</label>
       <textarea class="textarea" id="inNewAgCtx" placeholder="핵심 조건이나 배경을 간단히 적어 주세요"></textarea>
@@ -1852,6 +2108,53 @@
   </div>
 </div>
 <input type="file" id="inImportDecisionJson" accept="application/json,.json" hidden />
+<!-- LAYER 2: MIND LOG LEDGER MODAL (현재 상담 카드 ↔ 전체 마음기록 ↔ 통계·합동회의) -->
+<div class="modal modal-wide" id="modalMindLedger" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">🕯️ 마음기록 장부</h2>
+    <div class="row-gap">
+      <button type="button" class="btn btn-soft btn-sm" id="btnMindLockNow" hidden>🔒 즉시 잠금</button>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="dec-tabs-bar">
+    <div class="segmented" id="mindViewTabs" role="tablist">
+      <button type="button" class="seg-btn active" data-mind-view="card" role="tab" aria-selected="true">🕯️ 현재 카드</button>
+      <button type="button" class="seg-btn" data-mind-view="ledger" role="tab" aria-selected="false">📚 전체 기록</button>
+      <button type="button" class="seg-btn" data-mind-view="stats" role="tab" aria-selected="false">📊 통계·합동회의</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="mindModalBody"></div>
+  <div class="sheet-foot" id="mindModalFoot" style="display:none;"></div>
+</div>
+
+<!-- LAYER 2: MIND EXTRACT / FREE-TEXT IMPORT BRIDGE MODAL -->
+<div class="modal" id="modalMindExtract" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="mindExtTitle">✨ 대화에서 마음기록 추출</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="card-desc" id="mindExtDesc">프롬프트를 복사해 피클·제미나이에게 보내고, 받은 JSON 또는 1·2·3 자유 정리 글을 아래에 붙여넣으면 현재 마음기록 카드에 자동 채워집니다.</p>
+    <div class="card-block">
+      <div class="row-between">
+        <span class="card-title">1. 추출용 프롬프트 복사</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopyMindExtPrompt">프롬프트 복사</button>
+      </div>
+      <textarea class="textarea dec-code-ta" id="mindExtPromptBox" readonly></textarea>
+    </div>
+    <div class="field">
+      <label for="mindExtInputBox">2. AI 정리 답 붙여넣기 (JSON 또는 자유 정리 글 모두 인식)</label>
+      <textarea class="textarea dec-code-ta" id="mindExtInputBox" placeholder="JSON 또는 1·2·3 상담 정리 글을 그대로 붙여넣으세요"></textarea>
+    </div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" id="btnMindExtBack">장부로 돌아가기</button>
+      <button type="button" class="btn btn-primary" id="btnMindExtApply">현재 카드에 반영</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="inImportMindJson" accept="application/json,.json" hidden />
+
 
 <!-- MODAL: NEW MEMBER -->
 <div class="modal" id="modalNewMember" role="dialog" aria-modal="true" aria-hidden="true">
@@ -2026,15 +2329,66 @@
     decision: { id: "decision", emoji: "⚖️", label: "경우의 수", space: "decision", short: "경우" },
     counsel: { id: "counsel", emoji: "🕯️", label: "마음상담", space: "counsel", short: "상담" }
   };
-  const COUNSEL_ROLES = {
-    heeh: "CBT(인지행동) 관점 — 상황과 감정 사이의 자동사고·인지 왜곡을 함께 짚고, 이번 주에 해 볼 수 있는 작은 행동 실험 1가지를 제안합니다.",
-    mobong: "해결중심 접근 — 이미 해 본 시도와 작은 성공에 주목해, 당장 해 볼 수 있는 다음 한 걸음을 함께 찾습니다.",
-    kkum: "수용전념(ACT) 관점 — 감정을 밀어내지 않고 받아들이면서, 지금 중요한 가치에 맞는 행동을 함께 찾습니다.",
-    gemini: "상담 기록·요약 담당 — 핵심 감정과 쟁점을 정리하고, 회기 흐름과 남은 질문을 기록합니다.",
-    claude: "따뜻하고 객관적인 지지 — 판단 없이 먼저 공감하고, 다른 시각을 부드럽게 제시합니다.",
-    gpt: "따뜻하고 객관적인 지지 — 흩어진 감정을 정리해 실행 가능한 작은 제안으로 이어 줍니다."
+  const MIND_CATS = ["교직·일", "가정·육아", "관계", "나·감정", "미래·재테크", "기타"];
+  const MIND_MOODS = [
+    { score: 1, label: "매우 무거움", color: "#E8608A" },
+    { score: 2, label: "무거움", color: "#F0A04B" },
+    { score: 3, label: "보통", color: "#98A2B3" },
+    { score: 4, label: "괜찮음", color: "#69B58C" },
+    { score: 5, label: "편안함", color: "#4F98F6" }
+  ];
+  const MIND_PATTERNS = [
+    "과도한 책임감", "흑백논리", "최악 상상", "타인 기준", "자기비난",
+    "확증편향", "당연시하기", "감정을 사실로", "일반화"
+  ];
+  const MIND_EMOTIONS = ["불안", "서운함", "분노", "지침", "죄책감", "무기력", "답답함", "안도", "뿌듯함"];
+  const MIND_ACTION_FOR = {
+    "과도한 책임감": "다음 상황에서는 '내가 책임질 수 있는 몫'과 '내 통제 밖의 몫'을 종이에 한 줄씩 갈라 적어 보세요.",
+    "흑백논리": "결론을 내리기 전에 '0도 100도 아닌 중간 지점(회색 지대)'을 딱 하나만 적어 보세요.",
+    "최악 상상": "머릿속 최악의 시나리오 옆에 '실제로 일어날 가능성이 가장 큰 현실 시나리오'를 나란히 적어 보세요.",
+    "타인 기준": "그 판단이 '내가 원하는 기준'인지 '남에게 보이기 위한 기준'인지 표시해 보세요.",
+    "자기비난": "'그때의 내가 가진 정보와 에너지로 할 수 있었던 최선'을 한 문장으로 적어 보세요.",
+    "확증편향": "그 생각을 뒷받침하는 근거 1줄과, 반대되는 객관적 사실 1줄을 나란히 세워 보세요.",
+    "당연시하기": "'당연히 ~해야 한다(Must)'를 '~하면 좋겠다(Prefer)'로 한 단어만 바꿔 말해 보세요.",
+    "감정을 사실로": "'나는 ~라고 느꼈다(감정)'와 '실제로 ~한 일이 있었다(사실)'를 두 문장으로 분리해 보세요.",
+    "일반화": "'항상·매번·절대' 대신 실제로 있었던 구체적 사건 1건으로만 범위를 좁혀 보세요."
   };
-  const COUNSEL_ETIQUETTE = "진단하거나 훈계하지 말고, 먼저 감정을 있는 그대로 인정해 주세요. 조언은 한두 가지로 짧게, 상대가 스스로 고를 수 있게 여지를 남기세요. 위험 신호(자해·폭력 등)가 보이면 혼자 감당하지 말고 전문 상담(자살예방 109, 정신건강 1577-0199)을 권하세요.";
+  const COUNSEL_PHASES = [
+    {
+      id: "vent", short: "1.공감·풀기", label: "1단계 · 공감 & 감정 풀기",
+      rule: "지금은 [1단계: 공감·풀기]입니다. 절대 조언·해결책·훈계·인지 교정을 하지 마세요. 내담자가 겪은 상황의 무게와 감정을 과장 없는 담백한 언어로 정확히 반영(감정 명명)한 뒤, 속마음을 한 겹 더 꺼낼 수 있게 부드러운 열린 질문 딱 1개만 건네세요. (3~5문장)"
+    },
+    {
+      id: "explore", short: "2.생각 탐색", label: "2단계 · 생각·욕구 탐색",
+      rule: "지금은 [2단계: 생각·욕구 탐색]입니다. 감정을 먼저 짧게 인정한 뒤, 그 감정을 키운 '자동적 사고(머릿속 문장)'나 '숨어 있는 진짜 욕구·기준'을 소크라테스식 질문 1~2개로 함께 들여다보세요. 인지 왜곡이 보이더라도 가르치지 말고 '혹시 이런 전제가 깔려 있을까요?'처럼 가설로 조심스럽게 비춰 주세요. (4~6문장)"
+    },
+    {
+      id: "action", short: "3.작은 실험", label: "3단계 · 대처 & 작은 실험",
+      rule: "지금은 [3단계: 대처 & 작은 실험]입니다. 지금까지 탐색된 내용을 바탕으로, 내담자가 스스로 고를 수 있는 '현실적이고 부담 적은 행동 실험 1~2가지' 또는 '실제 쓸 수 있는 경계 설정 문장'을 구체적으로 제안하고, 어느 쪽이 덜 부담스러운지 물어보세요. (4~6문장)"
+    },
+    {
+      id: "close", short: "4.정리·온도", label: "4단계 · 정리 & 온도 체크",
+      rule: "지금은 [4단계: 정리 & 온도 체크]입니다. 오늘 나눈 대화에서 ① 핵심 감정과 촉발 요인, ② 발견한 생각 습관이나 내담자의 강점, ③ 가져갈 한 문장 통찰을 간결하게 정리하고, 지금 마음 온도가 처음보다 어떻게 달라졌는지 부드럽게 확인해 주세요."
+    }
+  ];
+  const COUNSEL_PHASE_MAP = Object.fromEntries(COUNSEL_PHASES.map(p => [p.id, p]));
+  const COUNSEL_META = {
+    gemini: { style: "메타·이야기 & REBT", shortDesc: "사건·감정 분리, 과거 패턴 연결, 담백한 핵심 질문" },
+    claude: { style: "정서중심(EFT)·공감", shortDesc: "겉감정 아래의 진짜 욕구 언어화, 자기비난 완화" },
+    gpt: { style: "해결중심(SFBT)·실행", shortDesc: "강점·예외 탐색, 내일 바로 쓸 초소형 행동 실험" },
+    heeh: { style: "CBT 인지행동", shortDesc: "자동적 사고·인지 왜곡의 근거와 반대 근거 검증" },
+    mobong: { style: "해결중심(SFBT)", shortDesc: "척도 질문으로 지금 당장 1점 올릴 현실 돌파구" },
+    kkum: { style: "수용전념(ACT)", shortDesc: "감정과 거리두기(탈융합) 및 내 가치에 맞는 선택" }
+  };
+  const COUNSEL_ROLES = {
+    gemini: "메타·이야기(Narrative) & REBT 통합 상담가 — 사건(객관적 사실)과 해석(자동적 사고·당위 신념)을 명료하게 분리하고, 과거 상담 기록의 반복 패턴과 오늘 사건의 연결고리를 짚습니다. 오글거리는 미사여구 대신 담백하고 정확한 공감 뒤 핵심 질문 1개로 본질을 비춥니다.",
+    claude: "정서중심(EFT)·심층 공감 상담가 — 겉으로 드러난 짜증·무기력 아래 숨은 1차 감정과 핵심 욕구를 섬세하게 언어화하고, 스스로를 몰아세우는 내면의 비평가를 따뜻하게 누그러뜨립니다.",
+    gpt: "해결중심(SFBT)·실행 코치 — 문제의 원인보다 이미 잘 버텨낸 예외 상황과 자원에 주목합니다. 척도 질문(0~10점)을 활용해 내일 당장 1점 올릴 수 있는 초소형 행동 실험을 설계합니다.",
+    heeh: "CBT(인지행동) 상담가 — 상황과 감정 사이의 자동적 사고·인지 왜곡(과도한 책임감, 흑백논리 등)을 객관적 근거와 반대 근거로 함께 검증합니다.",
+    mobong: "해결중심(SFBT) 현실 상담가 — 이미 통했던 대처 경험과 현실 제약을 살피며, 당장 실행 가능한 다음 한 걸음을 차분하게 찾습니다.",
+    kkum: "수용전념(ACT) 가치 상담가 — 불편한 감정을 억지로 없애려 싸우지 않고 '생각은 사실이 아니다'라는 거리두기를 돕고, 지금 소중한 가치에 맞는 행동을 고르게 돕습니다."
+  };
+  const COUNSEL_ETIQUETTE = "기본 원칙: 진단명 단정·훈계·뻔한 교과서 위로('힘내세요', '다 잘 될 거예요') 금지. 내담자의 실제 단어와 맥락을 그대로 반영해 담백하고 진정성 있게 대화하세요. 자해·타해 등 급성 위험 신호가 보이면 전문 도움(자살예방상담전화 109, 정신건강상담전화 1577-0199)을 반드시 안내하세요.";
 
   const MODEL_CATALOG = [
     { id: "google/gemini-3.8-flash", label: "Gemini 3.8 Flash", inP: 0.75, outP: 3.75, tag: "기본" },
@@ -2169,6 +2523,12 @@
     decCatFilter: "전체",
     decQuery: "",
     decQuickOpen: false,
+    mindView: "card",
+    mindStageFilter: "all",
+    mindCatFilter: "전체",
+    mindWhoFilter: "전체",
+    mindQuery: "",
+    mindQuickOpen: false,
     spaceId: "meeting",
     slide: null,
     sceneKey: "",
@@ -2532,6 +2892,325 @@
     if (!/("options"|'options'|"선택지"|"경우의 수")/.test(text)) return false;
     const parsed = parseDecisionJsonText(text);
     return parsed.length > 0 && parsed[0].decision.options.length > 0;
+  }
+
+
+  /* ---------- 마음기록(상담실) 데이터 정제 · 자동 분류 · 파서 · 통계 ---------- */
+  function mindMoodLabelOf(score) {
+    const m = MIND_MOODS.find(x => x.score === Number(score));
+    return m ? m.label : "보통";
+  }
+  function mindMoodColorOf(score) {
+    const m = MIND_MOODS.find(x => x.score === Number(score));
+    return m ? m.color : "#98A2B3";
+  }
+  function mindCatOf(v) {
+    const s = String(v || "").trim();
+    if (MIND_CATS.includes(s)) return s;
+    if (/교직|학교|학급|담임|부장|수업|학생|학부모|업무|회의|동료|일$|행정|생기부/.test(s)) return "교직·일";
+    if (/가정|육아|아이|아들|딸|부부|아내|남편|가족|집안|어린이집|유치원/.test(s)) return "가정·육아";
+    if (/관계|친구|동료|사람|갈등|서운|소통|대화/.test(s)) return "관계";
+    if (/재테크|미래|돈|투자|주식|자산|이사|청약|예산|노후/.test(s)) return "미래·재테크";
+    if (/감정|나|자기|마음|불안|우울|지침|무기력|자책|화/.test(s)) return "나·감정";
+    return "기타";
+  }
+  function mindCounselorKeyOf(v) {
+    const s = String(v || "").trim().toLowerCase();
+    if (/^(heeh|heehi|희희파워|희희|pickle|피클)$/.test(s)) return "heeh";
+    if (/^(mobong|모봉|모봉이)$/.test(s)) return "mobong";
+    if (/^(kkum|꿈동감동|꿈동)$/.test(s)) return "kkum";
+    if (/^(gemini|제미나이)$/.test(s)) return "gemini";
+    if (/^(claude|클로드)$/.test(s)) return "claude";
+    if (/^(gpt|지피티|chatgpt)$/.test(s)) return "gpt";
+    if (state && state.members && state.members.some(m => m.id === s)) return s;
+    return "app";
+  }
+  function mindCounselorName(k) {
+    const id = mindCounselorKeyOf(k);
+    if (id === "app") return "직접기록";
+    const m = getMember(id);
+    return m ? m.name : id;
+  }
+  function cleanCounselObj(raw, fallbackAg) {
+    const c = (raw && typeof raw === "object") ? raw : {};
+    const scoreOf = (v, def) => {
+      const n = Number(v);
+      return (Number.isFinite(n) && n >= 1 && n <= 5) ? Math.round(n) : def;
+    };
+    const mb = scoreOf(c.moodBefore != null ? c.moodBefore : c.moodScore, 3);
+    const maRaw = c.moodAfter != null ? Number(c.moodAfter) : NaN;
+    const ma = (Number.isFinite(maRaw) && maRaw >= 1 && maRaw <= 5) ? Math.round(maRaw) : null;
+    const phase = COUNSEL_PHASE_MAP[c.phase] ? c.phase : "vent";
+    const defWho = (fallbackAg && Array.isArray(fallbackAg.attendees) && fallbackAg.attendees[0]) ? fallbackAg.attendees[0] : "gemini";
+    const counselor = c.counselor ? mindCounselorKeyOf(c.counselor) : (c.source ? mindCounselorKeyOf(c.source) : defWho);
+    let pats = [];
+    if (Array.isArray(c.patterns)) pats = c.patterns;
+    else if (typeof c.patterns === "string" && c.patterns.trim()) pats = c.patterns.split(/[,，#\n]/);
+    const cleanPats = [];
+    pats.forEach(p => {
+      const s = String(p || "").replace(/^#+/, "").trim().slice(0, 24);
+      if (s && !cleanPats.includes(s)) cleanPats.push(s);
+    });
+    return {
+      category: MIND_CATS.includes(c.category) ? c.category : mindCatOf(c.category),
+      counselor,
+      phase,
+      moodBefore: mb,
+      moodAfter: ma,
+      moodLabel: String(c.moodLabel || "").trim().slice(0, 24),
+      situation: String(c.situation || "").slice(0, 3000),
+      autoThought: String(c.autoThought || "").slice(0, 2000),
+      coping: String(c.coping || "").slice(0, 2000),
+      patterns: cleanPats.slice(0, 8),
+      aiInsight: String(c.aiInsight || "").slice(0, 4000),
+      userWords: String(c.userWords || "").slice(0, 4000),
+      aiExcluded: c.aiExcluded === true || String(c.aiExcluded) === "true",
+      createdAt: String(c.createdAt || c.date || (fallbackAg && fallbackAg.updatedAt) || todayStr()).trim().slice(0, 10)
+    };
+  }
+  function ensureCounsel(ag) {
+    if (!ag) return null;
+    ag.counsel = cleanCounselObj(ag.counsel, ag);
+    return ag.counsel;
+  }
+  function getCounselAgendas() {
+    return state.agendas.filter(a => agMode(a) === "counsel");
+  }
+  /** 외부 LLM(OpenRouter) 프롬프트에 넣어도 되는 기록 — 카드에서 'AI 분석 제외'를 켠 기록은 빼냅니다. */
+  function aiSafeCounselAgendas(excludeId) {
+    return getCounselAgendas().filter(a => !a.counsel.aiExcluded && String(a.id) !== String(excludeId || ""));
+  }
+  function effectiveMoodScore(c) {
+    if (!c) return 3;
+    return c.moodAfter != null ? c.moodAfter : (c.moodBefore || 3);
+  }
+  function suggestMindMeta(text) {
+    const t = String(text || "").trim();
+    if (!t) return { category: "", moodLabel: "", moodScore: null, patterns: [] };
+    const cat = mindCatOf(t);
+    const moodRules = [
+      ["무기력", 1, /무기력|무너|절망|아무것도\s*하기\s*싫/],
+      ["불안", 2, /불안|두려|걱정|초조|조마조마/],
+      ["분노", 2, /분노|화가|화남|짜증|억울|열받/],
+      ["서운함", 2, /서운|섭섭/],
+      ["지침", 2, /지침|지쳐|지쳤|피곤|녹초|힘들|버겁|벅차/],
+      ["죄책감", 2, /죄책|자책|미안|후회/],
+      ["답답함", 2, /답답|막막/],
+      ["안도", 4, /안도|다행|후련|가벼워/],
+      ["뿌듯함", 4, /뿌듯|감사|편안|평온|기대/]
+    ];
+    let moodLabel = "", moodScore = null;
+    for (const [lbl, sc, rx] of moodRules) {
+      if (rx.test(t)) { moodLabel = lbl; moodScore = sc; break; }
+    }
+    const patRules = [
+      ["과도한 책임감", /내\s*탓|내가\s*다|떠안|책임|혼자\s*감당|내가\s*해야/],
+      ["흑백논리", /완벽|아니면\s*실패|전부|하나도|망했|다\s*틀렸/],
+      ["최악 상상", /최악|큰일|망하면|어떡하|감당\s*못|끝장/],
+      ["타인 기준", /남들|시선|어떻게\s*볼|눈치|비교|인정받/],
+      ["자기비난", /내가\s*문제|나는\s*왜|한심|못났|부족해|바보/],
+      ["당연시하기", /당연히|무조건|반드시|~해야만|원래\s*그래야/],
+      ["감정을 사실로", /느낌이\s*드니까|기분이\s*이러니|분명\s*그럴/],
+      ["일반화", /항상|맨날|매번|언제나|절대|다들\s*그래/]
+    ];
+    const patterns = [];
+    for (const [name, rx] of patRules) {
+      if (rx.test(t) || t.includes(name)) patterns.push(name);
+    }
+    return { category: cat === "기타" ? "" : cat, moodLabel, moodScore, patterns: patterns.slice(0, 4) };
+  }
+  function buildCounselLongitudinalMemory(excludeAgId) {
+    /* 'AI 분석 제외' 기록은 외부 LLM 맥락에 넣지 않습니다(이 기기·내 시트에만). */
+    const others = aiSafeCounselAgendas(excludeAgId);
+    if (!others.length) return "";
+    const patMap = new Map();
+    const goodCopings = [];
+    others.forEach(a => {
+      const c = ensureCounsel(a);
+      (c.patterns || []).forEach(p => patMap.set(p, (patMap.get(p) || 0) + 1));
+      if (c.coping && (effectiveMoodScore(c) >= 4 || (c.moodAfter != null && c.moodAfter > c.moodBefore))) {
+        goodCopings.push({ date: c.createdAt || a.updatedAt, text: c.coping.replace(/\s+/g, " ").slice(0, 90) });
+      }
+    });
+    const topPats = [...patMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const lines = [];
+    if (topPats.length) {
+      lines.push(`- 내담자의 반복 생각 습관(과거 ${others.length}건 누적): ` + topPats.map(([k, v]) => `${k}(${v}회)`).join(", "));
+    }
+    if (goodCopings.length) {
+      lines.push(`- 과거에 실제 회복 효과가 있었던 대처: ` + goodCopings.slice(0, 2).map(x => `"${x.text}"`).join(" / "));
+    }
+    return lines.length ? "# 상담 연속 기억 (이전 회기 요약 — 필요할 때만 자연스럽게 연결하세요)\n" + lines.join("\n") : "";
+  }
+  function parseMindImportText(rawText) {
+    const raw = String(rawText || "").trim();
+    if (!raw) return [];
+    let t = raw;
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence && fence[1]) t = fence[1].trim();
+    else t = t.replace(/```[a-zA-Z]*/g, "").replace(/```/g, "").trim();
+
+    let obj = null;
+    try { obj = JSON.parse(t); } catch (e) {}
+    if (obj == null) {
+      const starts = [t.indexOf("{"), t.indexOf("[")].filter(i => i >= 0).sort((a, b) => a - b);
+      if (starts.length) {
+        const s = starts[0], end = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
+        if (end > s) { try { obj = JSON.parse(t.slice(s, end + 1)); } catch (e) {} }
+      }
+    }
+    if (obj != null) {
+      let list = Array.isArray(obj) ? obj : (Array.isArray(obj.records) ? obj.records : (Array.isArray(obj.items) ? obj.items : [obj]));
+      return list.filter(x => x && typeof x === "object" && !x.deleted).map(it => {
+        const c = cleanCounselObj({
+          category: it.category || it.카테고리 || it.영역,
+          counselor: it.counselor || it.source || it.상담가 || "gemini",
+          phase: it.phase || "close",
+          moodBefore: it.moodBefore != null ? it.moodBefore : (it.moodScore != null ? it.moodScore : it.감정점수),
+          moodAfter: it.moodAfter != null ? it.moodAfter : it.상담후감정,
+          moodLabel: it.moodLabel || it.감정키워드 || it.감정,
+          situation: it.situation || it.상황 || it.summary || "",
+          autoThought: it.autoThought || it.자동적사고 || it.스친생각 || "",
+          coping: it.coping || it.대처 || it.내대처 || "",
+          patterns: it.patterns || it.생각습관 || it.패턴 || [],
+          aiInsight: it.aiInsight || it.통찰 || it.분석 || it.조언 || "",
+          userWords: it.userWords || it.메모 || "",
+          createdAt: String(it.date || it.createdAt || todayStr()).slice(0, 10)
+        });
+        const title = String(it.title || it.제목 || c.situation.slice(0, 36) || c.autoThought.slice(0, 36) || "마음기록").trim().slice(0, 80);
+        return { id: String(it.id || "").trim(), title, counsel: c };
+      }).filter(x => x.title || x.counsel.situation || x.counsel.autoThought || x.counsel.aiInsight);
+    }
+
+    // 자유 글 (1·2·3 번호 목록 또는 일반 줄글) 파싱 — 기존 마음기록.html 호환
+    const lines = t.split(/\r?\n/);
+    const secs = [];
+    let cur = null;
+    const pre = [];
+    for (const line of lines) {
+      const m = /^\s*(?:#{1,4}\s*)?(?:\*\*)?\(?([1-9])\)?[.)\]]\s*(.+?)(?:\*\*)?\s*$/.exec(line);
+      if (m && m[2].length <= 44) {
+        cur = { n: Number(m[1]), title: m[2].replace(/\*\*/g, "").trim(), body: [] };
+        secs.push(cur);
+      } else if (cur) cur.body.push(line);
+      else pre.push(line);
+    }
+    let situation = "", aiInsight = "", autoThought = "", coping = "";
+    if (secs.length >= 2) {
+      situation = secs[0].body.join("\n").trim() || pre.join("\n").trim();
+      aiInsight = secs.slice(1).map(s => `[${s.title}]\n${s.body.join("\n").trim()}`).filter(Boolean).join("\n\n");
+    } else {
+      const paras = t.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      if (paras.length >= 2) { situation = paras.slice(0, -1).join("\n\n"); aiInsight = paras[paras.length - 1]; }
+      else situation = t;
+    }
+    const sug = suggestMindMeta(t);
+    const firstLine = (situation || pre.join(" ") || t).split(/\n/)[0].replace(/^[-*•#\d.)\s]+/, "").replace(/\*\*/g, "").trim();
+    const title = (firstLine.length > 38 ? firstLine.slice(0, 37) + "…" : firstLine) || "상담 기록";
+    return [{
+      id: "",
+      title,
+      counsel: cleanCounselObj({
+        category: sug.category || "나·감정",
+        counselor: "gemini",
+        phase: "close",
+        moodBefore: sug.moodScore || 3,
+        moodLabel: sug.moodLabel,
+        situation,
+        autoThought,
+        coping,
+        patterns: sug.patterns,
+        aiInsight,
+        createdAt: todayStr()
+      })
+    }];
+  }
+  function hasExtractableMindJson(text) {
+    if (!text || text.indexOf("{") < 0) return false;
+    if (!/("autoThought"|"moodBefore"|"moodScore"|"aiInsight"|"patterns"|"생각습관"|"자동적사고")/.test(text)) return false;
+    const parsed = parseMindImportText(text);
+    return parsed.length > 0 && !!(parsed[0].counsel.situation || parsed[0].counsel.autoThought || parsed[0].counsel.aiInsight);
+  }
+  function computeMindStats(pool) {
+    const all = (Array.isArray(pool) ? pool : getCounselAgendas()).slice().sort((a, b) => {
+      const da = (ensureCounsel(a).createdAt || a.updatedAt || "");
+      const db = (ensureCounsel(b).createdAt || b.updatedAt || "");
+      return da.localeCompare(db);
+    });
+    const total = all.length;
+    const scores = all.map(a => effectiveMoodScore(a.counsel));
+    const avgMoodVal = total ? scores.reduce((s, v) => s + v, 0) / total : 0;
+
+    // Pre → Post recovery delta
+    const paired = all.filter(a => a.counsel.moodAfter != null);
+    const deltas = paired.map(a => a.counsel.moodAfter - a.counsel.moodBefore);
+    const avgDelta = deltas.length ? (deltas.reduce((s, v) => s + v, 0) / deltas.length) : null;
+    const improvedCnt = deltas.filter(d => d > 0).length;
+
+    // Most frequent emotion
+    const emoMap = new Map();
+    all.forEach(a => {
+      const lbl = (a.counsel.moodLabel || "").trim();
+      if (lbl) emoMap.set(lbl, (emoMap.get(lbl) || 0) + 1);
+    });
+    const topEmotion = [...emoMap.entries()].sort((a, b) => b[1] - a[1])[0] || null;
+
+    // Category stats
+    const catStats = MIND_CATS.map(cat => {
+      const list = all.filter(a => a.counsel.category === cat);
+      const avg = list.length ? list.reduce((s, a) => s + effectiveMoodScore(a.counsel), 0) / list.length : 0;
+      return { cat, count: list.length, avg };
+    });
+    const lowCat = catStats.filter(c => c.count > 0).sort((a, b) => a.avg - b.avg)[0] || null;
+
+    // Weekday flow (Mon..Sun)
+    const dayNames = ["월", "화", "수", "목", "금", "토", "일"];
+    const dayBuckets = dayNames.map(() => []);
+    all.forEach(a => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(a.counsel.createdAt || a.updatedAt || "");
+      if (!m) return;
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      dayBuckets[(dt.getDay() + 6) % 7].push(effectiveMoodScore(a.counsel));
+    });
+    const weekStats = dayNames.map((day, i) => ({
+      day,
+      count: dayBuckets[i].length,
+      avg: dayBuckets[i].length ? dayBuckets[i].reduce((s, v) => s + v, 0) / dayBuckets[i].length : 0
+    }));
+    const lowDay = weekStats.filter(w => w.count > 0).sort((a, b) => a.avg - b.avg)[0] || null;
+
+    // Top cognitive patterns
+    const patMap = new Map();
+    all.forEach(a => (a.counsel.patterns || []).forEach(p => patMap.set(p, (patMap.get(p) || 0) + 1)));
+    const topPats = [...patMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+    // Effective coping tips
+    const copings = all.filter(a => !!a.counsel.coping.trim()).sort((a, b) => {
+      const sa = effectiveMoodScore(a.counsel), sb = effectiveMoodScore(b.counsel);
+      if (sb !== sa) return sb - sa;
+      return String(b.counsel.createdAt || "").localeCompare(String(a.counsel.createdAt || ""));
+    }).slice(0, 5);
+
+    // Counselor breakdown with recovery delta
+    const whoMap = new Map();
+    all.forEach(a => {
+      const k = a.counsel.counselor || "app";
+      if (!whoMap.has(k)) whoMap.set(k, { key: k, name: mindCounselorName(k), count: 0, sum: 0, deltaSum: 0, deltaCnt: 0 });
+      const row = whoMap.get(k);
+      row.count++;
+      row.sum += effectiveMoodScore(a.counsel);
+      if (a.counsel.moodAfter != null) { row.deltaSum += (a.counsel.moodAfter - a.counsel.moodBefore); row.deltaCnt++; }
+    });
+    const whoStats = [...whoMap.values()].map(r => ({
+      key: r.key, name: r.name, count: r.count,
+      avg: r.sum / r.count,
+      avgDelta: r.deltaCnt ? (r.deltaSum / r.deltaCnt) : null
+    })).sort((a, b) => b.count - a.count);
+
+    return {
+      all, total, avgMoodVal, pairedCnt: paired.length, avgDelta, improvedCnt,
+      topEmotion, catStats, lowCat, weekStats, lowDay, topPats, copings, whoStats
+    };
   }
 
   function getActiveModelId(m) {
@@ -4350,8 +5029,12 @@
     const btn = document.getElementById("btnStageLedger");
     const badge = document.getElementById("stageLedgerBadge");
     const foldBtn = document.getElementById("btnFoldLedger");
+    const mBtn = document.getElementById("btnStageMind");
+    const mBadge = document.getElementById("stageMindBadge");
+    const mFold = document.getElementById("btnFoldMind");
     const ag = getAgenda();
     const inDec = ui.spaceId === "decision";
+    const inCsl = ui.spaceId === "counsel";
     if (btn) btn.hidden = !inDec;
     if (foldBtn) foldBtn.hidden = !(ui.stageCollapsed && (inDec || (ag && agMode(ag) === "decision")));
     if (badge) {
@@ -4367,6 +5050,13 @@
       } else {
         badge.hidden = true;
       }
+    }
+    if (mBtn) mBtn.hidden = !inCsl;
+    if (mFold) mFold.hidden = !(ui.stageCollapsed && (inCsl || (ag && agMode(ag) === "counsel")));
+    if (mBadge) {
+      const cnt = getCounselAgendas().length;
+      if (cnt > 0) { mBadge.hidden = false; mBadge.textContent = `${cnt}건`; }
+      else mBadge.hidden = true;
     }
   }
   function renderSpaceTabs() {
@@ -4514,7 +5204,7 @@
     const ag = getAgenda();
     const dot = document.getElementById("hdrDot");
     dot.className = "st-dot" + (ag && ag.status !== "active" ? " " + ag.status : "");
-    const masked = ag && counselHidden() && agMode(ag) === "counsel";
+    const masked = ag && agMode(ag) === "counsel" && (counselHidden() || mindLocked());
     document.getElementById("hdrTitle").textContent = ag
       ? (masked ? "🕯️ 상담 안건 (가림)" : ag.title)
       : "안건 없음";
@@ -4551,19 +5241,76 @@
       </div>`;
   }
 
+  function renderCounselStrip() {
+    const mount = document.getElementById("counselStripMount");
+    if (!mount) return;
+    const ag = getAgenda();
+    if (!ag || agMode(ag) !== "counsel") { mount.innerHTML = ""; return; }
+    if (mindLocked()) {
+      mount.innerHTML = `
+        <div class="csl-strip">
+          <div class="csl-strip-top">
+            <div class="csl-strip-info">
+              <span class="m-badge m-s3">🔒 상담실 요약 잠김</span>
+              <span class="m-who">PIN을 넣으면 영역·감정·단계가 보입니다</span>
+            </div>
+            <div class="dec-strip-acts">
+              <button type="button" class="btn btn-primary btn-sm" id="btnCslUnlock">🔓 잠금 해제</button>
+            </div>
+          </div>
+        </div>`;
+      const un = document.getElementById("btnCslUnlock");
+      if (un) un.onclick = () => openMindLedger("card");
+      return;
+    }
+    const c = ensureCounsel(ag);
+    const delta = c.moodAfter != null ? (c.moodAfter - c.moodBefore) : null;
+    const moodTxt = c.moodAfter != null
+      ? `온도 ${c.moodBefore} → ${c.moodAfter}`
+      : `상담 전 ${c.moodBefore}/5`;
+    const deltaHtml = delta != null && delta !== 0
+      ? `<span class="m-badge ${delta > 0 ? "m-delta-up" : "m-delta-dn"}">${delta > 0 ? "▲+" + delta : "▼" + delta}</span>`
+      : "";
+    mount.innerHTML = `
+      <div class="csl-strip">
+        <div class="csl-strip-top">
+          <div class="csl-strip-info">
+            <span class="m-badge m-s${effectiveMoodScore(c)}">${esc(c.category)} · ${esc(moodTxt)}</span>
+            ${c.moodLabel ? `<span class="m-who">${esc(c.moodLabel)}</span>` : ""}
+            ${deltaHtml}
+          </div>
+          <div class="dec-strip-acts">
+            <button type="button" class="btn btn-soft btn-sm" id="btnCslExtract">✨ 기록 추출</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCslLedger">🕯️ 마음카드</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnCslLock"${mindPinOn() ? "" : " hidden"} aria-label="마음기록 즉시 잠금">🔒</button>
+          </div>
+        </div>
+        <div class="csl-phase-bar" id="cslPhaseBar" role="tablist" aria-label="상담 진행 단계">
+          ${COUNSEL_PHASES.map(p => `<button type="button" class="csl-phase-btn ${c.phase === p.id ? "active" : ""}" data-csl-phase="${p.id}" role="tab" aria-selected="${c.phase === p.id}">${esc(p.short)}</button>`).join("")}
+        </div>
+      </div>`;
+  }
+
   function renderLog() {
     const ag = getAgenda();
     const sumMount = document.getElementById("summaryMount");
     const stream = document.getElementById("logStream");
     renderDecisionStrip();
+    renderCounselStrip();
     if (!ag) { sumMount.innerHTML = ""; stream.innerHTML = `<div class="empty-log">새 안건을 열어 회의를 시작해 보세요.</div>`; return; }
 
-    sumMount.innerHTML = ag.summary
+    const cslLocked = mindLocked() && agMode(ag) === "counsel";
+    sumMount.innerHTML = (ag.summary && !cslLocked)
       ? `<div class="summary-acc" id="sumAcc">
            <button type="button" class="summary-acc-head" id="btnSumAcc"><span>📌 요약 메모리</span><span>펼치기 ▾</span></button>
            <div class="summary-acc-body">${esc(ag.summary)}</div>
          </div>`
       : "";
+
+    if (cslLocked) {
+      stream.innerHTML = `<div class="empty-log" style="line-height:1.7;">🔒 이 상담 안건의 회의록은 잠겨 있습니다. 마음기록 장부에서 PIN을 넣어 잠금을 풀면 다시 보입니다.</div>`;
+      return;
+    }
 
     if (!ag.messages || !ag.messages.length) {
       stream.innerHTML = `<div class="empty-log">아직 회의록이 없습니다. 아래 입력창에서 비서들에게 지시를 내려보세요.</div>`;
@@ -4571,9 +5318,11 @@
     }
 
     const isDecAg = agMode(ag) === "decision";
+    const isCslAg = agMode(ag) === "counsel";
     stream.innerHTML = ag.messages.map(m => {
       const cls = m.senderId === "director" ? " director" : m.senderId === "system" ? " system" : "";
       const canApply = isDecAg && m.senderId !== "director" && hasExtractableDecisionJson(m.content);
+      const canApplyMind = isCslAg && m.senderId !== "director" && hasExtractableMindJson(m.content);
       return `
         <article class="msg-item${cls}">
           <div class="msg-top">
@@ -4586,6 +5335,7 @@
               ${m.caption ? `<span>${esc(m.caption)}</span>` : ""}
               <span>${esc(m.time || "")}</span>
               ${canApply ? `<button type="button" class="msg-apply-dec" data-apply-dec="${m.id}">⚖️ 카드에 반영</button>` : ""}
+              ${canApplyMind ? `<button type="button" class="msg-apply-csl" data-apply-csl="${m.id}">🕯️ 마음카드 반영</button>` : ""}
               <button type="button" class="msg-copy" data-copy-msg="${m.id}">복사</button>
             </div>
           </div>
@@ -4646,10 +5396,11 @@
     document.getElementById("agListMount").innerHTML = list.length
       ? list.map(a => {
           const mm = agModeMeta(a);
+          const maskedRow = mindLocked() && agMode(a) === "counsel";
           return `
           <button type="button" class="ag-item ${a.id === state.activeAgendaId ? "active" : ""}" data-sel-ag="${a.id}">
-            <span class="ag-item-t">${mm.emoji} ${esc(a.title)}</span>
-            <span class="ag-item-m"><span>${mm.label}</span><span>·</span><span>참석 ${(a.attendees || []).length}명</span><span>·</span><span>${esc(a.updatedAt || "")}</span></span>
+            <span class="ag-item-t">${mm.emoji} ${esc(maskedRow ? "상담 안건 (잠김)" : a.title)}</span>
+            <span class="ag-item-m"><span>${mm.label}</span><span>·</span><span>참석 ${(a.attendees || []).length}명</span><span>·</span><span>${esc(maskedRow ? "🔒" : (a.updatedAt || ""))}</span></span>
           </button>`;
         }).join("")
       : `<div style="text-align:center;padding:24px;font-size:12.5px;color:var(--ink-3);">${hiddenList.length ? "가려진 상담 안건만 있습니다." : "해당 상태의 안건이 없습니다."}</div>`;
@@ -4771,6 +5522,8 @@
     document.getElementById("inGlobalCtx").value = state.globalCtx || "";
     fbRenderSettings();
     syRenderSettings();
+    msRenderSettings();
+    mindRenderSettings();
   }
 
   function renderAll() {
@@ -4806,11 +5559,21 @@
       ].filter(Boolean).join("\n");
     }
     if (mode === "counsel") {
+      const c = ensureCounsel(ag);
+      const phaseObj = COUNSEL_PHASE_MAP[c.phase] || COUNSEL_PHASES[0];
+      const longMem = buildCounselLongitudinalMemory(ag.id);
+      const keepLocal = c.aiExcluded === true;   // 🔒 AI 분석 제외 카드
       return [
-        "# 안건 유형: 🕯️ 마음상담",
-        `당신의 상담 역할: ${COUNSEL_ROLES[m.id] || "따뜻하고 객관적인 지지자로서 공감하고 작은 제안을 합니다."}`,
+        `# 안건 유형: 🕯️ 마음상담 (${keepLocal ? "AI 전송 제외 카드" : c.category + " · 상담 전 감정 온도 " + c.moodBefore + "/5" + (c.moodLabel ? " · " + c.moodLabel : "")})`,
+        `당신의 상담 역할: ${COUNSEL_ROLES[m.id] || "따뜻하고 담백한 지지자로서 감정을 먼저 반영하고 핵심 질문 1개를 건넵니다."}`,
+        `# 현재 상담 단계 지침: ${phaseObj.label}\n${phaseObj.rule}`,
+        keepLocal ? "이 카드는 'AI 분석 제외'로 표시되어 있어 저장된 상담 내용(상황·생각·패턴·통찰)을 프롬프트에 넣지 않았습니다. 지금 대화에서 내담자가 말한 것만으로 답하세요." : "",
+        keepLocal ? "" : (c.situation ? `정리된 상황: ${c.situation.replace(/\n+/g, " / ").slice(0, 300)}` : ""),
+        keepLocal ? "" : (c.autoThought ? `스친 생각(자동적 사고): ${c.autoThought.replace(/\n+/g, " / ").slice(0, 260)}` : ""),
+        (keepLocal || !(c.patterns && c.patterns.length)) ? "" : `현재 감지된 생각 습관: ${c.patterns.join(", ")}`,
+        longMem,
         COUNSEL_ETIQUETTE
-      ].join("\n");
+      ].filter(Boolean).join("\n");
     }
     return "";
   }
@@ -4840,7 +5603,7 @@
       mis ? `이번 안건 역할: ${mis}` : "",
       modeBrief(ag, m),
       agMode(ag) === "counsel"
-        ? "한국어로 따뜻하게 4~7문장, 먼저 공감한 뒤 질문 1개와 제안 1개를 덧붙이세요."
+        ? "한국어로 담백하고 진정성 있게 대화하세요. 반드시 위 '# 현재 상담 단계 지침'의 규칙(특히 1단계 조언 금지)과 분량을 철저히 따르세요."
         : "한국어로 간결하고 실용적으로 3~5문장 내외로 답변하세요."
     ].filter(Boolean).join("\n");
 
@@ -4886,7 +5649,16 @@
       const B = opts[1] || "선택지 B";
       content = `**⚖️ ${A} vs ${B} 비교**\n- **${A}** — 장점: 동선이 짧고 아이 컨디션 부담이 적음 / 리스크: 주말 주차 대기, 비 오면 대안 필요\n- **${B}** — 장점: 넓고 주차가 편해 우천에도 대응 쉬움 / 리스크: 이동 시간이 길어 반나절이 빠듯\n- **추천: ${A}** — ${mis.slice(0, 30)} 기준으로 오전 9시 30분 이전 출발이면 가장 무리 없습니다.`;
     } else if (mode === "counsel") {
-      content = `**🕯️ 마음상담** — 그 상황이면 마음이 많이 무거우셨겠어요. ${mis.slice(0, 26)} 관점에서 보면, 지금 느끼는 감정은 자연스러운 반응입니다.\n오늘은 스스로에게 "내가 지금 가장 힘든 건 무엇인가" 한 가지만 물어봐 주세요. 작은 답 하나면 충분합니다.`;
+      const c = ensureCounsel(ag);
+      if (c.phase === "vent") {
+        content = `그 일을 겪고 나면 ${c.moodLabel || "마음이 무겁고 지치는"} 게 너무 자연스러운 반응이에요. 지금은 해결책을 급하게 찾기보다 그 무게를 잠시 내려놓으셔도 괜찮습니다.\n그 순간 가장 크게 걸렸던 장면이나 말 한 마디가 있다면 어떤 것이었나요?`;
+      } else if (c.phase === "explore") {
+        content = `이야기를 따라가 보니, 그 상황에서 머릿속에 가장 먼저 스쳤던 생각이 감정을 크게 흔든 것 같아요.\n혹시 그 순간 "내가 다 감당해야 한다"거나 "이래야만 한다"는 기준이 마음속에 작동하고 있었을까요?`;
+      } else if (c.phase === "action") {
+        content = `지금까지 정리된 흐름을 보면, 마음을 소진시키는 지점의 경계를 한 칸만 세워 보는 게 좋겠습니다.\n내일 당장 부담 없이 시도해 볼 수 있는 작은 실험으로 **1) 내 몫과 타인의 몫을 한 줄씩 적어 구분하기**, **2) 즉답 대신 '확인하고 말씀드리겠다'고 시간 벌기** 중 어느 쪽이 덜 버거우신가요?`;
+      } else {
+        content = `오늘 대화로 마음이 무거웠던 지점이 한결 선명해졌습니다. 스스로 감정을 언어화하고 패턴을 직면한 것 자체가 이미 큰 진전이에요.\n처음 체크한 마음 온도(${c.moodBefore}/5)와 비교하면, 지금 이 순간의 온도는 몇 점 정도로 느껴지시나요?`;
+      }
     } else {
       content = isFlag
         ? `**${md.label} (주력 실무급 체험)**\n- **핵심 판단:** '${ag.title}' 안건에서 "${directive.slice(0, 26)}" 방향은 실행 부담을 줄이는 쪽이 유리합니다.\n- **구체 제안:** ${mis.slice(0, 36)} 관점에서 1순위 기준을 먼저 확정하고 예외 대안을 함께 두세요.`
@@ -5050,6 +5822,13 @@
       if (ag && m) applyExtractedJsonToAgenda(ag, m.content);
       return;
     }
+    const apc = e.target.closest("[data-apply-csl]");
+    if (apc) {
+      const ag = getAgenda();
+      const m = ag && ag.messages.find(x => x.id === apc.dataset.applyCsl);
+      if (ag && m) applyExtractedMindToAgenda(ag, m.content);
+      return;
+    }
     const b = e.target.closest("[data-copy-msg]");
     if (!b) return;
     const ag = getAgenda();
@@ -5183,12 +5962,18 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.getElementById("newAgOptionsBox").hidden = newAgMode !== "decision";
+    const cBox = document.getElementById("newAgCounselBox");
+    if (cBox) cBox.hidden = newAgMode !== "counsel";
     const hint = document.getElementById("newAgModeHint");
     if (hint) hint.textContent = newAgMode === "decision"
       ? "⚖️ 결정의 방으로 모여 선택지별 장단점·전제조건을 비교하고 장부에 기록합니다."
       : newAgMode === "counsel"
-        ? "🕯️ 상담실로 이동해 비서들이 심리상담 역할로 함께 이야기합니다."
+        ? "🕯️ 상담실에서 전담 상담가와 1:1로 단계별(공감→탐색→실험→정리) 대화를 나누고 마음기록 장부에 쌓습니다."
         : "🏛️ 회의실에서 비서들이 안건을 함께 논의합니다.";
+    if (newAgMode === "counsel") {
+      renderNewAgCounselorChips();
+      applySingleCounselorPick(newAgCounselor);
+    }
   }
   document.getElementById("newAgMode").addEventListener("click", e => {
     const b = e.target.closest("[data-mode]");
@@ -5206,6 +5991,9 @@
     document.getElementById("inNewAgCtx").value = "";
     ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach(id => { document.getElementById(id).value = ""; });
     newAgCatManual = false; newAgDtypeManual = false;
+    newAgMindCatManual = false; setNewAgMindCatUI("나·감정"); setNewAgMoodUI(2);
+    const emoEl = document.getElementById("inNewAgMoodLabel"); if (emoEl) emoEl.value = "";
+    const mh = document.getElementById("newAgMindAutoHint"); if (mh) mh.textContent = "";
     setNewAgCatUI("생활"); setNewAgDtypeUI("choice");
     const ah = document.getElementById("newAgAutoHint"); if (ah) ah.textContent = "";
     setNewAgMode("meeting");
@@ -5235,7 +6023,70 @@
     newAgDtype = dt;
     document.querySelectorAll("#newAgTypeChips [data-new-dtype]").forEach(x => x.classList.toggle("active", x.dataset.newDtype === dt));
   }
+  let newAgMindCat = "나·감정";
+  let newAgMindCatManual = false;
+  let newAgMoodBefore = 2;
+  let newAgCounselor = "gemini";
+  function setNewAgMindCatUI(c) {
+    newAgMindCat = c;
+    document.querySelectorAll("#newAgMindCatChips [data-new-mcat]").forEach(x => x.classList.toggle("active", x.dataset.newMcat === c));
+  }
+  function setNewAgMoodUI(sc) {
+    newAgMoodBefore = sc;
+    document.querySelectorAll("#newAgMoodPick [data-new-mood]").forEach(x => x.classList.toggle("active", Number(x.dataset.newMood) === sc));
+  }
+  function applySingleCounselorPick(memberId) {
+    newAgCounselor = memberId;
+    document.querySelectorAll("#newAgCounselorChips [data-new-csl]").forEach(x => x.classList.toggle("active", x.dataset.newCsl === memberId));
+    const desc = document.getElementById("newAgCounselorDesc");
+    const m = getMember(memberId);
+    const meta = COUNSEL_META[memberId];
+    if (desc && m) desc.textContent = meta ? `${m.name} (${meta.style}) — ${meta.shortDesc}` : `${m.name} 전담 상담`;
+    // 1:1 집중 상담을 위해 참석자 체크박스를 해당 1명으로 맞춤
+    document.querySelectorAll("#newAgMemGrid input").forEach(inp => { inp.checked = inp.value === memberId; });
+    renderNewAgMissions();
+  }
+  function renderNewAgCounselorChips() {
+    const box = document.getElementById("newAgCounselorChips");
+    if (!box) return;
+    if (!getMember(newAgCounselor) && state.members.length) newAgCounselor = state.members[0].id;
+    box.innerHTML = state.members.map(m => {
+      const meta = COUNSEL_META[m.id];
+      const lbl = meta ? `${m.name} · ${meta.style.split("·")[0]}` : m.name;
+      return `<button type="button" class="dec-chip ${m.id === newAgCounselor ? "active" : ""}" data-new-csl="${m.id}">${esc(lbl)}</button>`;
+    }).join("");
+  }
+  document.getElementById("newAgCounselorChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-csl]");
+    if (b) applySingleCounselorPick(b.dataset.newCsl);
+  });
+  document.getElementById("newAgMindCatChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-mcat]");
+    if (!b) return;
+    newAgMindCatManual = true;
+    setNewAgMindCatUI(b.dataset.newMcat);
+    const h = document.getElementById("newAgMindAutoHint"); if (h) h.textContent = "";
+  });
+  document.getElementById("newAgMoodPick").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-mood]");
+    if (b) setNewAgMoodUI(Number(b.dataset.newMood));
+  });
+  document.getElementById("newAgEmotionSuggest").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-emo]");
+    if (b) document.getElementById("inNewAgMoodLabel").value = b.dataset.newEmo;
+  });
   function runNewAgAutoClassify() {
+    const t = document.getElementById("inNewAgTitle").value;
+    const c = document.getElementById("inNewAgCtx").value;
+    if (newAgMode === "counsel") {
+      const sug = suggestMindMeta(t + " " + c);
+      const mh = document.getElementById("newAgMindAutoHint");
+      if (sug.category && !newAgMindCatManual) {
+        setNewAgMindCatUI(sug.category);
+        if (mh) mh.textContent = `✨ "${sug.category}" 자동 감지`;
+      } else if (mh && !sug.category) mh.textContent = "";
+      return;
+    }
     if (newAgMode !== "decision") return;
     const s = suggestDecisionMeta(document.getElementById("inNewAgTitle").value, document.getElementById("inNewAgCtx").value);
     const hint = document.getElementById("newAgAutoHint");
@@ -5301,6 +6152,20 @@
         createdAt: today,
         tags: sug.tags.join(", ")
       }, options);
+    } else if (newAgMode === "counsel") {
+      const sug = suggestMindMeta(title + " " + ctx);
+      const emoInput = document.getElementById("inNewAgMoodLabel").value.trim();
+      ag.counsel = cleanCounselObj({
+        category: newAgMindCatManual ? newAgMindCat : (sug.category || newAgMindCat),
+        counselor: attendees[0] || newAgCounselor,
+        phase: "vent",
+        moodBefore: newAgMoodBefore,
+        moodAfter: null,
+        moodLabel: emoInput || sug.moodLabel,
+        situation: ctx,
+        patterns: sug.patterns,
+        createdAt: today
+      }, ag);
     }
     state.agendas.unshift(ag);
     state.activeAgendaId = ag.id;
@@ -5707,6 +6572,7 @@
       title: ag.title || "", context: ag.context || "", status: ag.status || "active",
       mode, options: ag.options || [],
       decision: (mode === "decision" || ag.decision) ? cleanDecisionObj(ag.decision, ag.options) : null,
+      counsel: (mode === "counsel" || ag.counsel) ? cleanCounselObj(ag.counsel, ag) : null,
       updatedAt: ag.updatedAt || "", attendees: ag.attendees || [], missions: ag.missions || {},
       summary: ag.summary || "", messages: ag.messages || []
     });
@@ -5728,6 +6594,11 @@
       ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
     } else {
       delete ag.decision;
+    }
+    if (ag.mode === "counsel" || (ag.counsel && typeof ag.counsel === "object")) {
+      ag.counsel = cleanCounselObj(ag.counsel, ag);
+    } else {
+      delete ag.counsel;
     }
     ag.updatedAt = String(ag.updatedAt || "");
     ag.rev = String(ag.rev || "");
@@ -5771,6 +6642,19 @@
       if (!bd.wouldRepeat && od.wouldRepeat) bd.wouldRepeat = od.wouldRepeat;
       out.decision = bd;
       out.options = bd.options.map(o => o.name).filter(Boolean);
+    }
+    if (out.mode === "counsel" || out.counsel || other.counsel) {
+      const bc = cleanCounselObj(out.counsel, out);
+      const oc = cleanCounselObj(other.counsel, other);
+      if (bc.moodAfter == null && oc.moodAfter != null) bc.moodAfter = oc.moodAfter;
+      if (!bc.moodLabel && oc.moodLabel) bc.moodLabel = oc.moodLabel;
+      if (!bc.situation && oc.situation) bc.situation = oc.situation;
+      if (!bc.autoThought && oc.autoThought) bc.autoThought = oc.autoThought;
+      if (!bc.coping && oc.coping) bc.coping = oc.coping;
+      if (!bc.aiInsight && oc.aiInsight) bc.aiInsight = oc.aiInsight;
+      if (!bc.userWords && oc.userWords) bc.userWords = oc.userWords;
+      if (!bc.patterns.length && oc.patterns.length) bc.patterns = oc.patterns;
+      out.counsel = bc;
     }
     return out;
   }
@@ -6189,7 +7073,7 @@
   }
   function fbCopyLink() {
     if (!fbMode()) { FB.msg = "먼저 Firebase 설정을 저장해 주세요."; fbRenderSettings(); showToast("먼저 Firebase 설정을 저장해 주세요"); return; }
-    const link = location.origin + location.pathname + "#fb=" + b64e(JSON.stringify(FB.cfg)) + (SY.url ? "&s=" + b64e(SY.url) : "");
+    const link = location.origin + location.pathname + "#fb=" + b64e(JSON.stringify(FB.cfg)) + (SY.url ? "&s=" + b64e(SY.url) : "") + (MS.url ? "&ms=" + b64e(MS.url) : "");
     const done = () => {
       FB.msg = "설정이 담긴 링크를 복사했어요. 다른 기기에서 열면 설정을 다시 치지 않아도 됩니다(로그인은 그 기기에서 따로).";
       FB.msgErr = false;
@@ -6290,6 +7174,7 @@
         SY.url = u;
         try { localStorage.setItem(SY_URL_LS, u); } catch (e) {}
       }
+      hashDelParam("s");   // 읽는 즉시 주소창에서 지웁니다(공용 PC 흔적)
     }
     syLoadMeta();
   }
@@ -6724,7 +7609,7 @@
   }
   function syCopyLink() {
     if (!SY.url) { SY.msg = "먼저 시트 주소를 저장해 주세요."; SY.msgErr = true; syRenderSettings(); showToast("먼저 시트 주소를 저장해 주세요"); return; }
-    const link = location.origin + location.pathname + "#s=" + b64e(SY.url);
+    const link = location.origin + location.pathname + "#s=" + b64e(SY.url) + (MS.url ? "&ms=" + b64e(MS.url) : "");
     const done = () => {
       SY.msg = "시트 주소가 담긴 링크를 복사했어요. 다른 기기에서 열면 주소를 다시 치지 않아도 됩니다(장부는 그 기기에서 한 번 불러옵니다).";
       SY.msgErr = false; syRenderSettings(); showToast("링크를 복사했어요");
@@ -6753,6 +7638,677 @@
     }
   }
   syInit();
+
+
+  /* ==========================================================================
+     🕯️ 마음기록 시트 연동 (구글 시트 /exec + Firebase 하이브리드)
+     ─────────────────────────────────────────────────────────────────────────
+     · 「[비공개] 마음기록」 시트의 Apps Script 웹 앱(…/exec)을 설정에 넣으면
+       시트 `기록` 탭(17열)과 이 앱의 상담 카드(agenda.counsel)를 양방향으로 맞춥니다.
+     · 읽기: JSONP GET ?action=load  /  쓰기: POST(또는 GET) upsert {rows, merge:true}
+       — mind-log `apps-script/Code.gs` v3 API 그대로라 시트 쪽 코드는 고칠 필요가 없습니다.
+     · 주소는 이 브라우저에만 저장되고 공개 파일에는 남지 않습니다.
+     · 시트가 비어 있어도 이 기기 기록을 지우지 않고, 줄 단위(upsert)로만 저장합니다.
+     · 앱에 들어 있는 예시 카드는 시트로 올리지 않습니다.
+     ========================================================================== */
+  const MS_URL_LS = "jeju.mindsheet.url.v1";     // 마음기록 시트 웹 앱 주소 (이 브라우저에만)
+  const MS_META_LS = "jeju.mindsheet.meta.v1";   // 기록별 동기화 기준(내용 지문·시트 수정 시각)
+  const MS = {
+    url: "", pulled: false, busy: false, status: "off",
+    err: "", msg: "", msgErr: false,
+    meta: {}, deleted: [], lastPull: "",
+    timer: null, chain: Promise.resolve(), pushed: 0
+  };
+
+  /* ------------------------------------------------------------ 주소 다루기 */
+  function msNormUrl(v) {
+    let s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    const m = s.match(/#ms=([^&\s]+)/);
+    if (m) { const d = syDecodeHash(m[1]); if (d) s = d; }
+    const m2 = s.match(/https?:\/\/script\.google\.com\/[^\s'"]+/);
+    if (m2) s = m2[0];
+    s = s.replace(/\/dev([?#].*)?$/, "/exec");
+    if (!/^https:\/\/script\.google\.com\//.test(s)) return "";
+    return s;
+  }
+  function msLoadCfg() {
+    try {
+      const u = msNormUrl(localStorage.getItem(MS_URL_LS) || "");
+      if (u) MS.url = u;
+    } catch (e) {}
+    const hv = syHashParam("ms");
+    if (hv) {
+      const u = msNormUrl(syDecodeHash(hv));
+      if (u) {
+        MS.url = u;
+        try { localStorage.setItem(MS_URL_LS, u); } catch (e) {}
+      }
+      hashDelParam("ms");   // 주소창에는 남기지 않습니다(공용 PC 흔적)
+    }
+    msLoadMeta();
+  }
+  function msLoadMeta() {
+    MS.meta = {}; MS.deleted = []; MS.pulled = false; MS.lastPull = "";
+    try {
+      const raw = localStorage.getItem(MS_META_LS);
+      if (!raw) return;
+      const o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      if (String(o.url || "") !== MS.url) return;
+      if (o.records && typeof o.records === "object") {
+        Object.keys(o.records).forEach(k => {
+          const r = o.records[k];
+          if (!r || typeof r !== "object") return;
+          MS.meta[k] = { sig: String(r.sig || ""), rowSig: String(r.rowSig || ""), sheetUpdatedAt: String(r.sheetUpdatedAt || "") };
+        });
+      }
+      if (Array.isArray(o.deleted)) MS.deleted = o.deleted.map(String).slice(-400);
+      MS.pulled = !!o.pulled;
+      MS.lastPull = String(o.lastPull || "");
+    } catch (e) {}
+  }
+  function msSaveMeta() {
+    try {
+      localStorage.setItem(MS_META_LS, JSON.stringify({
+        url: MS.url, pulled: MS.pulled, lastPull: MS.lastPull,
+        records: MS.meta, deleted: MS.deleted.slice(-400)
+      }));
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------ 기록 변환 */
+  /** 지금 시각을 시트와 같은 모양(yyyy-MM-dd HH:mm:ss, 한국시간)으로. */
+  function msStampNow() {
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.toISOString().slice(0, 19).replace("T", " ");
+  }
+  function msSourceOf(counselor) {
+    const k = mindCounselorKeyOf(counselor);
+    if (k === "heeh") return "heehi";
+    if (k === "kkum" || k === "mobong" || k === "gemini") return k;
+    return "app";
+  }
+  function msSummaryOf(ag) {
+    const c = ensureCounsel(ag);
+    const t = String(ag.summary || c.aiInsight || c.situation || "").replace(/\s+/g, " ").trim();
+    return t.slice(0, 240);
+  }
+  /** 이 앱의 상담 카드 → 시트 17칸과 같은 모양(내용 비교용). */
+  function msCanonAgenda(ag) {
+    const c = ensureCounsel(ag) || {};
+    return {
+      date: String(c.createdAt || ag.updatedAt || "").slice(0, 10),
+      category: MIND_CATS.includes(c.category) ? c.category : mindCatOf(c.category),
+      moodScore: effectiveMoodScore(c),
+      moodLabel: String(c.moodLabel || "").trim().slice(0, 24),
+      title: String(ag.title || "").trim().slice(0, 80),
+      situation: String(c.situation || "").trim().slice(0, 1200),
+      autoThought: String(c.autoThought || "").trim().slice(0, 1200),
+      coping: String(c.coping || "").trim().slice(0, 1200),
+      summary: msSummaryOf(ag),
+      userWords: String(c.userWords || "").trim().slice(0, 4000),
+      aiInsight: String(c.aiInsight || "").trim().slice(0, 3000),
+      patterns: (c.patterns || []).join(","),
+      source: msSourceOf(c.counselor)
+    };
+  }
+  function msCanonRow(r) {
+    const row = r || {};
+    return {
+      date: String(row.date || row.createdAt || "").slice(0, 10),
+      category: MIND_CATS.includes(row.category) ? row.category : mindCatOf(row.category),
+      moodScore: Number(row.moodScore) >= 1 && Number(row.moodScore) <= 5 ? Math.round(Number(row.moodScore)) : 3,
+      moodLabel: String(row.moodLabel || "").trim().slice(0, 24),
+      title: String(row.title || "").trim().slice(0, 80),
+      situation: String(row.situation || "").trim().slice(0, 1200),
+      autoThought: String(row.autoThought || "").trim().slice(0, 1200),
+      coping: String(row.coping || "").trim().slice(0, 1200),
+      summary: String(row.summary || "").trim().slice(0, 240),
+      userWords: String(row.userWords || "").trim().slice(0, 4000),
+      aiInsight: String(row.aiInsight || "").trim().slice(0, 3000),
+      patterns: String(row.patterns || "").split(/[,，#]/).map(s => s.trim()).filter(Boolean).join(","),
+      source: msSourceOf(row.source)
+    };
+  }
+  function msSigAgenda(ag) { return syHash(JSON.stringify(msCanonAgenda(ag))); }
+  function msSigRow(r) { return syHash(JSON.stringify(msCanonRow(r))); }
+  /* 앱에 들어 있는 예시 안건(손대지 않은 그대로)은 시트로 올리지 않습니다. */
+  const MS_SAMPLE_SIG = {};
+  try {
+    SAMPLE_AGENDAS.forEach(ag => {
+      if (!ag || !ag.id || agMode(ag) !== "counsel") return;
+      const copy = JSON.parse(JSON.stringify(ag));
+      MS_SAMPLE_SIG[String(copy.id)] = msSigAgenda(copy);
+    });
+  } catch (e) {}
+  /** 앱 → 시트로 보낼 줄. mind-log Code.gs 가 읽는 17개 칸만 담습니다. */
+  function msRecordOf(ag) {
+    const c = msCanonAgenda(ag);
+    return {
+      id: String(ag.id),
+      createdAt: (c.date || todayStr()) + " 00:00:00",
+      updatedAt: msStampNow(),
+      date: c.date || todayStr(),
+      category: c.category,
+      moodScore: c.moodScore,
+      moodLabel: c.moodLabel,
+      title: c.title || "마음기록",
+      situation: c.situation,
+      autoThought: c.autoThought,
+      coping: c.coping,
+      summary: c.summary,
+      userWords: c.userWords,
+      aiInsight: c.aiInsight,
+      patterns: c.patterns,
+      source: c.source,
+      deleted: false
+    };
+  }
+  function msAgendaFromRow(r) {
+    const c = cleanCounselObj({
+      category: r.category,
+      counselor: r.source,
+      phase: "close",
+      moodBefore: r.moodScore,
+      moodLabel: r.moodLabel,
+      situation: r.situation || r.summary,
+      autoThought: r.autoThought,
+      coping: r.coping,
+      patterns: r.patterns,
+      aiInsight: r.aiInsight,
+      userWords: r.userWords,
+      createdAt: String(r.date || r.createdAt || todayStr()).slice(0, 10)
+    });
+    const att = getMember(c.counselor) ? [c.counselor] : [state.members[0] ? state.members[0].id : "gemini"];
+    const mem = getMember(att[0]);
+    return {
+      id: String(r.id),
+      title: String(r.title || "마음기록").slice(0, 200),
+      mode: "counsel",
+      options: [],
+      counsel: c,
+      context: c.situation || "",
+      status: "archived",
+      updatedAt: String(r.updatedAt || r.createdAt || todayStr()).slice(0, 10),
+      attendees: att,
+      missions: {},
+      summary: String(r.summary || "").slice(0, 120),
+      messages: c.aiInsight ? [{
+        id: uid("m"),
+        senderId: att[0],
+        senderName: mindCounselorName(c.counselor),
+        color: (mem && mem.color) || "#8E7AB8",
+        mission: "시트에서 불러온 기록",
+        caption: "마음기록 시트",
+        time: "기록",
+        content: c.aiInsight
+      }] : []
+    };
+  }
+  /** 시트 한 줄을 상담 카드에 반영합니다. 이 기기에만 있는 값(단계·AI 제외·메모)과 메시지는 지킵니다. */
+  function msApplyRow(ag, r) {
+    const cur = ensureCounsel(ag) || {};
+    ag.title = String(r.title || ag.title || "").trim().slice(0, 200) || ag.title;
+    ag.mode = "counsel";
+    ag.counsel = cleanCounselObj({
+      category: r.category,
+      counselor: r.source || cur.counselor,
+      phase: cur.phase,
+      moodBefore: r.moodScore,
+      moodAfter: cur.moodAfter,
+      moodLabel: r.moodLabel,
+      situation: r.situation,
+      autoThought: r.autoThought,
+      coping: r.coping,
+      patterns: r.patterns,
+      aiInsight: r.aiInsight,
+      userWords: r.userWords,
+      aiExcluded: cur.aiExcluded,
+      createdAt: String(r.date || cur.createdAt || todayStr()).slice(0, 10)
+    }, ag);
+    ag.context = ag.counsel.situation || ag.context;
+    ag.summary = String(r.summary || ag.summary || "").slice(0, 240);
+    ag.updatedAt = String(r.updatedAt || r.createdAt || todayStr()).slice(0, 10);
+  }
+
+  /* ------------------------------------------------------------ 시트 통신 */
+  function msApiGet(action, data) {
+    return new Promise((resolve, reject) => {
+      const base = MS.url;
+      if (!base) { reject(new Error("마음기록 시트가 연결되어 있지 않습니다.")); return; }
+      const cb = "__msCb" + Math.random().toString(36).slice(2, 9);
+      let qs = "action=" + encodeURIComponent(action) + "&callback=" + cb + "&t=" + Date.now();
+      if (data && data.rows) qs += "&rows=" + encodeURIComponent(JSON.stringify(data.rows)) + (data.merge ? "&merge=1" : "");
+      const sc = document.createElement("script");
+      let done = false;
+      const timer = setTimeout(() => { finish(); reject(new Error("응답이 없습니다. 시트 배포 권한(모든 사용자)을 확인해 주세요.")); }, 22000);
+      function finish() {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        try { window[cb] = function () {}; } catch (e) {}
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+      }
+      window[cb] = d => { finish(); resolve(d); };
+      sc.onload = () => {
+        if (done) return;
+        finish();
+        reject(new Error("시트 응답이 JSON 형식이 아니에요. …/exec 주소와 배포 권한(모든 사용자)을 확인해 주세요."));
+      };
+      sc.onerror = () => { finish(); reject(new Error("시트에 연결하지 못했습니다.")); };
+      sc.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + qs;
+      document.head.appendChild(sc);
+    });
+  }
+  function msApiPost(data) {
+    const base = MS.url;
+    if (!base) return Promise.reject(new Error("마음기록 시트가 연결되어 있지 않습니다."));
+    const body = JSON.stringify(Object.assign({ action: "upsert", merge: true }, data || {}));
+    return fetch(base, {
+      method: "POST", mode: "cors", redirect: "follow", cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body
+    }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(t => {
+        let d = null;
+        try { d = JSON.parse(t); } catch (e) { throw new Error("응답을 읽지 못했습니다."); }
+        if (d && d.ok === false) throw new Error(d.error || "저장하지 못했습니다.");
+        return d;
+      });
+  }
+  /** 요청은 한 줄로 세워 보냅니다. 길면 POST 를 먼저 시도하고 안 되면 GET(JSONP)으로. */
+  function msApi(action, data) {
+    const run = () => {
+      const size = data && data.rows ? encodeURIComponent(JSON.stringify(data.rows)).length : 0;
+      if (size > 3000) return msApiPost(data).catch(() => msApiGet(action, data));
+      return msApiGet(action, data);
+    };
+    const p = MS.chain.then(run, run);
+    MS.chain = p.catch(() => {});
+    return p;
+  }
+
+  /* ------------------------------------------------------------ 맞추기 */
+  function msMergeRow(r, st) {
+    if (!r || typeof r !== "object") return;
+    const id = String(r.id || "").trim();
+    if (!id) return;
+    const rowUpd = String(r.updatedAt || r.createdAt || "");
+    if (r.deleted === true || String(r.deleted).toLowerCase() === "true") {
+      if (MS.deleted.indexOf(id) < 0) MS.deleted.push(id);
+      const gone = state.agendas.find(a => String(a.id) === id);
+      if (gone) {
+        state.agendas = state.agendas.filter(a => String(a.id) !== id);
+        if (state.activeAgendaId === id) state.activeAgendaId = (state.agendas[0] || {}).id || "";
+        st.removed++;
+      }
+      return;
+    }
+    const rowSig = msSigRow(r);
+    const local = state.agendas.find(a => String(a.id) === id);
+    const m = MS.meta[id];
+
+    if (!local) {
+      if (MS.deleted.indexOf(id) >= 0) return;      // 이 기기에서 지운 기록은 되살리지 않습니다
+      const ag = msAgendaFromRow(r);
+      state.agendas.unshift(ag);
+      MS.meta[id] = { sig: msSigAgenda(ag), rowSig: rowSig, sheetUpdatedAt: rowUpd };
+      st.added++;
+      return;
+    }
+    const localSig = msSigAgenda(local);
+    const adopt = () => { MS.meta[id] = { sig: msSigAgenda(local), rowSig: rowSig, sheetUpdatedAt: rowUpd }; };
+    if (!m) {
+      if (localSig === rowSig) { adopt(); return; }
+      if (syNewer(rowUpd, local.updatedAt)) { msApplyRow(local, r); adopt(); st.applied++; }
+      else MS.meta[id] = { sig: "", rowSig: "", sheetUpdatedAt: rowUpd };
+      return;
+    }
+    const localChanged = localSig !== m.sig;
+    const rowChanged = rowSig !== m.rowSig;
+    if (!localChanged && !rowChanged) { m.sheetUpdatedAt = rowUpd; return; }
+    if (!localChanged && rowChanged) { msApplyRow(local, r); adopt(); st.applied++; return; }
+    if (localChanged && !rowChanged) { m.sheetUpdatedAt = rowUpd; return; }   // 이 기기 것이 앞섬 → 다음 저장 때 올립니다
+    if (rowSig === localSig) { adopt(); return; }
+    if (syNewer(rowUpd, local.updatedAt)) { msApplyRow(local, r); adopt(); st.applied++; }
+    else m.sheetUpdatedAt = rowUpd;
+  }
+  function msSweepDeleted() {
+    const ids = {};
+    state.agendas.forEach(a => { if (a && a.id) ids[String(a.id)] = true; });
+    Object.keys(MS.meta).forEach(id => {
+      if (ids[id]) return;
+      if (MS.deleted.indexOf(id) < 0) MS.deleted.push(id);
+    });
+    if (MS.deleted.length > 400) MS.deleted = MS.deleted.slice(-400);
+  }
+  /** 아직 시트에 없는(또는 시트보다 새) 상담 카드를 시트에 저장합니다. 실패해도 앱 동작은 막지 않습니다. */
+  function msFlush() {
+    if (!MS.url || !MS.pulled) return Promise.resolve(0);
+    if (mindLocked()) return Promise.resolve(0);   // 잠긴 동안에는 내보내지 않습니다
+    const jobs = [];
+    state.agendas.forEach(ag => {
+      if (!ag || !ag.id || agMode(ag) !== "counsel") return;
+      const id = String(ag.id);
+      if (MS.deleted.indexOf(id) >= 0) return;
+      if (!String(ag.title || "").trim() && !String((ag.counsel || {}).situation || "").trim()) return;
+      const sig = msSigAgenda(ag);
+      if (MS_SAMPLE_SIG[id] && MS_SAMPLE_SIG[id] === sig) return;   // 예시 카드 그대로면 올리지 않음
+      const m = MS.meta[id];
+      if (m && m.sig === sig) return;
+      jobs.push({ ag: ag, id: id, sig: sig });
+    });
+    if (!jobs.length) return Promise.resolve(0);
+    let ok = 0;
+    let chain = Promise.resolve();
+    jobs.slice(0, 40).forEach(job => {
+      chain = chain.then(() => msApi("upsert", { rows: [msRecordOf(job.ag)], merge: true }).then(res => {
+        if (!res || res.ok !== true) throw new Error((res && res.error) || "저장하지 못했습니다.");
+        MS.meta[job.id] = { sig: job.sig, rowSig: job.sig, sheetUpdatedAt: "*" };
+        ok++;
+        msSaveMeta();
+      }).catch(err => { MS.err = String((err && err.message) || err); }));
+    });
+    return chain.then(() => {
+      MS.pushed += ok;
+      if (ok) { MS.msg = (MS.msg ? MS.msg + " · " : "") + `시트에 ${ok}건 저장`; MS.msgErr = false; }
+      msRenderSettings();
+      return ok;
+    });
+  }
+  function msPull(manual) {
+    if (!MS.url) { if (manual) showToast("먼저 마음기록 시트 주소를 저장해 주세요"); return Promise.resolve(false); }
+    if (MS.busy) return Promise.resolve(false);
+    MS.busy = true; MS.status = "connecting"; MS.err = ""; MS.msg = ""; MS.msgErr = false;
+    msRenderSettings();
+    const st = { added: 0, applied: 0, removed: 0 };
+    return msApi("load").then(res => {
+      if (!res || res.ok === false) throw new Error((res && res.error) || "시트를 읽지 못했습니다.");
+      const rows = Array.isArray(res.records) ? res.records : [];
+      msSweepDeleted();
+      rows.forEach(r => msMergeRow(r, st));
+      MS.pulled = true;
+      MS.lastPull = new Date().toISOString();
+      msSaveMeta();
+      MS.status = "on";
+      if (st.added || st.applied || st.removed) {
+        saveState();
+        renderAll();
+        const mm = document.getElementById("modalMindLedger");
+        if (mm && mm.classList.contains("open")) renderMindModal();
+      } else {
+        saveLocalState();
+      }
+      const parts = [];
+      if (st.added) parts.push(`새 기록 ${st.added}건`);
+      if (st.applied) parts.push(`시트 내용 반영 ${st.applied}건`);
+      if (st.removed) parts.push(`시트에서 지운 기록 ${st.removed}건 정리`);
+      MS.msg = `시트 「기록」 ${rows.length}건 확인` + (parts.length ? ` · ${parts.join(" · ")}` : " · 새로 받을 기록 없음");
+      MS.msgErr = false;
+      if (manual) showToast(MS.msg);
+      msRenderSettings();
+      return msFlush().then(() => true);
+    }).catch(err => {
+      MS.status = "error";
+      MS.err = String((err && err.message) || err);
+      if (manual) showToast("마음기록 시트에서 불러오지 못했어요 — " + MS.err);
+      return false;
+    }).then(v => { MS.busy = false; msRenderSettings(); return v; });
+  }
+  /** 마음카드를 저장할 때마다(디바운스) 시트에도 함께 남깁니다. */
+  function msPushSoon() {
+    if (!MS.url || !MS.pulled) return;
+    if (MS.timer) clearTimeout(MS.timer);
+    MS.timer = setTimeout(() => { MS.timer = null; msSweepDeleted(); msSaveMeta(); msFlush(); }, 900);
+  }
+
+  /* ------------------------------------------------------------ 화면 표시 */
+  function msStatusInfo() {
+    if (!MS.url) return { cls: "", label: "미연결", text: "아직 마음기록 시트를 연결하지 않았습니다. 「[비공개] 마음기록」 시트의 웹 앱 주소(…/exec)를 위에 붙여넣고 [저장하고 연결]을 누르세요. 연결 전에도 이 앱의 마음기록 장부는 그대로 동작합니다." };
+    if (MS.busy || MS.status === "connecting") return { cls: "warn", label: "불러오는 중", text: "마음기록 시트에서 「기록」을 읽는 중이에요…" };
+    if (MS.status === "error") return { cls: "err", label: "오류", text: "마음기록 시트에 연결하지 못했어요 — " + (MS.err || "주소와 배포 권한(모든 사용자)을 확인해 주세요.") + " (이 기기에 저장한 장부는 그대로입니다)" };
+    const t = MS.lastPull ? new Date(MS.lastPull) : null;
+    return {
+      cls: "on", label: "연결됨",
+      text: "시트 「기록」과 맞추는 중" + (t ? ` · 마지막 ${pad2(t.getHours())}:${pad2(t.getMinutes())}` : "") + ` · 마음기록 ${getCounselAgendas().length}건`
+    };
+  }
+  function msRenderSettings() {
+    const badge = document.getElementById("msBadge");
+    const info = document.getElementById("msInfo");
+    if (!badge || !info) return;
+    const s = msStatusInfo();
+    badge.textContent = s.label;
+    badge.className = "fb-badge" + (s.cls ? " " + s.cls : "");
+    info.textContent = s.text;
+    const msg = document.getElementById("msMsg");
+    if (msg) { msg.textContent = MS.msg || ""; msg.className = "fb-msg" + (MS.msgErr ? " err" : ""); }
+    const box = document.getElementById("msUrl");
+    if (box && document.activeElement !== box) box.value = MS.url || "";
+    const pullBtn = document.getElementById("msPull");
+    if (pullBtn) pullBtn.disabled = !MS.url || MS.busy;
+    const offBtn = document.getElementById("msOff");
+    if (offBtn) offBtn.disabled = !MS.url;
+    const linkBtn = document.getElementById("msCopyLink");
+    if (linkBtn) linkBtn.disabled = !MS.url;
+  }
+
+  /* ------------------------------------------------------------ 단추 동작 */
+  function msSaveFromInput() {
+    const box = document.getElementById("msUrl");
+    const url = msNormUrl(box ? box.value : "");
+    if (!url) {
+      MS.msg = "Apps Script 웹 앱 주소(…/exec)를 넣어 주세요. 예: https://script.google.com/macros/s/…/exec";
+      MS.msgErr = true; msRenderSettings();
+      showToast("마음기록 시트 주소를 읽지 못했어요");
+      return;
+    }
+    const changed = MS.url !== url;
+    MS.url = url;
+    try { localStorage.setItem(MS_URL_LS, url); } catch (e) {}
+    if (changed) { MS.meta = {}; MS.deleted = []; MS.pulled = false; MS.lastPull = ""; }
+    MS.busy = false; MS.chain = Promise.resolve();
+    hashDelParam("ms");
+    MS.status = "connecting"; MS.msg = "주소를 저장했어요. 마음기록 시트에 연결하는 중…"; MS.msgErr = false; MS.err = "";
+    msSaveMeta(); msRenderSettings();
+    msApi("load").then(res => {
+      if (!res || res.ok === false) throw new Error((res && res.error) || "연결 확인에 실패했습니다.");
+      MS.status = "on";
+      MS.msg = "시트 「" + (res.app || "마음기록") + "」에 연결했어요" + (res.version ? " (v" + res.version + ")" : "") + " — 「기록」을 불러옵니다.";
+      msRenderSettings();
+      return msPull(false);
+    }).then(() => {
+      if (MS.status === "on") showToast("마음기록 시트에 연결했어요 — 장부가 시트와 함께 저장됩니다");
+    }).catch(err => {
+      MS.status = "error";
+      MS.err = String((err && err.message) || err);
+      MS.msg = "연결하지 못했어요 — " + MS.err; MS.msgErr = true;
+      showToast("마음기록 시트에 연결하지 못했어요");
+    }).then(() => msRenderSettings());
+  }
+  function msTurnOff() {
+    if (!MS.url) return;
+    if (!confirm("마음기록 시트 연결을 해제할까요?\n\n· 이 기기의 마음기록 장부는 그대로 남습니다.\n· 시트의 기록도 지워지지 않습니다. 다시 연결하면 그대로 다시 맞춰집니다.")) return;
+    MS.url = ""; MS.status = "off"; MS.pulled = false; MS.err = ""; MS.msg = ""; MS.msgErr = false;
+    MS.meta = {}; MS.deleted = []; MS.lastPull = "";
+    try { localStorage.removeItem(MS_URL_LS); } catch (e) {}
+    try { localStorage.removeItem(MS_META_LS); } catch (e) {}
+    hashDelParam("ms");
+    msRenderSettings();
+    showToast("마음기록 시트 연결을 해제했어요 — 이 기기 장부는 그대로입니다");
+  }
+  function msCopyLink() {
+    if (!MS.url) { MS.msg = "먼저 마음기록 시트 주소를 저장해 주세요."; MS.msgErr = true; msRenderSettings(); showToast("먼저 마음기록 시트 주소를 저장해 주세요"); return; }
+    const link = location.origin + location.pathname + "#ms=" + b64e(MS.url);
+    const done = () => {
+      MS.msg = "마음기록 시트 주소가 담긴 링크를 복사했어요. 다른 기기에서 열면 주소를 다시 치지 않아도 됩니다(장부는 그 기기에서 한 번 불러옵니다).";
+      MS.msgErr = false; msRenderSettings(); showToast("링크를 복사했어요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done).catch(() => { copyText(link); done(); });
+    else { copyText(link); done(); }
+  }
+  function msBind() {
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on("msSave", "click", msSaveFromInput);
+    on("msPull", "click", () => msPull(true));
+    on("msOff", "click", msTurnOff);
+    on("msCopyLink", "click", msCopyLink);
+    window.addEventListener("online", () => { if (MS.url && MS.status === "error") msPull(false); });
+    window.addEventListener("focus", () => { if (MS.url && MS.pulled && !MS.busy) msFlush(); });
+  }
+  function msInit() {
+    msBind();
+    msLoadCfg();
+    msRenderSettings();
+    if (MS.url) {
+      const go = () => { msSweepDeleted(); msSaveMeta(); msPull(false); };
+      if (document.readyState === "complete") setTimeout(go, 1500);
+      else window.addEventListener("load", () => setTimeout(go, 1500), { once: true });
+    }
+  }
+
+
+  /* ==========================================================================
+     🔒 마음기록 프라이버시 — PIN 잠금 · AI 제외 · 공용 PC 정리
+     ─────────────────────────────────────────────────────────────────────────
+     · PIN 은 평문으로 저장하지 않고 SHA-256 해시만 이 브라우저에 남깁니다.
+     · 잠긴 동안에는 상담실 요약·마음기록 장부·합동회의 자료·상담 회의록을 그리지 않습니다.
+     · 'AI 분석 제외' 카드는 합동회의·메타 분석 등 외부 LLM 프롬프트에서 빠집니다.
+     ========================================================================== */
+  const PIN_LS = "jeju.mind.pin.v1";
+  const PRIV = { hash: "", locked: false };
+
+  function mindPinOn() { return !!PRIV.hash; }
+  function mindLocked() { return !!(PRIV.hash && PRIV.locked); }
+  function mindSha256(text) {
+    const t = String(text == null ? "" : text);
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(buf => {
+        return Array.prototype.map.call(new Uint8Array(buf), b => ("0" + b.toString(16)).slice(-2)).join("");
+      });
+    }
+    return Promise.reject(new Error("이 브라우저에서는 PIN을 안전하게 저장할 수 없습니다(https 로 열어 주세요)."));
+  }
+  function mindLoadPin() {
+    PRIV.hash = "";
+    try {
+      const o = JSON.parse(localStorage.getItem(PIN_LS) || "null");
+      if (o && typeof o.hash === "string" && /^[0-9a-f]{64}$/.test(o.hash)) PRIV.hash = o.hash;
+    } catch (e) {}
+    PRIV.locked = !!PRIV.hash;   // 앱을 열면 잠긴 상태로 시작합니다
+  }
+  function mindSavePin(hash) {
+    PRIV.hash = String(hash || "");
+    try {
+      if (PRIV.hash) localStorage.setItem(PIN_LS, JSON.stringify({ hash: PRIV.hash, setAt: new Date().toISOString() }));
+      else localStorage.removeItem(PIN_LS);
+    } catch (e) {}
+  }
+  function mindTryUnlock(pin) {
+    if (!PRIV.hash) { PRIV.locked = false; return Promise.resolve(true); }
+    return mindSha256(pin).then(h => {
+      if (h !== PRIV.hash) return false;
+      PRIV.locked = false;
+      renderAll();
+      mindRenderSettings();
+      return true;
+    }).catch(() => false);
+  }
+  function mindLockNow() {
+    if (!PRIV.hash) { showToast("먼저 PIN을 설정해 주세요"); return; }
+    PRIV.locked = true;
+    renderAll();
+    mindRenderSettings();
+    const mm = document.getElementById("modalMindLedger");
+    if (mm && mm.classList.contains("open")) renderMindModal();
+    showToast("🔒 마음기록을 잠갔습니다");
+  }
+  function mindPinSetFromInputs() {
+    const a = (document.getElementById("inPin1") || {}).value || "";
+    const b = (document.getElementById("inPin2") || {}).value || "";
+    const msg = document.getElementById("pinInfo");
+    const say = (t, bad) => { if (msg) { msg.textContent = t; msg.className = "fb-status" + (bad ? " err" : ""); } showToast(t); };
+    if (!/^\d{4}$/.test(a)) { say("PIN은 숫자 4자리로 정해 주세요", true); return; }
+    if (a !== b) { say("두 번 넣은 PIN이 서로 다릅니다", true); return; }
+    mindSha256(a).then(h => {
+      mindSavePin(h);
+      PRIV.locked = false;
+      const i1 = document.getElementById("inPin1"); if (i1) i1.value = "";
+      const i2 = document.getElementById("inPin2"); if (i2) i2.value = "";
+      mindRenderSettings();
+      renderAll();
+      say("PIN을 설정했어요. 🔒 버튼으로 잠그면 상담 자료가 가려집니다", false);
+    }).catch(err => say(String((err && err.message) || err), true));
+  }
+  function mindPinClear() {
+    if (!PRIV.hash) { showToast("PIN이 설정되어 있지 않습니다"); return; }
+    if (!confirm("PIN 잠금을 해제할까요?\n\n· 이 기기에 저장된 PIN 해시를 지웁니다.\n· 마음기록은 그대로 남습니다.")) return;
+    mindSavePin("");
+    PRIV.locked = false;
+    mindRenderSettings();
+    renderAll();
+    showToast("PIN 잠금을 해제했어요");
+  }
+  function mindRenderSettings() {
+    const badge = document.getElementById("pinBadge");
+    if (badge) {
+      badge.textContent = mindPinOn() ? (mindLocked() ? "잠김" : "켜짐") : "꺼짐";
+      badge.className = "fb-badge" + (mindPinOn() ? (mindLocked() ? " warn" : " on") : "");
+    }
+    const info = document.getElementById("pinInfo");
+    if (info && !info.dataset.keep) {
+      info.textContent = mindPinOn()
+        ? (mindLocked() ? "지금 잠겨 있습니다. 장부·요약·회의록이 가려져 있고, PIN을 넣어야 보입니다." : "PIN이 설정되어 있습니다. 🔒 지금 잠그기를 누르면 바로 가려집니다.")
+        : "PIN을 정하지 않으면 장부가 바로 열립니다. 공용 PC에서 쓰신다면 PIN을 정해 두세요.";
+      info.className = "fb-status";
+    }
+    const clr = document.getElementById("btnPinClear");
+    if (clr) clr.disabled = !mindPinOn();
+    const lockBtn = document.getElementById("btnMindLockNow");
+    if (lockBtn) lockBtn.hidden = !mindPinOn();
+  }
+  /** 공용 PC 마무리 — 이 기기의 민감한 사본(마음기록·시트 주소·PIN·API 키)만 지웁니다. */
+  function mindWipeLocal() {
+    const cloud = !!(fbMode() && FB.user);
+    const msg = "이 기기에서 마음기록 사본 · 시트 주소(2개) · PIN · API 키를 지웁니다.\n\n"
+      + (cloud
+        ? "Firebase 클라우드 사본은 그대로라, 다시 Google 로그인하면 돌아옵니다. 지금은 로그아웃되고 앱을 한 번 새로 엽니다.\n\n"
+        : "클라우드에 연결되어 있지 않아, 이 기기에만 있던 마음기록은 사라집니다.\n\n")
+      + "되돌릴 수 없습니다. 계속할까요?";
+    if (!confirm(msg)) return;
+    ["jeju.sheet.url.v1", "jeju.sheet.meta.v1", "jeju.mindsheet.url.v1", "jeju.mindsheet.meta.v1", PIN_LS].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    PRIV.hash = ""; PRIV.locked = false;
+    SY.url = ""; SY.meta = {}; SY.deleted = []; SY.pulled = false;
+    MS.url = ""; MS.meta = {}; MS.deleted = []; MS.pulled = false;
+    state.apiKey = "";
+    if (cloud) {
+      /* 로컬을 비우기 전에 클라우드 동기화를 끊어, 지운 사본이 Firestore 로 올라가지 않게 합니다. */
+      try { FB.mod && FB.auth && FB.mod.auth.signOut(FB.auth); } catch (e) {}
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      showToast("이 기기를 정리했어요 — 클라우드 기록은 그대로입니다");
+      setTimeout(() => { try { location.replace(location.pathname); } catch (e) {} }, 700);
+      return;
+    }
+    state.agendas = state.agendas.filter(a => agMode(a) !== "counsel");
+    if (!state.agendas.some(a => a.id === state.activeAgendaId)) state.activeAgendaId = (state.agendas[0] || {}).id || "";
+    saveLocalState();
+    const api = document.getElementById("inApiKey"); if (api) api.value = "";
+    renderAll(); renderSettings();
+    showToast("이 기기의 마음기록·시트 주소·PIN·API 키를 지웠어요");
+  }
+  function mindPrivacyInit() {
+    mindLoadPin();
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on("btnPinSet", "click", mindPinSetFromInputs);
+    on("btnPinLock", "click", mindLockNow);
+    on("btnPinClear", "click", mindPinClear);
+    on("btnWipeLocal", "click", mindWipeLocal);
+    on("btnMindLockNow", "click", mindLockNow);
+    mindRenderSettings();
+  }
+  msInit();
+  mindPrivacyInit();
 
 
   /* ==========================================================================
@@ -7947,6 +9503,992 @@
     r.readAsText(f);
   });
 
+
+  /* ==========================================================================
+     상담실 · 마음기록 전용 장부 엔진 (현재 카드 ↔ 전체 기록 ↔ 통계·합동회의)
+     ========================================================================== */
+  function openMindLedger(view) {
+    if (view === "card" || view === "ledger" || view === "stats") ui.mindView = view;
+    else {
+      const ag = getAgenda();
+      ui.mindView = (ag && agMode(ag) === "counsel") ? "card" : "ledger";
+    }
+    ui.mindQuickOpen = false;
+    renderMindModal();
+    openOverlay("modalMindLedger");
+  }
+
+  function renderMindModal() {
+    document.querySelectorAll("#mindViewTabs [data-mind-view]").forEach(b => {
+      const on = b.dataset.mindView === ui.mindView;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const lockBtn = document.getElementById("btnMindLockNow");
+    if (lockBtn) lockBtn.hidden = !mindPinOn();
+    if (mindLocked()) { renderMindLockScreen(); return; }
+    if (ui.mindView === "card") renderMindCardView();
+    else if (ui.mindView === "stats") renderMindStatsView();
+    else renderMindLedgerView();
+  }
+
+  /** PIN 잠금 상태에서 장부 대신 보이는 화면(기록·통계는 그리지 않습니다). */
+  function renderMindLockScreen() {
+    const body = document.getElementById("mindModalBody");
+    const foot = document.getElementById("mindModalFoot");
+    foot.style.display = "none";
+    body.innerHTML = `
+      <div class="card-block" style="text-align:center;padding:30px 18px;gap:12px;" id="mindLockBox">
+        <div style="font-size:34px;line-height:1;">🔒</div>
+        <div class="card-title">마음기록이 잠겨 있습니다</div>
+        <p class="card-desc">PIN 4자리를 넣으면 상담 카드·전체 기록·통계가 다시 보입니다.</p>
+        <div class="field" style="text-align:left;max-width:260px;margin:0 auto;">
+          <label for="inMindUnlockPin">PIN</label>
+          <input type="password" class="input" id="inMindUnlockPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="letter-spacing:8px;text-align:center;" />
+        </div>
+        <div class="fb-msg err" id="mindLockMsg"></div>
+        <div class="row-gap" style="justify-content:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnMindUnlock">잠금 해제</button>
+        </div>
+      </div>`;
+    const tryUnlock = () => {
+      const pin = (document.getElementById("inMindUnlockPin") || {}).value || "";
+      mindTryUnlock(pin).then(ok => {
+        if (!ok) {
+          const msg = document.getElementById("mindLockMsg");
+          if (msg) msg.textContent = "PIN이 맞지 않습니다.";
+          showToast("PIN이 맞지 않습니다");
+          return;
+        }
+        renderMindModal();
+        showToast("🔓 잠금을 풀었습니다. 잠글 때는 🔒 버튼을 누르세요");
+      });
+    };
+    document.getElementById("btnMindUnlock").onclick = tryUnlock;
+    const inp = document.getElementById("inMindUnlockPin");
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+  }
+
+  function openNewCounselAgendaModal() {
+    document.getElementById("inNewAgTitle").value = "";
+    document.getElementById("inNewAgCtx").value = "";
+    const emoEl = document.getElementById("inNewAgMoodLabel"); if (emoEl) emoEl.value = "";
+    newAgMindCatManual = false;
+    setNewAgMindCatUI("나·감정");
+    setNewAgMoodUI(2);
+    const mh = document.getElementById("newAgMindAutoHint"); if (mh) mh.textContent = "";
+    document.getElementById("newAgMemGrid").innerHTML = state.members.map(m => `
+      <label class="chk-pill"><input type="checkbox" value="${m.id}" ${m.id === newAgCounselor ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
+    setNewAgMode("counsel");
+    openOverlay("modalNewAgenda");
+    setTimeout(() => document.getElementById("inNewAgTitle").focus(), 60);
+  }
+
+  /* ---------- View 1: 현재 상담 카드 ---------- */
+  function renderMindCardView() {
+    const body = document.getElementById("mindModalBody");
+    const foot = document.getElementById("mindModalFoot");
+    const ag = getAgenda();
+
+    if (!ag || agMode(ag) !== "counsel") {
+      foot.style.display = "none";
+      body.innerHTML = `
+        <div class="card-block" style="text-align:center;padding:26px 18px;gap:12px;">
+          <div style="font-size:32px;line-height:1;">🕯️</div>
+          <div class="card-title">${ag ? "현재 안건은 일반/경우의 수 모드입니다" : "열려 있는 안건이 없습니다"}</div>
+          <p class="card-desc">새 <b>마음상담</b> 세션을 열어 전담 상담가와 1:1로 대화하거나, 전체 마음기록 장부에서 누적 통계를 확인해 보세요.</p>
+          <div class="row-gap" style="justify-content:center;margin-top:4px;">
+            ${ag ? `<button type="button" class="btn btn-soft btn-sm" id="btnConvertToMind">이 안건을 마음상담으로 전환</button>` : ""}
+            <button type="button" class="btn btn-primary btn-sm" id="btnNewMindFromCard">+ 새 마음상담 시작</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnGoMindLedger">📚 전체 기록 보기</button>
+          </div>
+        </div>`;
+      const cvt = document.getElementById("btnConvertToMind");
+      if (cvt) cvt.onclick = () => {
+        ag.mode = "counsel";
+        ensureCounsel(ag);
+        saveState(); renderAll();
+        renderMindModal();
+        showToast("🕯️ 현재 안건을 마음상담으로 전환했어요");
+      };
+      document.getElementById("btnNewMindFromCard").onclick = openNewCounselAgendaModal;
+      document.getElementById("btnGoMindLedger").onclick = () => { ui.mindView = "ledger"; renderMindModal(); };
+      return;
+    }
+
+    const c = ensureCounsel(ag);
+    const allPatterns = Array.from(new Set(MIND_PATTERNS.concat(...getCounselAgendas().map(x => ensureCounsel(x).patterns || []), c.patterns || [])));
+    const delta = c.moodAfter != null ? (c.moodAfter - c.moodBefore) : null;
+
+    body.innerHTML = `
+      <div class="card-block">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <span class="card-title">${esc(ag.title)}</span>
+          <div class="row-gap">
+            <button type="button" class="btn btn-primary btn-sm" id="btnMindExtract">✨ 대화에서 추출</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnMindQuickToggle">📥 자유글·JSON 붙여넣기</button>
+          </div>
+        </div>
+        <div id="mindQuickBox" ${ui.mindQuickOpen ? "" : "hidden"} style="display:${ui.mindQuickOpen ? "flex" : "none"};flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+          <textarea class="textarea dec-code-ta" id="mindQuickInput" placeholder="제미나이/피클 상담 정리 글(1·2·3 형식)이나 JSON을 그대로 붙여넣으세요"></textarea>
+          <div class="row-gap" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnMindQuickApply">현재 카드에 적용</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="dec-opt-2col">
+          <div class="field">
+            <label for="mcDate">기록 날짜</label>
+            <input type="date" class="input" id="mcDate" value="${esc(c.createdAt || todayStr())}" />
+          </div>
+          <div class="field">
+            <label for="mcCounselor">담당 상담가</label>
+            <select class="select" id="mcCounselor">
+              ${state.members.map(m => `<option value="${esc(m.id)}" ${c.counselor === m.id ? "selected" : ""}>${esc(m.name)}${COUNSEL_META[m.id] ? " · " + COUNSEL_META[m.id].style : ""}</option>`).join("")}
+              <option value="app" ${c.counselor === "app" ? "selected" : ""}>직접기록</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="row-between">
+            <label>상담 주제 영역</label>
+            <button type="button" class="dec-auto-chip" id="btnMcAutoTag">⚡ 자동 분류·습관 감지</button>
+          </div>
+          <div class="dec-chip-row" id="mcCatChips">
+            ${MIND_CATS.map(cat => `<button type="button" class="dec-chip ${c.category === cat ? "active" : ""}" data-mc-cat="${cat}">${cat}</button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label>상담 진행 단계</label>
+          <div class="csl-phase-bar" id="mcPhaseBar">
+            ${COUNSEL_PHASES.map(p => `<button type="button" class="csl-phase-btn ${c.phase === p.id ? "active" : ""}" data-mc-phase="${p.id}">${esc(p.short)}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🌡️ 상담 전 → 후 마음 온도</span>
+          <span id="mcDeltaBadge">${delta != null ? `<span class="m-badge ${delta > 0 ? "m-delta-up" : delta < 0 ? "m-delta-dn" : "m-s3"}">${delta > 0 ? "▲ +" + delta + " 회복" : delta < 0 ? "▼ " + delta : "변화 없음"}</span>` : `<span style="font-size:11px;color:var(--ink-3);">상담 후 온도를 체크하면 회복폭이 집계돼요</span>`}</span>
+        </div>
+        <div class="field">
+          <label>상담 전 온도</label>
+          <div class="csl-mood-pick" id="mcMoodBefore">
+            ${MIND_MOODS.map(m => `<button type="button" class="csl-mood-btn ${c.moodBefore === m.score ? "active" : ""}" data-mb="${m.score}"><b>${m.score}</b><span>${m.label}</span></button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <div class="row-between">
+            <label>상담 후 온도 (체크아웃)</label>
+            <button type="button" class="dec-auto-chip" id="btnClearMoodAfter" ${c.moodAfter == null ? "hidden" : ""}>초기화</button>
+          </div>
+          <div class="csl-mood-pick" id="mcMoodAfter">
+            ${MIND_MOODS.map(m => `<button type="button" class="csl-mood-btn ${c.moodAfter === m.score ? "active" : ""}" data-ma="${m.score}"><b>${m.score}</b><span>${m.label}</span></button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label for="mcMoodLabel">감정 키워드</label>
+          <input type="text" class="input" id="mcMoodLabel" maxlength="24" value="${esc(c.moodLabel || "")}" placeholder="예: 불안, 서운함, 지침, 안도" />
+          <div class="dec-chip-row" id="mcEmoChips">
+            ${MIND_EMOTIONS.map(e => `<button type="button" class="dec-auto-chip" data-mc-emo="${e}">${e}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-title">🧩 CBT · 감정 구조화 기록</div>
+        <div class="field">
+          <label for="mcSituation">상황 · 촉발 요인 (사실 위주)</label>
+          <textarea class="textarea" id="mcSituation" placeholder="무슨 일이 있었나요? 그때의 장면을 사실대로 적어 보세요.">${esc(c.situation || "")}</textarea>
+        </div>
+        <div class="field">
+          <label for="mcAutoThought">그때 스친 생각 (자동적 사고)</label>
+          <textarea class="textarea" id="mcAutoThought" placeholder="머릿속에 바로 떠올랐던 문장 그대로.">${esc(c.autoThought || "")}</textarea>
+        </div>
+        <div class="field">
+          <label>반복되는 생각 습관 (인지 왜곡 태그)</label>
+          <div class="dec-chip-row" id="mcPatChips">
+            ${allPatterns.map(p => `<button type="button" class="dec-chip ${(c.patterns || []).includes(p) ? "active" : ""}" data-mc-pat="${esc(p)}">${esc(p)}</button>`).join("")}
+          </div>
+          <input type="text" class="input" id="mcPatCustom" maxlength="24" placeholder="직접 입력 후 Enter (예: 비교하기)" style="margin-top:4px;" />
+        </div>
+        <div class="field">
+          <label for="mcCoping">내 대처와 결과 (실제 해 본 시도)</label>
+          <textarea class="textarea" id="mcCoping" placeholder="어떻게 대처했고 실제로 어땠나요? 효과 있었던 대처는 통계에 자동 추천됩니다.">${esc(c.coping || "")}</textarea>
+        </div>
+        <div class="field">
+          <label for="mcInsight">상담 통찰 · 가져갈 한 문장</label>
+          <textarea class="textarea" id="mcInsight" placeholder="오늘 대화에서 발견한 핵심 통찰이나 해결책">${esc(c.aiInsight || "")}</textarea>
+        </div>
+        <label class="chk-pill" style="display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid ${c.aiExcluded ? "var(--gold)" : "var(--border)"};border-radius:10px;background:${c.aiExcluded ? "rgba(229,172,83,0.10)" : "transparent"};">
+          <input type="checkbox" id="mcAiExclude" ${c.aiExcluded ? "checked" : ""} style="margin-top:2px;" />
+          <span style="font-size:12px;line-height:1.55;color:var(--ink-2);"><b style="color:var(--ink);">🔒 AI 분석 제외</b> — 이 기록은 외부 AI(OpenRouter) 프롬프트·합동회의·메타 분석에 쓰지 않고 <b>이 기기와 내 시트에만</b> 보관합니다.</span>
+        </label>
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnMcSave">💾 마음기록 저장</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnMcSupervision">🤝 슈퍼비전 요청</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnMcCopy">📋 질문 복사</button>
+      </div>`;
+
+    let draftCat = c.category;
+    let draftPhase = c.phase;
+    let draftMb = c.moodBefore;
+    let draftMa = c.moodAfter;
+    let draftPats = (c.patterns || []).slice();
+
+    function updateDeltaUI() {
+      const box = document.getElementById("mcDeltaBadge");
+      const clr = document.getElementById("btnClearMoodAfter");
+      if (clr) clr.hidden = draftMa == null;
+      if (!box) return;
+      if (draftMa == null) { box.innerHTML = `<span style="font-size:11px;color:var(--ink-3);">상담 후 온도를 체크하면 회복폭이 집계돼요</span>`; return; }
+      const dlt = draftMa - draftMb;
+      box.innerHTML = `<span class="m-badge ${dlt > 0 ? "m-delta-up" : dlt < 0 ? "m-delta-dn" : "m-s3"}">${dlt > 0 ? "▲ +" + dlt + " 회복" : dlt < 0 ? "▼ " + dlt : "변화 없음"}</span>`;
+    }
+
+    document.getElementById("mcCatChips").onclick = e => {
+      const b = e.target.closest("[data-mc-cat]"); if (!b) return;
+      draftCat = b.dataset.mcCat;
+      document.querySelectorAll("#mcCatChips [data-mc-cat]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    document.getElementById("mcPhaseBar").onclick = e => {
+      const b = e.target.closest("[data-mc-phase]"); if (!b) return;
+      draftPhase = b.dataset.mcPhase;
+      document.querySelectorAll("#mcPhaseBar [data-mc-phase]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    document.getElementById("mcMoodBefore").onclick = e => {
+      const b = e.target.closest("[data-mb]"); if (!b) return;
+      draftMb = Number(b.dataset.mb);
+      document.querySelectorAll("#mcMoodBefore [data-mb]").forEach(x => x.classList.toggle("active", Number(x.dataset.mb) === draftMb));
+      updateDeltaUI();
+    };
+    document.getElementById("mcMoodAfter").onclick = e => {
+      const b = e.target.closest("[data-ma]"); if (!b) return;
+      const v = Number(b.dataset.ma);
+      draftMa = (draftMa === v) ? null : v;
+      document.querySelectorAll("#mcMoodAfter [data-ma]").forEach(x => x.classList.toggle("active", Number(x.dataset.ma) === draftMa));
+      updateDeltaUI();
+    };
+    document.getElementById("btnClearMoodAfter").onclick = () => {
+      draftMa = null;
+      document.querySelectorAll("#mcMoodAfter [data-ma]").forEach(x => x.classList.remove("active"));
+      updateDeltaUI();
+    };
+    document.getElementById("mcEmoChips").onclick = e => {
+      const b = e.target.closest("[data-mc-emo]");
+      if (b) document.getElementById("mcMoodLabel").value = b.dataset.mcEmo;
+    };
+    document.getElementById("mcPatChips").onclick = e => {
+      const b = e.target.closest("[data-mc-pat]"); if (!b) return;
+      const p = b.dataset.mcPat;
+      const idx = draftPats.indexOf(p);
+      if (idx >= 0) draftPats.splice(idx, 1); else if (draftPats.length < 8) draftPats.push(p);
+      b.classList.toggle("active", idx < 0);
+    };
+    document.getElementById("mcPatCustom").addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const v = e.target.value.trim().slice(0, 24);
+      if (!v) return;
+      if (!draftPats.includes(v)) draftPats.push(v);
+      const box = document.getElementById("mcPatChips");
+      let btn = Array.from(box.children).find(x => x.dataset.mcPat === v);
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button"; btn.className = "dec-chip active"; btn.dataset.mcPat = v; btn.textContent = v;
+        box.appendChild(btn);
+      } else btn.classList.add("active");
+      e.target.value = "";
+    });
+    document.getElementById("btnMcAutoTag").onclick = () => {
+      const txt = [ag.title, document.getElementById("mcSituation").value, document.getElementById("mcAutoThought").value, ...(ag.messages || []).map(m => m.content)].join(" ");
+      const sug = suggestMindMeta(txt);
+      let hit = 0;
+      if (sug.category && sug.category !== draftCat) {
+        draftCat = sug.category;
+        document.querySelectorAll("#mcCatChips [data-mc-cat]").forEach(x => x.classList.toggle("active", x.dataset.mcCat === draftCat));
+        hit++;
+      }
+      if (sug.moodLabel && !document.getElementById("mcMoodLabel").value.trim()) {
+        document.getElementById("mcMoodLabel").value = sug.moodLabel; hit++;
+      }
+      sug.patterns.forEach(p => {
+        if (!draftPats.includes(p)) {
+          draftPats.push(p); hit++;
+          Array.from(document.querySelectorAll("#mcPatChips [data-mc-pat]")).forEach(b => {
+            if (b.dataset.mcPat === p) b.classList.add("active");
+          });
+        }
+      });
+      showToast(hit ? `⚡ 영역·감정·생각 습관 ${hit}건을 자동 반영했어요` : "새로 감지된 항목이 없어요");
+    };
+
+    function commitMindDraft(silent) {
+      const dateVal = document.getElementById("mcDate").value || todayStr();
+      const sit = document.getElementById("mcSituation").value.trim();
+      ag.context = sit || ag.context;
+      ag.counsel = cleanCounselObj({
+        category: draftCat,
+        counselor: document.getElementById("mcCounselor").value,
+        phase: draftPhase,
+        moodBefore: draftMb,
+        moodAfter: draftMa,
+        moodLabel: document.getElementById("mcMoodLabel").value.trim(),
+        situation: sit,
+        autoThought: document.getElementById("mcAutoThought").value.trim(),
+        coping: document.getElementById("mcCoping").value.trim(),
+        patterns: draftPats,
+        aiInsight: document.getElementById("mcInsight").value.trim(),
+        userWords: c.userWords || "",
+        aiExcluded: !!(document.getElementById("mcAiExclude") && document.getElementById("mcAiExclude").checked),
+        createdAt: dateVal
+      }, ag);
+      ag.updatedAt = todayStr();
+      saveState(); renderAll();
+      msPushSoon();   // 마음기록 시트가 연결돼 있으면 시트에도 백업(실패해도 앱은 그대로)
+      if (!silent) showToast("🕯️ 마음기록 카드를 저장했어요");
+    }
+
+    document.getElementById("btnMcSave").onclick = () => { commitMindDraft(false); closeAll(); };
+    document.getElementById("btnMcCopy").onclick = () => { commitMindDraft(true); copyText(buildMindExtractionPrompt(ag)); };
+    document.getElementById("btnMcSupervision").onclick = () => {
+      commitMindDraft(true);
+      ["gemini", "claude", "gpt"].forEach(id => {
+        if (getMember(id) && !ag.attendees.includes(id)) ag.attendees.push(id);
+      });
+      ag.counsel.phase = "explore";
+      ui.targetId = "ALL";
+      saveState(); renderAll();
+      const inp = document.getElementById("cmdInput");
+      inp.value = "지금까지의 상담 내용과 내 마음기록을 보고, 각자 맡은 상담 학파(메타·이야기 / 정서중심 EFT / 해결중심 SFBT)의 시선에서 핵심 통찰 1가지씩만 짧게 짚어 주세요.";
+      inp.style.height = "auto";
+      inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+      closeAll();
+      inp.focus();
+      showToast("🤝 다학제 슈퍼비전 상담가를 소집했어요 — ↑ 버튼으로 시작하세요!");
+    };
+    document.getElementById("btnMindQuickToggle").onclick = () => {
+      ui.mindQuickOpen = !ui.mindQuickOpen;
+      const box = document.getElementById("mindQuickBox");
+      box.hidden = !ui.mindQuickOpen;
+      box.style.display = ui.mindQuickOpen ? "flex" : "none";
+      if (ui.mindQuickOpen) document.getElementById("mindQuickInput").focus();
+    };
+    document.getElementById("btnMindQuickApply").onclick = () => {
+      if (applyExtractedMindToAgenda(ag, document.getElementById("mindQuickInput").value)) {
+        ui.mindQuickOpen = false;
+        renderMindModal();
+      }
+    };
+    document.getElementById("btnMindExtract").onclick = () => {
+      commitMindDraft(true);
+      triggerMindExtraction(ag);
+    };
+  }
+
+  /* ---------- 대화 → 마음기록 카드 자동 추출 ---------- */
+  function buildMindExtractionPrompt(ag) {
+    const c = ensureCounsel(ag);
+    const msgs = (ag.messages || []).map(m => `[${m.senderName}] ${m.content}`).join("\n\n");
+    return [
+      `아래는 마음상담 세션 「${ag.title}」의 대화 기록입니다.`,
+      c.situation ? `초기 배경: ${c.situation}` : "",
+      "\n--- 상담 대화 ---",
+      msgs || "(아직 대화가 없습니다.)",
+      "--- 끝 ---\n",
+      "위 상담 내용을 바탕으로 CBT·심리상담 기록 카드를 작성해 주세요. **반드시 아래 JSON 형식만** 출력하세요.",
+      JSON.stringify({
+        category: c.category || "나·감정",
+        moodBefore: c.moodBefore || 3,
+        moodAfter: c.moodAfter || c.moodBefore || 3,
+        moodLabel: c.moodLabel || "감정 키워드(1~2단어)",
+        situation: "사실 중심의 상황·촉발 요인 요약",
+        autoThought: "내담자에게 스친 자동적 사고(핵심 문장)",
+        patterns: ["과도한 책임감"],
+        coping: "시도했거나 앞으로 해 볼 작은 대처·실험",
+        aiInsight: "오늘 상담의 핵심 통찰과 나에게 남길 한 문장"
+      }, null, 2)
+    ].filter(Boolean).join("\n");
+  }
+
+  function applyExtractedMindToAgenda(ag, rawText) {
+    const items = parseMindImportText(rawText);
+    if (!items.length) { showToast("읽을 수 있는 마음기록을 찾지 못했어요"); return false; }
+    const item = items[0];
+    const cur = ensureCounsel(ag);
+    const nx = item.counsel;
+    if (nx.category && nx.category !== "기타") cur.category = nx.category;
+    if (nx.moodLabel) cur.moodLabel = nx.moodLabel;
+    if (nx.moodAfter != null) cur.moodAfter = nx.moodAfter;
+    if (nx.situation) { cur.situation = nx.situation; ag.context = nx.situation; }
+    if (nx.autoThought) cur.autoThought = nx.autoThought;
+    if (nx.coping) cur.coping = nx.coping;
+    if (nx.aiInsight) cur.aiInsight = nx.aiInsight;
+    if (nx.patterns && nx.patterns.length) {
+      cur.patterns = Array.from(new Set((cur.patterns || []).concat(nx.patterns))).slice(0, 8);
+    }
+    ag.counsel = cleanCounselObj(cur, ag);
+    ag.updatedAt = todayStr();
+    saveState(); renderAll();
+    showToast("🕯️ 대화 내용을 마음기록 카드에 반영했어요");
+    return true;
+  }
+
+  function openMindExtractBridge(ag) {
+    document.getElementById("mindExtTitle").textContent = `✨ 마음기록 추출 · ${ag.title.slice(0, 18)}`;
+    document.getElementById("mindExtPromptBox").value = buildMindExtractionPrompt(ag);
+    document.getElementById("mindExtInputBox").value = "";
+    openOverlay("modalMindExtract");
+  }
+
+  async function triggerMindExtraction(ag) {
+    if (!ag) return;
+    if (!state.apiKey) { openMindExtractBridge(ag); return; }
+    const apiMem = state.members.find(m => m.execMode === "api") || state.members[0];
+    const baseModel = getActiveModelId(apiMem);
+    showToast("✨ 상담 대화에서 마음기록을 정리하는 중…");
+    try {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + state.apiKey,
+          "Content-Type": "application/json",
+          "HTTP-Referer": location.href,
+          "X-Title": "Jeju AI Office"
+        },
+        body: JSON.stringify({
+          model: baseModel,
+          messages: [
+            { role: "system", content: "당신은 심리상담 기록 정리 비서입니다. 대화에서 상황·자동적 사고·감정·반복 생각 습관·대처·핵심 통찰을 뽑아 요청된 JSON 형식으로만 답하세요." },
+            { role: "user", content: buildMindExtractionPrompt(ag) }
+          ]
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
+      const content = data.choices?.[0]?.message?.content || "";
+      const meta = getModelMeta(baseModel);
+      const usd = ((data.usage?.prompt_tokens || 700) / 1e6) * meta.inP + ((data.usage?.completion_tokens || 350) / 1e6) * meta.outP;
+      state.spendKrw = (state.spendKrw || 0) + Math.max(1, Math.round(usd * KRW_RATE));
+      if (applyExtractedMindToAgenda(ag, content)) openMindLedger("card");
+      else { openMindExtractBridge(ag); document.getElementById("mindExtInputBox").value = content; }
+    } catch (err) {
+      showToast("자동 추출 실패 — 수동 브릿지로 전환합니다 (" + err.message + ")");
+      openMindExtractBridge(ag);
+    }
+  }
+
+  /* ---------- View 2: 전체 마음기록 목록 ---------- */
+  function getFilteredMindAgendas() {
+    const q = (ui.mindQuery || "").trim().toLowerCase();
+    return getCounselAgendas().filter(ag => {
+      const c = ensureCounsel(ag);
+      const sc = effectiveMoodScore(c);
+      if (ui.mindStageFilter === "heavy" && sc > 2) return false;
+      if (ui.mindStageFilter === "recovered" && !(c.moodAfter != null && c.moodAfter > c.moodBefore)) return false;
+      if (ui.mindCatFilter !== "전체" && c.category !== ui.mindCatFilter) return false;
+      if (ui.mindWhoFilter !== "전체" && c.counselor !== ui.mindWhoFilter) return false;
+      if (!q) return true;
+      const hay = [ag.title, c.category, c.moodLabel, c.situation, c.autoThought, c.coping, c.aiInsight, (c.patterns || []).join(" ")].join(" ").toLowerCase();
+      return hay.includes(q);
+    }).sort((a, b) => String(b.counsel.createdAt || b.updatedAt || "").localeCompare(String(a.counsel.createdAt || a.updatedAt || "")));
+  }
+
+  function renderMindLedgerView() {
+    const body = document.getElementById("mindModalBody");
+    const foot = document.getElementById("mindModalFoot");
+    const all = getCounselAgendas();
+    all.forEach(ensureCounsel);
+    const cntAll = all.length;
+    const cntHeavy = all.filter(a => effectiveMoodScore(a.counsel) <= 2).length;
+    const cntRecov = all.filter(a => a.counsel.moodAfter != null && a.counsel.moodAfter > a.counsel.moodBefore).length;
+
+    const catCounts = { "전체": all.length };
+    MIND_CATS.forEach(c => { catCounts[c] = all.filter(a => a.counsel.category === c).length; });
+    const filtered = getFilteredMindAgendas();
+
+    body.innerHTML = `
+      <div class="dec-stats">
+        <button type="button" class="dec-stat-btn ${ui.mindStageFilter === "all" ? "active" : ""}" data-mf-st="all">
+          <div class="n">${cntAll}</div>
+          <div class="l">전체 기록</div>
+        </button>
+        <button type="button" class="dec-stat-btn ${ui.mindStageFilter === "heavy" ? "active" : ""}" data-mf-st="heavy">
+          <div class="n amber">${cntHeavy}</div>
+          <div class="l">무거운 날 (1~2점)</div>
+        </button>
+        <button type="button" class="dec-stat-btn ${ui.mindStageFilter === "recovered" ? "active" : ""}" data-mf-st="recovered">
+          <div class="n blue">${cntRecov}</div>
+          <div class="l">회복된 날 (▲+)</div>
+        </button>
+      </div>
+
+      <div class="card-block" style="gap:9px;">
+        <input type="search" class="input" id="mindSearchInput" value="${esc(ui.mindQuery)}" placeholder="상황 · 생각 · 감정 · 습관 태그 검색" autocomplete="off" />
+        <div class="dec-cats" id="mindCatFilterBar">
+          ${["전체", ...MIND_CATS].map(c => `<button type="button" class="dec-cat-btn ${ui.mindCatFilter === c ? "active" : ""}" data-mf-cat="${c}">${c} <span class="cn">${catCounts[c] || 0}</span></button>`).join("")}
+        </div>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+          <div class="dec-chip-row">
+            <button type="button" class="dec-auto-chip ${ui.mindWhoFilter === "전체" ? "applied" : ""}" data-mf-who="전체">전체 상담가</button>
+            ${state.members.filter(m => all.some(a => a.counsel.counselor === m.id)).map(m => `<button type="button" class="dec-auto-chip ${ui.mindWhoFilter === m.id ? "applied" : ""}" data-mf-who="${m.id}">${esc(m.name)}</button>`).join("")}
+          </div>
+          <span style="font-size:11.5px;color:var(--ink-3);">표시 ${filtered.length}건</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${filtered.length ? filtered.map(ag => {
+          const c = ag.counsel;
+          const sc = effectiveMoodScore(c);
+          const dlt = c.moodAfter != null ? (c.moodAfter - c.moodBefore) : null;
+          return `
+            <button type="button" class="dec-rec-card ${ag.id === state.activeAgendaId ? "current" : ""}" data-open-mind-ag="${ag.id}">
+              <div class="dec-rec-top">
+                <span class="m-who">${esc(mindCounselorName(c.counselor))}</span>
+                <span class="d-badge d-cat-etc">${esc(c.category)}</span>
+                <span class="m-badge m-s${sc}">${esc(c.moodLabel || mindMoodLabelOf(sc))} ${sc}/5</span>
+                ${c.aiExcluded ? `<span class="m-badge" style="background:rgba(229,172,83,0.18);" title="외부 AI 전송 제외 — 이 기기·내 시트에만">🔒 AI 제외</span>` : ""}
+                ${dlt != null && dlt !== 0 ? `<span class="m-badge ${dlt > 0 ? "m-delta-up" : "m-delta-dn"}">${dlt > 0 ? "▲+" + dlt : "▼" + dlt}</span>` : ""}
+                <span class="dec-rec-date">${esc(c.createdAt || ag.updatedAt || "")}</span>
+              </div>
+              <div class="dec-rec-title">${esc(ag.title)}</div>
+              ${(c.autoThought || c.situation) ? `<div class="dec-rec-sub">${esc(c.autoThought || c.situation)}</div>` : ""}
+              <div class="dec-rec-foot">
+                ${(c.patterns || []).slice(0, 3).map(p => `<span class="m-pat-tag">${esc(p)}</span>`).join("")}
+                ${c.coping ? `<span class="dec-rec-pick">대처 · ${esc(c.coping.slice(0, 30))}</span>` : ""}
+              </div>
+            </button>`;
+        }).join("") : `<div class="card-block" style="text-align:center;padding:28px 16px;color:var(--ink-3);font-size:13px;">조건에 맞는 마음기록이 없습니다.</div>`}
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap" style="justify-content:space-between;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnMindNewSession">+ 새 상담 시작</button>
+        <div class="row-gap">
+          <button type="button" class="btn btn-outline btn-sm" id="btnMindImportJson">📥 마음기록 JSON 가져오기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnMindExportJson">📤 내보내기</button>
+        </div>
+      </div>`;
+
+    body.querySelectorAll("[data-mf-st]").forEach(b => { b.onclick = () => { ui.mindStageFilter = b.dataset.mfSt; renderMindLedgerView(); }; });
+    body.querySelectorAll("[data-mf-cat]").forEach(b => { b.onclick = () => { ui.mindCatFilter = b.dataset.mfCat; renderMindLedgerView(); }; });
+    body.querySelectorAll("[data-mf-who]").forEach(b => { b.onclick = () => { ui.mindWhoFilter = b.dataset.mfWho; renderMindLedgerView(); }; });
+    const srch = document.getElementById("mindSearchInput");
+    let stmr = null;
+    srch.addEventListener("input", () => {
+      clearTimeout(stmr);
+      stmr = setTimeout(() => {
+        ui.mindQuery = srch.value;
+        const pos = srch.selectionStart;
+        renderMindLedgerView();
+        const el = document.getElementById("mindSearchInput");
+        if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} }
+      }, 140);
+    });
+    body.querySelectorAll("[data-open-mind-ag]").forEach(b => {
+      b.onclick = () => {
+        state.activeAgendaId = b.dataset.openMindAg;
+        saveState(); renderAll();
+        ui.mindView = "card";
+        renderMindModal();
+      };
+    });
+    document.getElementById("btnMindNewSession").onclick = openNewCounselAgendaModal;
+    document.getElementById("btnMindImportJson").onclick = () => { const f = document.getElementById("inImportMindJson"); f.value = ""; f.click(); };
+    document.getElementById("btnMindExportJson").onclick = () => {
+      if (!all.length) { showToast("내보낼 마음기록이 없어요"); return; }
+      const records = all.map(ag => {
+        const c = ensureCounsel(ag);
+        return {
+          id: ag.id,
+          date: c.createdAt || ag.updatedAt || todayStr(),
+          createdAt: (c.createdAt || todayStr()) + "T00:00:00",
+          updatedAt: new Date().toISOString(),
+          category: c.category,
+          moodScore: effectiveMoodScore(c),
+          moodBefore: c.moodBefore,
+          moodAfter: c.moodAfter,
+          moodLabel: c.moodLabel,
+          title: ag.title,
+          situation: c.situation,
+          autoThought: c.autoThought,
+          coping: c.coping,
+          aiInsight: c.aiInsight,
+          userWords: c.userWords,
+          patterns: c.patterns,
+          source: c.counselor === "heeh" ? "heehi" : c.counselor
+        };
+      });
+      const payload = { app: "mind-log", version: 2, exportedAt: new Date().toISOString(), count: records.length, records };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = `mind-log-${todayStr()}.json`;
+      a.click();
+      showToast(`🕯️ 마음기록 ${records.length}건을 JSON으로 내보냈어요`);
+    };
+  }
+
+  /* ---------- View 3: 마음 통계 · 감정 추이 · 상담가 합동 회의 ---------- */
+  function buildMindTrendSvg(list) {
+    const pts = list.slice(-14);
+    if (!pts.length) return "";
+    const CW = 340, CH = 156, L = 24, R = 12, T = 14, B = 24;
+    const iw = CW - L - R, ih = CH - T - B;
+    const ys = s => T + ((5 - s) / 4) * ih;
+    const n = pts.length;
+    const xs = n === 1 ? [L + iw / 2] : pts.map((_, i) => L + (iw * i) / (n - 1));
+    let grid = "";
+    for (let s = 1; s <= 5; s++) {
+      const y = ys(s).toFixed(1);
+      grid += `<line class="csl-chart-grid" x1="${L}" y1="${y}" x2="${CW - R}" y2="${y}"/>`;
+      grid += `<text class="csl-chart-ylbl" x="${L - 6}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end">${s}</text>`;
+    }
+    const lineAfter = pts.map((a, i) => `${i ? "L" : "M"}${xs[i].toFixed(1)},${ys(effectiveMoodScore(a.counsel)).toFixed(1)}`).join(" ");
+    const hasPaired = pts.some(a => a.counsel.moodAfter != null && a.counsel.moodAfter !== a.counsel.moodBefore);
+    const lineBefore = hasPaired
+      ? pts.map((a, i) => `${i ? "L" : "M"}${xs[i].toFixed(1)},${ys(a.counsel.moodBefore).toFixed(1)}`).join(" ")
+      : "";
+    const dots = pts.map((a, i) => {
+      const sc = effectiveMoodScore(a.counsel);
+      return `<circle class="csl-chart-dot" cx="${xs[i].toFixed(1)}" cy="${ys(sc).toFixed(1)}" r="4" fill="${mindMoodColorOf(sc)}"><title>${esc(a.counsel.createdAt)} · ${sc}/5</title></circle>`;
+    }).join("");
+    const idxs = n === 1 ? [0] : Array.from(new Set([0, Math.floor((n - 1) / 2), n - 1]));
+    const lbls = idxs.map(i => {
+      const dt = (pts[i].counsel.createdAt || "").slice(5).replace("-", "/");
+      return `<text class="csl-chart-lbl" x="${xs[i].toFixed(1)}" y="${CH - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(dt)}</text>`;
+    }).join("");
+    return `
+      <svg class="csl-chart-svg" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="감정 온도 추이">
+        ${grid}
+        ${lineBefore && n > 1 ? `<path class="csl-chart-line-before" d="${lineBefore}"/>` : ""}
+        ${n > 1 ? `<path class="csl-chart-line" d="${lineAfter}"/>` : ""}
+        ${dots}
+        ${lbls}
+      </svg>`;
+  }
+
+  function buildMindStatsSummaryText(st) {
+    const L = [];
+    L.push(`[내 마음기록 통계 요약] 전체 ${st.total}건 · 평균 감정 온도 ${st.avgMoodVal.toFixed(1)}/5`);
+    if (st.avgDelta != null) L.push(`- 상담 후 평균 감정 회복폭: ${st.avgDelta >= 0 ? "+" : ""}${st.avgDelta.toFixed(1)}점 (체크아웃 ${st.pairedCnt}건 중 ${st.improvedCnt}건 회복)`);
+    if (st.topEmotion) L.push(`- 가장 잦은 감정: ${st.topEmotion[0]} (${st.topEmotion[1]}회)`);
+    if (st.lowCat) L.push(`- 감정 온도가 가장 낮은 영역: ${st.lowCat.cat} (평균 ${st.lowCat.avg.toFixed(1)}/5, ${st.lowCat.count}건)`);
+    if (st.lowDay) L.push(`- 감정 온도가 가장 낮은 요일: ${st.lowDay.day}요일 (평균 ${st.lowDay.avg.toFixed(1)}/5)`);
+    if (st.topPats.length) L.push(`- 반복되는 생각 습관: ` + st.topPats.map(([k, v]) => `${k}(${v}회)`).join(", "));
+    if (st.copings.length) L.push(`- 효과 있었던 대처법: ` + st.copings.slice(0, 3).map(a => `"${a.counsel.coping.replace(/\s+/g, " ").slice(0, 70)}"`).join(" / "));
+    L.push("\n[최근 기록 요약]");
+    st.all.slice(-10).reverse().forEach((a, i) => {
+      const c = a.counsel;
+      L.push(`${i + 1}. (${c.createdAt} · ${c.category} · ${c.moodBefore}${c.moodAfter != null ? "→" + c.moodAfter : ""}/5 ${c.moodLabel}) ${a.title}`);
+      if (c.autoThought) L.push(`   스친 생각: ${c.autoThought.replace(/\s+/g, " ").slice(0, 140)}`);
+      if (c.coping) L.push(`   대처: ${c.coping.replace(/\s+/g, " ").slice(0, 120)}`);
+    });
+    return L.join("\n");
+  }
+
+  function renderMindStatsView() {
+    const body = document.getElementById("mindModalBody");
+    const foot = document.getElementById("mindModalFoot");
+    const st = computeMindStats();
+
+    if (!st.total) {
+      foot.style.display = "none";
+      body.innerHTML = `
+        <div class="card-block" style="text-align:center;padding:30px 18px;gap:10px;">
+          <div style="font-size:32px;line-height:1;">🕯️</div>
+          <div class="card-title">아직 분석할 마음기록이 없어요</div>
+          <p class="card-desc">상담실 세션을 진행하거나 기존 마음기록.html JSON 백업을 가져오면, 감정 온도 추이·반복 생각 습관·상담 회복폭을 분석해 드립니다.</p>
+          <div class="row-gap" style="justify-content:center;margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnMStatNew">+ 첫 상담 시작</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnMStatImport">📥 마음기록 JSON 가져오기</button>
+          </div>
+        </div>`;
+      document.getElementById("btnMStatNew").onclick = openNewCounselAgendaModal;
+      document.getElementById("btnMStatImport").onclick = () => { const f = document.getElementById("inImportMindJson"); f.value = ""; f.click(); };
+      return;
+    }
+
+    const topPat = st.topPats[0] ? st.topPats[0][0] : "";
+    const rxText = topPat && MIND_ACTION_FOR[topPat]
+      ? MIND_ACTION_FOR[topPat]
+      : "기록마다 ‘그때 스친 생각’과 ‘상담 후 온도’를 남기면 나에게 진짜 효과가 있는 대처 패턴이 선명해집니다.";
+
+    body.innerHTML = `
+      <div class="stat-kpi-grid">
+        <div class="stat-kpi">
+          <div class="k-val gold">${st.avgMoodVal.toFixed(1)}<span style="font-size:12px;color:var(--ink-3);">/5</span></div>
+          <div class="k-lbl">평균 감정 온도</div>
+          <div class="k-sub">전체 ${st.total}건</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val green">${st.avgDelta != null ? (st.avgDelta >= 0 ? "+" : "") + st.avgDelta.toFixed(1) : "-"}</div>
+          <div class="k-lbl">평균 상담 회복폭</div>
+          <div class="k-sub">${st.pairedCnt ? `${st.improvedCnt}/${st.pairedCnt}건 회복` : "상담 후 온도 체크 시"}</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val blue">${st.topEmotion ? esc(st.topEmotion[0]) : "—"}</div>
+          <div class="k-lbl">가장 잦은 감정</div>
+          <div class="k-sub">${st.topEmotion ? st.topEmotion[1] + "회" : "키워드 기록 전"}</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val">${st.copings.length}건</div>
+          <div class="k-lbl">효과적 대처 자산</div>
+          <div class="k-sub">${st.lowDay ? `가장 힘든 날 · ${st.lowDay.day}` : "요일 집계 중"}</div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">📈 감정 온도 추이</span>
+          <span style="font-size:11px;color:var(--ink-3);">최근 ${Math.min(st.total, 14)}건 (점선: 상담 전 / 실선: 상담 후)</span>
+        </div>
+        ${buildMindTrendSvg(st.all)}
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🧠 반복되는 생각 습관 & 맞춤 처방</span>
+          <span style="font-size:11px;color:var(--ink-3);">${st.topPats.length ? "자주 나온 순" : "아직 없음"}</span>
+        </div>
+        ${st.topPats.length ? `
+          <div class="stat-bar-list">
+            ${st.topPats.map(([p, cnt]) => `
+              <button type="button" class="stat-bar-row clickable" data-ms-pat="${esc(p)}">
+                <div class="stat-bar-top">
+                  <span class="m-pat-tag">${esc(p)}</span>
+                  <span class="stat-bar-meta">${cnt}회</span>
+                </div>
+                <div class="stat-track"><div class="stat-fill" style="width:${Math.round((cnt / st.topPats[0][1]) * 100)}%"></div></div>
+              </button>`).join("")}
+          </div>` : `<p class="card-desc">기록 카드에서 생각 습관 태그를 선택하면 반복 패턴 순위가 보입니다.</p>`}
+        <div class="stat-callout good"><b>💡 추천 연습${topPat ? ` (${esc(topPat)})` : ""}:</b> ${esc(rxText)}</div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🧭 영역별 감정 온도 · 요일 흐름</span>
+          <span style="font-size:11px;color:var(--ink-3);">${st.lowCat ? `가장 무거운 영역 · ${esc(st.lowCat.cat)}` : ""}</span>
+        </div>
+        <div class="stat-bar-list">
+          ${st.catStats.filter(c => c.count > 0).map(c => `
+            <button type="button" class="stat-bar-row clickable" data-ms-cat="${esc(c.cat)}">
+              <div class="stat-bar-top">
+                <span>${esc(c.cat)}</span>
+                <span class="stat-bar-meta">평균 ${c.avg.toFixed(1)}/5 · ${c.count}건</span>
+              </div>
+              <div class="stat-track"><div class="stat-fill" style="width:${Math.round((c.avg / 5) * 100)}%;background:${mindMoodColorOf(Math.round(c.avg))}"></div></div>
+            </button>`).join("")}
+        </div>
+        <div class="csl-week" style="padding-top:8px;border-top:1px solid var(--border);">
+          ${st.weekStats.map(w => `
+            <div class="csl-week-col">
+              <span class="csl-week-val">${w.count ? w.avg.toFixed(1) : ""}</span>
+              <span class="csl-week-track"><i style="height:${w.count ? Math.max(10, Math.round((w.avg / 5) * 100)) : 0}%;background:${w.count ? mindMoodColorOf(Math.round(w.avg)) : "transparent"}"></i></span>
+              <span class="csl-week-day">${w.day}</span>
+              <span class="csl-week-cnt">${w.count || ""}</span>
+            </div>`).join("")}
+        </div>
+      </div>
+
+      ${st.copings.length ? `
+        <div class="card-block">
+          <div class="row-between">
+            <span class="card-title">🌱 실제로 효과 있었던 나만의 대처법</span>
+            <span style="font-size:11px;color:var(--ink-3);">최근·고온도 순</span>
+          </div>
+          ${st.copings.map(a => `
+            <button type="button" class="csl-tip-card" data-ms-open="${a.id}">
+              <div class="row-between">
+                <span class="m-badge m-s${effectiveMoodScore(a.counsel)}">${esc(a.counsel.moodLabel || mindMoodLabelOf(effectiveMoodScore(a.counsel)))} ${effectiveMoodScore(a.counsel)}/5</span>
+                <span style="font-size:11px;color:var(--ink-3);">${esc(a.counsel.createdAt)}</span>
+              </div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">${esc(a.title)}</div>
+              <div style="font-size:12px;color:var(--ink-2);line-height:1.5;">${esc(a.counsel.coping.slice(0, 110))}</div>
+            </button>`).join("")}
+        </div>` : ""}
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🤝 상담가별 기록 & 회복 효과</span>
+        </div>
+        <div class="stat-bar-list">
+          ${st.whoStats.map(w => `
+            <div class="stat-bar-row">
+              <div class="stat-bar-top">
+                <span class="m-who">${esc(w.name)}</span>
+                <span class="stat-bar-meta">${w.count}건 · 평균 ${w.avg.toFixed(1)}/5${w.avgDelta != null ? ` · 회복 ${w.avgDelta >= 0 ? "+" : ""}${w.avgDelta.toFixed(1)}` : ""}</span>
+              </div>
+              <div class="stat-track"><div class="stat-fill" style="width:${Math.round((w.count / Math.max(1, st.whoStats[0].count)) * 100)}%"></div></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnMindJointMeeting">🤝 상담가 합동 회의 (케이스 컨퍼런스) 열기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnMindStatsCopy">📋 복사</button>
+      </div>`;
+
+    body.querySelectorAll("[data-ms-cat]").forEach(b => {
+      b.onclick = () => { ui.mindCatFilter = b.dataset.msCat; ui.mindStageFilter = "all"; ui.mindQuery = ""; ui.mindView = "ledger"; renderMindModal(); };
+    });
+    body.querySelectorAll("[data-ms-pat]").forEach(b => {
+      b.onclick = () => { ui.mindCatFilter = "전체"; ui.mindStageFilter = "all"; ui.mindQuery = b.dataset.msPat; ui.mindView = "ledger"; renderMindModal(); };
+    });
+    body.querySelectorAll("[data-ms-open]").forEach(b => {
+      b.onclick = () => { state.activeAgendaId = b.dataset.msOpen; saveState(); renderAll(); ui.mindView = "card"; renderMindModal(); };
+    });
+    document.getElementById("btnMindStatsCopy").onclick = () => copyText(buildMindStatsSummaryText(st));
+    document.getElementById("btnMindJointMeeting").onclick = () => {
+      /* 🔒 'AI 분석 제외' 기록은 합동회의(외부 LLM) 자료에서 빼고 통계를 다시 냅니다. */
+      const stSafe = computeMindStats(aiSafeCounselAgendas());
+      if (!stSafe.total) { showToast("합동회의에 넣을 수 있는 기록이 없어요 (모두 AI 제외)"); return; }
+      const skipped = st.total - stSafe.total;
+      const ctxTxt = buildMindStatsSummaryText(stSafe);
+      const directive = "누적된 마음기록 통계와 반복되는 생각 습관을 바탕으로 다학제 상담가 합동 회의를 진행해 주세요. 각자 맡은 상담 학파 관점에서 1) 지금 내 마음의 핵심 패턴 1가지, 2) 다음 2주간 부담 없이 실천할 공동 전략 1가지를 담백하게 제안해 주세요.";
+      const members = ["gemini", "claude", "gpt", "heeh"].filter(id => getMember(id));
+      const ag = {
+        id: uid("ag"),
+        title: `🤝 상담가 합동 회의 · 마음 패턴 종합 (${stSafe.total}건)`,
+        mode: "counsel",
+        options: [],
+        counsel: cleanCounselObj({
+          category: stSafe.lowCat ? stSafe.lowCat.cat : "나·감정",
+          counselor: "gemini",
+          phase: "action",
+          moodBefore: Math.max(1, Math.min(5, Math.round(stSafe.avgMoodVal) || 3)),
+          situation: ctxTxt,
+          patterns: stSafe.topPats.slice(0, 3).map(x => x[0]),
+          createdAt: todayStr()
+        }),
+        context: ctxTxt,
+        status: "active",
+        updatedAt: todayStr(),
+        attendees: members,
+        missions: {
+          gemini: "메타·이야기 & REBT 통합 — 반복 패턴과 핵심 신념 정리",
+          claude: "정서중심(EFT) — 지친 지점의 숨은 욕구와 자기돌봄 제안",
+          gpt: "해결중심(SFBT) — 다음 2주 초소형 실천 전략 1가지 설계",
+          heeh: "CBT — 가장 잦은 생각 습관의 현실 검증 질문 1개"
+        },
+        summary: "",
+        messages: []
+      };
+      state.agendas.unshift(ag);
+      state.activeAgendaId = ag.id;
+      ui.agTab = "active";
+      ui.targetId = "ALL";
+      saveState(); renderAll(); closeAll();
+      const inp = document.getElementById("cmdInput");
+      inp.value = directive;
+      inp.style.height = "auto";
+      inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+      inp.focus();
+      showToast("🤝 상담가 합동 회의를 열었어요 — ↑ 버튼으로 시작하세요!" + (skipped ? ` (AI 제외 ${skipped}건은 뺐어요)` : ""));
+    };
+  }
+
+  // Mind Ledger Event Wiring
+  document.getElementById("btnStageMind").addEventListener("click", () => openMindLedger());
+  document.getElementById("btnFoldMind").addEventListener("click", () => openMindLedger());
+  document.getElementById("counselStripMount").addEventListener("click", e => {
+    if (e.target.closest("#btnCslLedger")) { openMindLedger("card"); return; }
+    if (e.target.closest("#btnCslExtract")) { triggerMindExtraction(getAgenda()); return; }
+    if (e.target.closest("#btnCslLock")) { mindLockNow(); return; }
+    const pb = e.target.closest("[data-csl-phase]");
+    if (pb) {
+      const ag = getAgenda();
+      if (!ag || agMode(ag) !== "counsel") return;
+      const c = ensureCounsel(ag);
+      c.phase = pb.dataset.cslPhase;
+      saveState();
+      renderCounselStrip();
+      const pMeta = COUNSEL_PHASE_MAP[c.phase];
+      showToast(`🕯️ ${pMeta.label} 모드로 전환했어요`);
+    }
+  });
+  document.getElementById("mindViewTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-mind-view]");
+    if (!b) return;
+    ui.mindView = b.dataset.mindView;
+    renderMindModal();
+  });
+  document.getElementById("btnCopyMindExtPrompt").addEventListener("click", () => copyText(document.getElementById("mindExtPromptBox").value));
+  document.getElementById("btnMindExtBack").addEventListener("click", () => openMindLedger("card"));
+  document.getElementById("btnMindExtApply").addEventListener("click", () => {
+    const ag = getAgenda();
+    if (!ag) return;
+    if (applyExtractedMindToAgenda(ag, document.getElementById("mindExtInputBox").value)) openMindLedger("card");
+  });
+  document.getElementById("inImportMindJson").addEventListener("change", e => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const items = parseMindImportText(r.result);
+      if (!items.length) { showToast("가져올 마음기록이 없습니다"); return; }
+      let added = 0, updated = 0;
+      items.forEach(it => {
+        const id = it.id || uid("ag-mind");
+        const c = cleanCounselObj(it.counsel);
+        const att = getMember(c.counselor) ? [c.counselor] : [state.members[0]?.id || "gemini"];
+        const ex = state.agendas.find(a => a.id === id);
+        if (ex) {
+          ex.title = it.title || ex.title;
+          ex.mode = "counsel";
+          ex.counsel = c;
+          ex.context = c.situation || ex.context;
+          ex.updatedAt = c.createdAt || todayStr();
+          updated++;
+        } else {
+          state.agendas.unshift({
+            id,
+            title: it.title || "마음기록",
+            mode: "counsel",
+            options: [],
+            counsel: c,
+            context: c.situation || "",
+            status: "archived",
+            updatedAt: c.createdAt || todayStr(),
+            attendees: att,
+            missions: {},
+            summary: c.aiInsight ? c.aiInsight.slice(0, 120) : "",
+            messages: c.aiInsight ? [{
+              id: uid("m"),
+              senderId: att[0],
+              senderName: mindCounselorName(c.counselor),
+              color: (getMember(att[0]) && getMember(att[0]).color) || "#8E7AB8",
+              mission: "가져온 상담 기록",
+              caption: "마음기록 JSON",
+              time: "기록",
+              content: c.aiInsight
+            }] : []
+          });
+          added++;
+        }
+      });
+      saveState(); renderAll();
+      ui.mindView = "ledger";
+      renderMindModal();
+      showToast(`🕯️ 마음기록 ${added}건 추가${updated ? ` · ${updated}건 갱신` : ""}`);
+    };
+    r.readAsText(f);
+  });
+
   /* ==========================================================================
      INIT
      ========================================================================== */
@@ -7998,15 +10540,58 @@
       return state.agendas.map(a => ({
         id: a.id, title: a.title, mode: agMode(a),
         stage: a.decision ? a.decision.stage : "",
-        category: a.decision ? a.decision.category : "",
+        category: a.decision ? a.decision.category : (a.counsel ? a.counsel.category : ""),
         optionCount: a.decision ? a.decision.options.length : 0,
         chosen: a.decision ? a.decision.chosenOption : "",
         tags: a.decision ? a.decision.tags : "",
+        counsel: a.counsel ? {
+          category: a.counsel.category, counselor: a.counsel.counselor,
+          moodScore: effectiveMoodScore(a.counsel), moodLabel: a.counsel.moodLabel,
+          patterns: (a.counsel.patterns || []).slice(), aiExcluded: a.counsel.aiExcluded === true,
+          aiCount: a.messages ? a.messages.length : 0
+        } : null,
         updatedAt: a.updatedAt
       }));
     },
+    /* 마음기록 시트 연동 상태(읽기 전용) */
+    mindSheet() {
+      return {
+        url: MS.url, status: MS.status, pulled: MS.pulled, busy: MS.busy,
+        metaKeys: Object.keys(MS.meta).length, deleted: MS.deleted.slice(),
+        lastPull: MS.lastPull, msg: MS.msg, err: MS.err, pushed: MS.pushed
+      };
+    },
+    /* 프라이버시 잠금 상태(읽기 전용 — PIN 해시 값 자체는 노출하지 않습니다) */
+    privacy() {
+      return {
+        pinOn: mindPinOn(), locked: mindLocked(),
+        stored: (() => { try { const o = JSON.parse(localStorage.getItem(PIN_LS) || "null"); return o && o.hash ? { hasHash: true, isSha256: /^[0-9a-f]{64}$/.test(o.hash), plain: /^\d{4}$/.test(String(o.hash)) } : null; } catch (e) { return null; } })(),
+        apiKey: !!state.apiKey,
+        sheetUrl: !!SY.url, mindSheetUrl: !!MS.url
+      };
+    },
+    /* 카드의 aiExcluded 가 실제 프롬프트에서 빠지는지 보기 위한 읽기 전용 훅 */
+    counselBrief(agId, memberId) {
+      const ag = state.agendas.find(a => a.id === agId) || getAgenda();
+      const m = getMember(memberId || "gemini") || state.members[0];
+      return ag && m ? modeBrief(ag, m) : "";
+    },
+    mindStatsForAi() {
+      const s = computeMindStats(aiSafeCounselAgendas());
+      return { total: s.total, avgMood: s.avgMoodVal, patterns: s.topPats.map(p => p[0]) };
+    },
     openSettings() { renderSettings(); openOverlay("modalSettings"); },
-    openLedger(v) { openDecisionLedger(v || "ledger"); }
+    openLedger(v) { openDecisionLedger(v || "ledger"); },
+    openMind(v) { openMindLedger(v); },
+    lockNow() { mindLockNow(); },
+    unlock(pin) { return mindTryUnlock(pin); },
+    setPin(pin) {
+      const a = document.getElementById("inPin1"), b = document.getElementById("inPin2");
+      if (a) a.value = pin;
+      if (b) b.value = pin;
+      mindPinSetFromInputs();
+    },
+    sampleAgendaIds() { return SAMPLE_AGENDAS.map(a => a.id); }
   };
 })();
 </script>
