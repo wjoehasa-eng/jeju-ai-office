@@ -1,0 +1,62 @@
+{
+  "commit": {
+    "ok": true,
+    "extra": "d23d163f2dc78527f18e80c5ef0ff23dd7bdcfb9 (main) — 내 호칭(발화자 이름) 수정·저장 추가"
+  },
+  "pages.build_status": {
+    "ok": true,
+    "extra": "built (commit d23d163f2dc78527f18e80c5ef0ff23dd7bdcfb9)"
+  },
+  "live.http_200": {
+    "ok": true,
+    "extra": "https://wjoehasa-eng.github.io/jeju-ai-office/ → 200, sw.js → 200"
+  },
+  "live.sw_cache_version": {
+    "ok": true,
+    "extra": "jeju-ai-office-v11"
+  },
+  "settings.my_name_card_is_first": {
+    "ok": true,
+    "extra": "⚙️ 설정 맨 위 '🎙️ 내 호칭' 카드 (01-설정-내호칭-기본값.png)"
+  },
+  "settings.default_value": {
+    "ok": true,
+    "extra": "새 프로필 첫 실행 · 입력칸 '지휘자', 안내 '기본값 지휘자'"
+  },
+  "settings.save_custom_name": {
+    "ok": true,
+    "extra": "'회장님' 입력 → 저장 → 안내문 '지금 회의록에는 회장님(으)로 표시됩니다 · 기본값 지휘자' (02-호칭-저장-회장님.png)"
+  },
+  "reload.persistence": {
+    "ok": true,
+    "extra": "새 문서 로드 후 설정을 다시 열어도 '회장님' 유지 (03-새로고침-후-유지.png)"
+  },
+  "log.director_message_name": {
+    "ok": true,
+    "extra": "지시 전송 → 내 발화 이름 '회장님' + mission '참석자 전원 · 의견' + ✎(내 호칭 수정) 버튼 (04-회의록-발화자-이름-반영.png)"
+  },
+  "log.pen_opens_settings_focused": {
+    "ok": true,
+    "extra": "✎ 클릭 → 설정 모달 열림, '내 호칭' 칸 active·값 '회장님' (빠른 수정 진입)"
+  },
+  "prompt.recent_log_and_directive_header": {
+    "ok": true,
+    "extra": "수동 브릿지 프롬프트에 '[회장님] 호칭 확인용 테스트 지시…' / '# 회장님 지시 (의견)' 로 반영"
+  },
+  "empty_value_falls_back": {
+    "ok": true,
+    "extra": "칸을 비우고 저장 → '호칭은 비워 둘 수 없어 기본값 지휘자(으)로 저장했어요', 칸 '지휘자'로 복귀"
+  },
+  "past_messages_relabeled": {
+    "ok": true,
+    "extra": "호칭을 되돌리자 같은 과거 발화가 '회장님'→'지휘자'로 다시 표시(senderId=director 기준 동적 표시), .msg-item.director 스타일 유지"
+  },
+  "firebase_prefs_myName": {
+    "ok": true,
+    "extra": "코드 경로 확인 — fbPrefs() 에 myName 포함, fbApplyMeta 가 prefs.myName 을 정규화해 반영 (라이브 Firebase 미연결이라 실동기화는 미검증)"
+  },
+  "privacy_check": {
+    "ok": true,
+    "extra": "개인정보·키·시트 주소 추가 없음. 새 값은 호칭 문자열뿐이며 이 기기 localStorage(state.myName)+Firebase prefs 에만 저장"
+  }
+}
