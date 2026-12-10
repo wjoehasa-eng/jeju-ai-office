@@ -9,65 +9,76 @@
   },
   "basics": "ok",
   "space_meeting": {
-    "hash": 2928967229,
+    "hash": 575418652,
     "mean": 153,
     "sd": 43,
     "w": 846,
     "h": 475
   },
   "space_field": {
-    "hash": 1112633044,
+    "hash": 134747194,
     "mean": 150,
     "sd": 37,
     "w": 846,
     "h": 475
   },
   "space_trail": {
-    "hash": 1598336285,
+    "hash": 553873587,
     "mean": 152,
-    "sd": 38,
+    "sd": 39,
     "w": 846,
     "h": 475
   },
   "space_cafe": {
-    "hash": 251917308,
+    "hash": 1339024116,
     "mean": 140,
     "sd": 42,
     "w": 846,
     "h": 475
   },
   "space_counsel": {
-    "hash": 4142058690,
+    "hash": 1456929432,
     "mean": 135,
     "sd": 34,
+    "w": 846,
+    "h": 475
+  },
+  "space_decision": {
+    "hash": 2762873970,
+    "mean": 130,
+    "sd": 43,
     "w": 846,
     "h": 475
   },
   "spaces_render": "ok",
   "after_swipe": "meeting",
   "arrows_and_swipe": "ok",
-  "idle_moved": 5,
+  "idle_moved": 6,
   "idle_spaces": [
     "cafe",
+    "decision",
     "field",
-    "meeting",
     "trail"
   ],
   "idle_walk": "ok",
-  "idle_bubble": "커피 한 잔 ☕",
+  "idle_bubble": "최악의 경우를 따져봐요",
   "idle_bubbles": "ok",
   "gather": {
-    "space": "meeting",
+    "space": "decision",
     "seated": [
       "mobong",
       "gemini",
       "claude"
     ],
     "spaces": [
-      "meeting"
+      "decision"
     ]
   },
   "gather_on_send": "ok",
+  "ledger_card": 566,
+  "ledger_ledger": 227,
+  "ledger_stats": 687,
+  "decision_ledger": "ok",
   "model_options": 16,
   "gemini_model": "anthropic/claude-sonnet-4.6",
   "model_dropdown": "ok",
@@ -92,11 +103,12 @@
     356
   ],
   "mobile_tabs": [
-    70,
-    66,
-    70,
-    55,
-    70
+    58,
+    54,
+    58,
+    45,
+    58,
+    69
   ],
   "mobile_label": {
     "font": 11,

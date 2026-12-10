@@ -185,6 +185,10 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
     step("spaces_render", spaces_render)
 
     def arrows_and_swipe():
+        # v5부터는 열려 있는 안건의 공간에서 시작합니다(예시 안건=결정의 방).
+        # 여기서는 화살표·스와이프 순환만 보므로 회의실을 기준점으로 맞춥니다.
+        page.evaluate("() => window.__jeju.setSpace('meeting')")
+        page.wait_for_timeout(400)
         page.click("#btnSpacePrev")            # 회의실(첫)에서 이전 → 결정의 방(마지막)으로 순환
         page.wait_for_timeout(650)
         assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "decision"
@@ -254,9 +258,9 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         ag_actors = [a for a in s["actors"] if a["id"] in ("mobong", "gemini", "claude")]
         report["gather"] = {"space": s["spaceId"], "seated": [a["id"] for a in ag_actors if a["seated"]],
                             "spaces": sorted({a["space"] for a in ag_actors})}
-        assert s["spaceId"] == "meeting"
+        assert s["spaceId"] == "decision"   # 열려 있는 경우의 수 안건 공간으로 모입니다
         assert len([a for a in ag_actors if a["seated"]]) == 3, report["gather"]
-        assert all(a["space"] == "meeting" for a in ag_actors)
+        assert all(a["space"] == "decision" for a in ag_actors)
         page.screenshot(path=str(OUT / "04-gathered.png"))
 
     step("gather_on_send", gather_on_send)
@@ -335,7 +339,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         st = page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('jeju-ai-office/hanji-toss-v2')); const a = s.agendas.find(x => x.title === '주말 나들이 A vs B'); return { mode: a.mode, options: a.options, active: s.activeAgendaId === a.id }; }""")
         report["decision_agenda"] = st
         assert st["mode"] == "decision" and len(st["options"]) == 2 and st["active"]
-        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "meeting"
+        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "decision"
         # 수동 브릿지 프롬프트에 경우의 수 비교 지시 + 선택지가 들어가는지
         page.click("#btnOpenMembers")
         page.wait_for_timeout(300)
@@ -377,7 +381,8 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         report["counsel_space"] = st["spaceId"]
         assert st["spaceId"] == "counsel", st["spaceId"]
         seated = [a for a in st["actors"] if a["seated"]]
-        assert len(seated) == 6, len(seated)
+        # v6: 상담은 전담 상담가와 1:1로 시작합니다.
+        assert len(seated) == 1, len(seated)
         time.sleep(0.2)
         page.screenshot(path=str(OUT / "07-counsel.png"))
         # 상담 프롬프트(수동 브릿지)에 역할이 들어가는지
