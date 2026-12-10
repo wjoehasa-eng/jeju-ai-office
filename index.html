@@ -428,6 +428,18 @@
     flex: 0 0 10px;
   }
   .msg-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .msg-name-edit {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-3);
+    font-size: 11px;
+    line-height: 1.5;
+    transition: color 0.15s ease, opacity 0.15s ease;
+    opacity: 0.75;
+  }
+  .msg-name-edit:hover, .msg-name-edit:focus-visible { color: var(--gold); opacity: 1; }
+  @media (hover: none) { .msg-name-edit { opacity: 1; } }
   .msg-mission {
     font-size: 11.5px;
     color: var(--ink-3);
@@ -1819,6 +1831,24 @@
     <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body">
+    <!-- 내 호칭 (발화자 이름) -->
+    <section class="card-block" id="myNameSection">
+      <div class="row-between">
+        <span class="card-title">🎙️ 내 호칭</span>
+        <span class="fb-badge" id="myNameBadge">회의록 표시 이름</span>
+      </div>
+      <p class="card-desc">비서들이 지시를 받을 때와 회의록에 보이는 <b>내 이름</b>입니다. 마음에 드는 호칭으로 바꾸면 새 지시·회의록·AI 프롬프트에 바로 반영됩니다(빈 값은 기본값 <b>지휘자</b>로 저장).</p>
+      <div class="field">
+        <label for="inMyName">내 호칭 (최대 12자)</label>
+        <div class="row-gap">
+          <input type="text" class="input" id="inMyName" maxlength="12" autocomplete="off" spellcheck="false" placeholder="지휘자" style="flex:1;" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveMyName">저장</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnResetMyName">기본값</button>
+        </div>
+      </div>
+      <p class="card-desc" id="myNameHint" style="margin-top:2px;"></p>
+    </section>
+
     <!-- AI 화력 등급 -->
     <section class="card-block">
       <div class="card-title">🔥 AI 화력 등급</div>
@@ -2328,6 +2358,8 @@
      CONSTANTS, MODELS, COORDINATES
      ========================================================================== */
   const STORAGE_KEY = "jeju-ai-office/hanji-toss-v2";
+  const DEFAULT_MY_NAME = "지휘자";   // 내 호칭 기본값 — 설정에서 직접 바꿀 수 있습니다
+  const MY_NAME_MAX = 12;             // 내 호칭 최대 글자 수
   const KRW_RATE = 1400;
   const W = 1280, H = 720;
 
@@ -2658,6 +2690,7 @@
   };
   state.pickleQueue = Array.isArray(state.pickleQueue) ? state.pickleQueue : [];
   state.sheetUrl = String(state.sheetUrl || "");
+  state.myName = normMyName(state.myName);   // 내 호칭(발화자 이름) — 기본값 "지휘자"
 
   function loadState() {
     try {
@@ -2673,6 +2706,7 @@
       webSearch: false,
       timeMode: "auto",
       globalCtx: "",
+      myName: DEFAULT_MY_NAME,
       spendKrw: 0,
       sheetUrl: "",
       pickleQueue: [],
@@ -2688,6 +2722,17 @@
   }
   function saveLocalState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function uid(p) { return p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  /* 내 호칭: 빈 값은 기본값으로 되돌리고, 앞뒤·연속 공백을 정리해 최대 12자로 자릅니다. */
+  function normMyName(v) {
+    const s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+    return s ? s.slice(0, MY_NAME_MAX) : DEFAULT_MY_NAME;
+  }
+  function myName() { return normMyName(state.myName); }
+  /* 회의록 표시 이름: 내 발화(director)는 지금 설정된 호칭으로, 비서는 저장된 이름 그대로 */
+  function senderLabel(m) {
+    if (!m) return "";
+    return m.senderId === "director" ? myName() : String(m.senderName || "");
+  }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
   function getAgenda() { return state.agendas.find(a => a.id === state.activeAgendaId) || state.agendas[0] || null; }
   function getMember(id) { return state.members.find(m => m.id === id) || null; }
@@ -5447,6 +5492,7 @@
     const isCslAg = agMode(ag) === "counsel";
     stream.innerHTML = ag.messages.map(m => {
       const cls = m.senderId === "director" ? " director" : m.senderId === "system" ? " system" : "";
+      const mine = m.senderId === "director";
       const canApply = isDecAg && m.senderId !== "director" && hasExtractableDecisionJson(m.content);
       const canApplyMind = isCslAg && m.senderId !== "director" && hasExtractableMindJson(m.content);
       return `
@@ -5454,7 +5500,8 @@
           <div class="msg-top">
             <div class="msg-who">
               <span class="msg-dot" style="background:${m.color || "#E5AC53"}"></span>
-              <span class="msg-name">${esc(m.senderName)}</span>
+              <span class="msg-name">${esc(senderLabel(m))}</span>
+              ${mine ? `<button type="button" class="msg-name-edit" data-edit-myname="1" aria-label="내 호칭 수정" title="내 호칭 수정">✎</button>` : ""}
               ${m.mission ? `<span class="msg-mission">· ${esc(m.mission)}</span>` : ""}
             </div>
             <div class="msg-meta">
@@ -5646,6 +5693,9 @@
     }).join("");
 
     document.getElementById("inGlobalCtx").value = state.globalCtx || "";
+    const nameInput = document.getElementById("inMyName");
+    if (nameInput) nameInput.value = myName();
+    renderMyNameHint();
     const su = document.getElementById("inSheetUrl");
     if (su) su.value = state.sheetUrl || "";
     renderSheetBridge();
@@ -5653,6 +5703,38 @@
     syRenderSettings();
     msRenderSettings();
     mindRenderSettings();
+  }
+
+  /* ==========================================================================
+     내 호칭 (발화자 이름) — 회의록에 표시되는 내 이름
+     ========================================================================== */
+  function renderMyNameHint() {
+    const hint = document.getElementById("myNameHint");
+    if (!hint) return;
+    hint.innerHTML = `지금 회의록에는 <b>${esc(myName())}</b>(으)로 표시됩니다 · 기본값 ‘${esc(DEFAULT_MY_NAME)}’`;
+  }
+  function saveMyName(raw) {
+    const v = normMyName(raw);
+    const blank = !String(raw == null ? "" : raw).trim();
+    state.myName = v;
+    saveState();
+    const input = document.getElementById("inMyName");
+    if (input) input.value = v;
+    renderMyNameHint();
+    renderLog();
+    showToast(blank
+      ? `호칭은 비워 둘 수 없어 기본값 ‘${DEFAULT_MY_NAME}’(으)로 저장했어요`
+      : `내 호칭을 ‘${v}’(으)로 저장했어요 — 회의록과 새 지시에 이 이름으로 표시됩니다`);
+  }
+  function openMyNameEditor() {
+    renderSettings();
+    openOverlay("modalSettings");
+    const input = document.getElementById("inMyName");
+    const sec = document.getElementById("myNameSection");
+    setTimeout(() => {
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (input) { input.focus(); if (input.select) input.select(); }
+    }, 80);
   }
 
   function renderAll() {
@@ -5996,7 +6078,7 @@
 
   function buildPrompt(ag, m, directive, md) {
     const mis = (ag.missions && ag.missions[m.id]) || "";
-    const recent = (ag.messages || []).slice(-8).map(x => `[${x.senderName}] ${x.content}`).join("\n");
+    const recent = (ag.messages || []).slice(-8).map(x => `[${senderLabel(x)}] ${x.content}`).join("\n");
     return [
       `# 안건: ${ag.title}`,
       ag.context ? `배경: ${ag.context}` : "",
@@ -6005,7 +6087,7 @@
       mis ? `이번 안건 당신의 역할: ${mis}` : "",
       modeBrief(ag, m),
       recent ? `\n# 최근 회의록\n${recent}` : "",
-      `\n# 지휘자 지시 (${md.label})\n${directive}`
+      `\n# ${myName()} 지시 (${md.label})\n${directive}`
     ].filter(Boolean).join("\n");
   }
 
@@ -6131,7 +6213,7 @@
     const useSheet = manualTargets.length > 0 && sheetReady();
 
     ag.messages.push({
-      id: uid("m"), senderId: "director", senderName: "지휘자", color: "#E5AC53",
+      id: uid("m"), senderId: "director", senderName: myName(), color: "#E5AC53",
       mission: `${ui.targetId === "ALL" ? "참석자 전원" : targets[0].name} · ${md.label}`,
       caption: "", time: nowTime(), content: directive
     });
@@ -6266,6 +6348,7 @@
   });
 
   document.getElementById("logStream").addEventListener("click", e => {
+    if (e.target.closest("[data-edit-myname]")) { openMyNameEditor(); return; }
     const ap = e.target.closest("[data-apply-dec]");
     if (ap) {
       const ag = getAgenda();
@@ -6384,13 +6467,13 @@
     if (!ag) return;
     if (e.target.id === "btnCompress") {
       if (!ag.messages.length) { showToast("요약할 대화가 없어요"); return; }
-      ag.summary = ag.messages.slice(-6).map(m => `- ${m.senderName}: ${m.content.replace(/\n+/g, " ").slice(0, 68)}`).join("\n");
+      ag.summary = ag.messages.slice(-6).map(m => `- ${senderLabel(m)}: ${m.content.replace(/\n+/g, " ").slice(0, 68)}`).join("\n");
       saveState(); renderLog(); closeAll();
       showToast("중간 요약을 압축했어요");
       return;
     }
     if (e.target.id === "btnExportMd") {
-      const md = [`# ${ag.title}`, ag.context ? `\n> ${ag.context}\n` : "", ag.summary ? `## 요약 메모리\n${ag.summary}\n` : "", "## 회의록", ...ag.messages.map(m => `\n### ${m.senderName} (${m.time})\n${m.content}`)].join("\n");
+      const md = [`# ${ag.title}`, ag.context ? `\n> ${ag.context}\n` : "", ag.summary ? `## 요약 메모리\n${ag.summary}\n` : "", "## 회의록", ...ag.messages.map(m => `\n### ${senderLabel(m)} (${m.time})\n${m.content}`)].join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
       a.download = `${ag.title.replace(/[^\w가-힣-]+/g, "_")}.md`;
@@ -6748,6 +6831,13 @@
     showToast("기본 한지 배경으로 되돌렸어요");
   });
   document.getElementById("inGlobalCtx").addEventListener("input", e => { state.globalCtx = e.target.value; saveState(); });
+  document.getElementById("btnSaveMyName").addEventListener("click", () => saveMyName(document.getElementById("inMyName").value));
+  document.getElementById("btnResetMyName").addEventListener("click", () => saveMyName(DEFAULT_MY_NAME));
+  document.getElementById("inMyName").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    saveMyName(e.target.value);
+  });
   document.getElementById("btnSaveSheet").addEventListener("click", () => {
     const v = document.getElementById("inSheetUrl").value.trim();
     if (v && !/^https?:\/\//i.test(v)) { showToast("https://script.google.com/macros/s/…/exec 주소를 넣어 주세요"); return; }
@@ -6774,7 +6864,9 @@
         const p = JSON.parse(r.result);
         if (!Array.isArray(p.members) || !Array.isArray(p.agendas)) throw new Error();
         p.apiKey = state.apiKey;
-        state = p; saveState(); renderAll(); renderSettings();
+        state = p;
+        state.myName = normMyName(state.myName);
+        saveState(); renderAll(); renderSettings();
         showToast("백업 데이터를 복원했어요");
       } catch (err) { showToast("올바른 백업 파일이 아닙니다"); }
     };
@@ -7027,6 +7119,7 @@
       timeMode: state.timeMode || "auto",
       globalCtx: state.globalCtx || "",
       hideCounsel: !!state.hideCounsel,
+      myName: myName(),
       spendKrw: Number(state.spendKrw) || 0,
       sheetUrl: state.sheetUrl || "",
       activeAgendaId: state.activeAgendaId || ""
@@ -7256,7 +7349,7 @@
       if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
     }
     const p = data.prefs || {};
-    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "activeAgendaId", "sheetUrl"].forEach(k => {
+    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "myName", "activeAgendaId", "sheetUrl"].forEach(k => {
       if (p[k] === undefined) return;
       if (k === "activeAgendaId") {
         /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다. */
@@ -7267,7 +7360,7 @@
         } else if (id) FB.pendingActiveId = id;
         return;
       }
-      if (fbSig(state[k]) !== fbSig(p[k])) { state[k] = p[k]; changed = true; }
+      if (fbSig(state[k]) !== fbSig(p[k])) { state[k] = (k === "myName" ? normMyName(p[k]) : p[k]); changed = true; }
     });
     if (p.spendKrw !== undefined && Number(p.spendKrw) > (Number(state.spendKrw) || 0)) {
       state.spendKrw = Number(p.spendKrw); changed = true;
@@ -9290,7 +9383,7 @@
   /* ---------- 회의록 → 결정 카드 자동 추출 (API / 데모 / 수동 브릿지) ---------- */
   function buildExtractionPrompt(ag) {
     const d = ensureDecision(ag);
-    const msgs = (ag.messages || []).map(m => `[${m.senderName}] ${m.content}`).join("\n\n");
+    const msgs = (ag.messages || []).map(m => `[${senderLabel(m)}] ${m.content}`).join("\n\n");
     return [
       `아래는 안건 「${ag.title}」에 대한 비서실 회의록입니다.`,
       ag.context ? `배경: ${ag.context}` : "",
@@ -10402,7 +10495,7 @@
   /* ---------- 대화 → 마음기록 카드 자동 추출 ---------- */
   function buildMindExtractionPrompt(ag) {
     const c = ensureCounsel(ag);
-    const msgs = (ag.messages || []).map(m => `[${m.senderName}] ${m.content}`).join("\n\n");
+    const msgs = (ag.messages || []).map(m => `[${senderLabel(m)}] ${m.content}`).join("\n\n");
     return [
       `아래는 마음상담 세션 「${ag.title}」의 대화 기록입니다.`,
       c.situation ? `초기 배경: ${c.situation}` : "",
