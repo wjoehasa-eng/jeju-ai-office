@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>제주 AI 비서실</title>
-<meta name="description" content="회의실·운동장·산책로·카페·상담실 5개 공간을 누비는 한지 공예 비서들과 토스 스타일 안건 회의실이 결합된 제주 AI 비서실" />
+<meta name="description" content="회의실·운동장·산책로·카페·상담실·결정의 방 6개 공간을 누비는 한지 공예 비서들과 경우의 수 결정 장부가 결합된 제주 AI 비서실" />
 <meta name="theme-color" content="#0F141B" />
 <meta name="color-scheme" content="dark" />
 <meta property="og:title" content="제주 AI 비서실" />
-<meta property="og:description" content="회의실·운동장·산책로·카페·상담실을 누비며 안건을 논의하는 제주 AI 비서실." />
+<meta property="og:description" content="회의실·운동장·산책로·카페·상담실·결정의 방을 누비며 안건과 경우의 수를 논의하는 제주 AI 비서실." />
 <meta property="og:image" content="jeju-ai-office-team.jpg" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
@@ -1012,6 +1012,436 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ==========================================================================
+     6TH SPACE & DECISION LEDGER (경우의 수 장부 통합)
+     ========================================================================== */
+  @media (max-width: 480px) {
+    .space-tab { font-size: 10.5px; padding: 0 5px; gap: 2px; }
+    .space-tab .sp-em { font-size: 11.5px; }
+  }
+  .stage-ledger-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: rgba(15, 20, 27, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 172, 83, 0.55);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .stage-ledger-btn:hover {
+    background: rgba(23, 30, 40, 0.96);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .stage-ledger-btn .sl-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(229, 172, 83, 0.18);
+    color: #FFE4AC;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .stage-ledger-btn .sl-badge.due {
+    background: rgba(224, 108, 108, 0.25);
+    color: #FFB4B4;
+  }
+  .stage-divider { gap: 8px; }
+  .stage-divider-btn.gold { color: var(--gold); }
+  .stage-divider-btn.gold:hover { color: #FFE4AC; background: var(--gold-soft); }
+
+  /* Layer 1 Compact Decision Strip */
+  .dec-strip {
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid rgba(229, 172, 83, 0.34);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dec-strip-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .dec-strip-pick {
+    color: var(--ink);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dec-strip-acts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+
+  /* Decision Badges */
+  .d-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .d-cat-school { background: rgba(79, 152, 246, 0.16); color: #86BFFF; }
+  .d-cat-kid { background: rgba(105, 181, 140, 0.16); color: #8ADBB0; }
+  .d-cat-money { background: rgba(229, 172, 83, 0.18); color: #F5C978; }
+  .d-cat-life { background: rgba(154, 128, 224, 0.18); color: #C5B3FA; }
+  .d-cat-etc { background: var(--surface-2); color: var(--ink-2); }
+
+  .d-st { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+  .d-st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+  .d-st.st-thinking { color: var(--gold); }
+  .d-st.st-thinking::before { background: var(--gold); }
+  .d-st.st-decided { color: #7EB8FF; }
+  .d-st.st-decided::before { background: #4F98F6; }
+  .d-st.st-reviewed { color: var(--green); }
+  .d-st.st-reviewed::before { background: var(--green); }
+  .d-due-pill {
+    display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px;
+    border-radius: 6px; font-size: 10.5px; font-weight: 700;
+    background: rgba(224, 108, 108, 0.18); color: #F5A3A3;
+  }
+
+  /* Message Card Apply-to-Decision Button */
+  .msg-apply-dec {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(229, 172, 83, 0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    transition: background 0.15s ease;
+  }
+  .msg-apply-dec:hover { background: rgba(229, 172, 83, 0.25); }
+
+  /* Decision Ledger Modal (Wide) */
+  .modal.modal-wide { width: min(680px, calc(100vw - 22px)); max-height: 90vh; }
+  .dec-tabs-bar {
+    padding: 10px 20px 0;
+    background: var(--surface);
+  }
+  .dec-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .dec-stat-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    text-align: center;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .dec-stat-btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .dec-stat-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+  .dec-stat-btn .n { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+  .dec-stat-btn .n.blue { color: #7EB8FF; }
+  .dec-stat-btn .n.amber { color: var(--gold); }
+  .dec-stat-btn .l { margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+
+  .dec-cats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  @media (min-width: 520px) { .dec-cats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .dec-cat-btn {
+    height: 32px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .dec-cat-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+  .dec-cat-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+  .dec-cat-btn .cn { font-size: 11px; opacity: 0.78; }
+
+  .dec-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dec-chip {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .dec-chip:hover { color: var(--ink); border-color: var(--ink-3); }
+  .dec-chip.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+  .dec-opt-edit {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dec-opt-edit.is-chosen { border-color: #4F98F6; box-shadow: inset 0 0 0 1px rgba(79, 152, 246, 0.25); }
+  .dec-opt-head { display: flex; align-items: center; gap: 6px; }
+  .dec-opt-idx { font-size: 11.5px; font-weight: 800; color: var(--ink-3); min-width: 18px; }
+  .dec-opt-rec {
+    margin-left: auto;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .dec-opt-rec.on { background: var(--gold-soft); color: var(--gold); }
+  .dec-opt-del { width: 26px; height: 26px; border-radius: 7px; color: var(--ink-3); font-size: 13px; display: grid; place-items: center; }
+  .dec-opt-del:hover { background: rgba(224, 108, 108, 0.15); color: #F2A2A2; }
+  .dec-opt-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) { .dec-opt-2col { grid-template-columns: 1fr; } }
+
+  .dec-rec-card {
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .dec-rec-card:hover { border-color: var(--border-strong); background: #131922; }
+  .dec-rec-card.current { border-color: var(--gold); }
+  .dec-rec-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dec-rec-date { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+  .dec-rec-title { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .dec-rec-sub {
+    font-size: 12px; color: var(--ink-2); line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dec-rec-foot { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .dec-rec-pick {
+    background: var(--surface-2); color: var(--ink); padding: 2px 8px; border-radius: 6px;
+    font-weight: 600; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dec-code-ta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    min-height: 110px;
+  }
+
+  /* ==========================================================================
+     DECISION ANALYTICS, AUTO-CLASSIFY & TEMPLATES (v5)
+     ========================================================================== */
+  .dec-auto-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(229, 172, 83, 0.08);
+    border: 1px dashed rgba(229, 172, 83, 0.35);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .dec-auto-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .dec-auto-chip:hover { border-color: var(--gold); color: var(--gold); }
+  .dec-auto-chip.applied { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+  .dec-tpl-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  @media (min-width: 520px) { .dec-tpl-row { grid-template-columns: repeat(4, 1fr); } }
+  .dec-tpl-btn {
+    padding: 7px 8px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    text-align: center;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+  }
+  .dec-tpl-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+
+  /* Stats Dashboard */
+  .stat-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 520px) { .stat-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stat-kpi .k-val { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+  .stat-kpi .k-val.gold { color: var(--gold); }
+  .stat-kpi .k-val.green { color: var(--green); }
+  .stat-kpi .k-val.blue { color: #7EB8FF; }
+  .stat-kpi .k-lbl { font-size: 11px; font-weight: 700; color: var(--ink-2); }
+  .stat-kpi .k-sub { font-size: 10.5px; color: var(--ink-3); }
+
+  .stat-bar-list { display: flex; flex-direction: column; gap: 9px; }
+  .stat-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    text-align: left;
+    padding: 6px 8px;
+    border-radius: 9px;
+    transition: background 0.14s ease;
+  }
+  .stat-bar-row.clickable:hover { background: var(--surface-2); }
+  .stat-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stat-bar-meta { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .stat-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .stat-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gold);
+    transition: width 0.3s var(--spring);
+  }
+  .stat-fill.c-school { background: #4F98F6; }
+  .stat-fill.c-kid { background: #69B58C; }
+  .stat-fill.c-money { background: #E5AC53; }
+  .stat-fill.c-life { background: #9A80E0; }
+  .stat-fill.c-etc { background: #7D8B9E; }
+  .stat-fill.c-good { background: var(--green); }
+  .stat-fill.c-warn { background: var(--danger); }
+
+  .stat-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .stat-quad {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stat-quad.q-skill { border-color: rgba(105, 181, 140, 0.45); background: rgba(105, 181, 140, 0.08); }
+  .stat-quad.q-unlucky { border-color: rgba(79, 152, 246, 0.45); background: rgba(79, 152, 246, 0.08); }
+  .stat-quad.q-lucky { border-color: rgba(229, 172, 83, 0.45); background: rgba(229, 172, 83, 0.08); }
+  .stat-quad.q-lesson { border-color: rgba(224, 108, 108, 0.45); background: rgba(224, 108, 108, 0.08); }
+  .stat-quad .q-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
+  .stat-quad .q-cnt { font-size: 16px; font-weight: 800; }
+  .stat-quad .q-desc { font-size: 11px; color: var(--ink-2); line-height: 1.4; }
+
+  .stat-callout {
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: rgba(229, 172, 83, 0.1);
+    border: 1px solid rgba(229, 172, 83, 0.3);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .stat-callout.good {
+    background: rgba(105, 181, 140, 0.1);
+    border-color: rgba(105, 181, 140, 0.35);
+  }
+  .stat-callout.warn {
+    background: rgba(224, 108, 108, 0.1);
+    border-color: rgba(224, 108, 108, 0.35);
+  }
+  .stat-tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stat-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-tag-pill:hover { border-color: var(--gold); color: var(--gold); }
+  .stat-tag-pill .tc { font-size: 11px; color: var(--gold); }
+
+  .d-rate-good { background: rgba(105, 181, 140, 0.18); color: #8ADBB0; }
+  .d-rate-neutral { background: var(--surface-2); color: var(--ink-2); }
+  .d-rate-regret { background: rgba(224, 108, 108, 0.18); color: #F5A3A3; }
+
 </style>
 </head>
 <body>
@@ -1048,26 +1478,33 @@
      ======================================================================== -->
 <main class="main-wrap">
   <section class="stage-shell">
-    <div class="space-bar" id="spaceBar" role="tablist" aria-label="비서실 5개 공간">
+    <div class="space-bar" id="spaceBar" role="tablist" aria-label="비서실 6개 공간">
       <button type="button" class="space-tab active" data-space="meeting" role="tab" aria-selected="true"><span class="sp-em">🏛️</span>회의실</button>
       <button type="button" class="space-tab" data-space="field" role="tab" aria-selected="false"><span class="sp-em">⚽</span>운동장</button>
       <button type="button" class="space-tab" data-space="trail" role="tab" aria-selected="false"><span class="sp-em">🌊</span>산책로</button>
       <button type="button" class="space-tab" data-space="cafe" role="tab" aria-selected="false"><span class="sp-em">☕</span>카페</button>
       <button type="button" class="space-tab" data-space="counsel" role="tab" aria-selected="false"><span class="sp-em">🕯️</span>상담실</button>
+      <button type="button" class="space-tab" data-space="decision" role="tab" aria-selected="false"><span class="sp-em">⚖️</span>결정의 방</button>
     </div>
     <div class="stage-collapsible" id="stageCollapsible">
       <div class="stage-box" id="stageBox">
-        <canvas id="stageCanvas" width="1280" height="720" role="img" aria-label="제주 한지 공예 AI 비서실 — 회의실·운동장·산책로·카페·상담실 무대"></canvas>
+        <canvas id="stageCanvas" width="1280" height="720" role="img" aria-label="제주 한지 공예 AI 비서실 — 회의실·운동장·산책로·카페·상담실·결정의 방 무대"></canvas>
         <div class="stage-overlay" id="stageOverlay" aria-hidden="true"></div>
         <button type="button" class="stage-arrow prev" id="btnSpacePrev" aria-label="이전 공간">‹</button>
         <button type="button" class="stage-arrow next" id="btnSpaceNext" aria-label="다음 공간">›</button>
+        <button type="button" class="stage-ledger-btn" id="btnStageLedger" hidden aria-label="경우의 수 장부 열기">
+          <span>⚖️ 경우의 수 장부</span>
+          <span class="sl-badge" id="stageLedgerBadge" hidden></span>
+        </button>
       </div>
     </div>
     <div class="stage-divider">
       <button type="button" class="stage-divider-btn" id="btnToggleStage">▲ 무대 접기</button>
+      <button type="button" class="stage-divider-btn gold" id="btnFoldLedger" hidden>⚖️ 경우의 수 장부</button>
     </div>
   </section>
 
+  <div id="decisionStripMount"></div>
   <div id="summaryMount"></div>
   <section class="log-stream" id="logStream" aria-live="polite"></section>
 </main>
@@ -1158,7 +1595,8 @@
       <textarea class="textarea" id="bridgeReplyBox" placeholder="피클 또는 외부 앱에서 받은 답변을 여기에 붙여넣어 주세요"></textarea>
     </div>
     <div class="row-gap" style="justify-content:flex-end;">
-      <button type="button" class="btn btn-soft" data-close>취소</button>
+      <button type="button" class="btn btn-soft" id="btnSkipBridge" hidden>이 비서 건너뛰기</button>
+      <button type="button" class="btn btn-soft" data-close>닫기</button>
       <button type="button" class="btn btn-primary" id="btnSubmitBridge">회의록에 기록</button>
     </div>
   </div>
@@ -1233,7 +1671,7 @@
     <!-- 커스텀 배경 (선택) -->
     <section class="card-block">
       <div class="card-title">🖼️ 커스텀 배경 (선택)</div>
-      <p class="card-desc">회의실·운동장·산책로·카페·상담실 <b>5개 공간 배경은 앱이 한지 그림으로 직접 그립니다.</b> 따로 이미지를 만들 필요가 없습니다. 아래에 사진을 올리면 5개 공간 대신 그 사진이 무대 배경으로 쓰입니다.</p>
+      <p class="card-desc">회의실·운동장·산책로·카페·상담실·결정의 방 <b>6개 공간 배경은 앱이 한지 그림으로 직접 그립니다.</b> 따로 이미지를 만들 필요가 없습니다. 아래에 사진을 올리면 6개 공간 대신 그 사진이 무대 배경으로 쓰입니다.</p>
       <div class="segmented" id="timeSeg">
         <button type="button" class="seg-btn" data-time="auto">자동 KST</button>
         <button type="button" class="seg-btn" data-time="day">낮</button>
@@ -1241,7 +1679,7 @@
         <button type="button" class="seg-btn" data-time="night">밤</button>
       </div>
       <div class="bg-grid" id="bgGrid"></div>
-      <p class="card-desc">이미지는 브라우저 IndexedDB에 영구 저장되며, 같은 폴더에 <code>bg-day.png</code>, <code>bg-sunset.png</code>, <code>bg-night.png</code>를 두어도 자동 적용됩니다. 올린 사진이 없으면 5개 공간 그림이 그대로 나옵니다.</p>
+      <p class="card-desc">이미지는 브라우저 IndexedDB에 영구 저장되며, 같은 폴더에 <code>bg-day.png</code>, <code>bg-sunset.png</code>, <code>bg-night.png</code>를 두어도 자동 적용됩니다. 올린 사진이 없으면 6개 공간 그림이 그대로 나옵니다.</p>
     </section>
 
     <!-- 배경지식 & 백업 -->
@@ -1295,7 +1733,32 @@
       <p class="card-desc" id="newAgModeHint">🏛️ 회의실에서 비서들이 안건을 함께 논의합니다.</p>
     </div>
     <div class="field" id="newAgOptionsBox" hidden>
-      <label>비교할 선택지</label>
+      <div class="row-between">
+        <label>영역 (제목 입력 시 자동 분류)</label>
+        <span id="newAgAutoHint" style="font-size:11px;color:var(--gold);font-weight:700;"></span>
+      </div>
+      <div class="dec-chip-row" id="newAgCatChips">
+        <button type="button" class="dec-chip" data-new-cat="학교">학교</button>
+        <button type="button" class="dec-chip" data-new-cat="육아">육아</button>
+        <button type="button" class="dec-chip" data-new-cat="돈">돈</button>
+        <button type="button" class="dec-chip active" data-new-cat="생활">생활</button>
+        <button type="button" class="dec-chip" data-new-cat="기타">기타</button>
+      </div>
+      <label style="margin-top:4px;">고민 유형</label>
+      <div class="dec-chip-row" id="newAgTypeChips">
+        <button type="button" class="dec-chip active" data-new-dtype="choice">🔀 A vs B 갈림길</button>
+        <button type="button" class="dec-chip" data-new-dtype="gonogo">🚦 할까 말까</button>
+        <button type="button" class="dec-chip" data-new-dtype="timing">⏳ 타이밍</button>
+        <button type="button" class="dec-chip" data-new-dtype="alloc">⚖️ 배분·우선순위</button>
+      </div>
+      <label style="margin-top:4px;">⚡ 빠른 선택지 뼈대 채우기</label>
+      <div class="dec-tpl-row" id="newAgTplBar">
+        <button type="button" class="dec-tpl-btn" data-new-tpl="gonogo">🚦 한다 / 안 한다</button>
+        <button type="button" class="dec-tpl-btn" data-new-tpl="change">🔄 유지 / 변화 / 절충</button>
+        <button type="button" class="dec-tpl-btn" data-new-tpl="timing">⏳ 지금 / 보류 / 패스</button>
+        <button type="button" class="dec-tpl-btn" data-new-tpl="invest">💰 매수 / 관망 / 분할</button>
+      </div>
+      <label style="margin-top:4px;">비교할 선택지 (안건 생성 후 장부에서 장단점·조건을 더 채울 수 있어요)</label>
       <input type="text" class="input" id="inNewAgOptA" placeholder="선택지 A — 예: 애월 한담 코스" />
       <input type="text" class="input" id="inNewAgOptB" placeholder="선택지 B — 예: 한림 곽지 코스" />
       <input type="text" class="input" id="inNewAgOptC" placeholder="선택지 C (선택)" />
@@ -1322,6 +1785,51 @@
     </div>
   </div>
 </div>
+
+<!-- LAYER 2: DECISION LEDGER MODAL (현재 안건 카드 ↔ 전체 결정 장부) -->
+<div class="modal modal-wide" id="modalDecisionLedger" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">⚖️ 경우의 수 장부</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="dec-tabs-bar">
+    <div class="segmented" id="decViewTabs" role="tablist">
+      <button type="button" class="seg-btn active" data-dec-view="card" role="tab" aria-selected="true">⚖️ 현재 카드</button>
+      <button type="button" class="seg-btn" data-dec-view="ledger" role="tab" aria-selected="false">📚 전체 장부</button>
+      <button type="button" class="seg-btn" data-dec-view="stats" role="tab" aria-selected="false">📊 통계·인사이트</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="decModalBody"></div>
+  <div class="sheet-foot" id="decModalFoot" style="display:none;"></div>
+</div>
+
+<!-- LAYER 2: DECISION EXTRACT BRIDGE MODAL (회의록 → JSON 추출 / 빠른 가져오기) -->
+<div class="modal" id="modalDecExtract" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="decExtTitle">✨ 대화에서 경우의 수 추출</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="card-desc" id="decExtDesc">프롬프트를 복사해 피클 또는 외부 AI에게 보내고, 받은 JSON을 아래에 붙여넣으면 현재 결정 카드에 자동 반영됩니다.</p>
+    <div class="card-block" id="decExtPromptWrap">
+      <div class="row-between">
+        <span class="card-title">1. 추출용 프롬프트 복사</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopyDecExtPrompt">프롬프트 복사</button>
+      </div>
+      <textarea class="textarea dec-code-ta" id="decExtPromptBox" readonly></textarea>
+    </div>
+    <div class="field">
+      <label for="decExtJsonBox">2. AI가 정리해 준 JSON 붙여넣기 (```json 코드블록 포함 가능)</label>
+      <textarea class="textarea dec-code-ta" id="decExtJsonBox" placeholder='{"category":"생활","options":[{"name":"A안","pros":"...","cons":"...","condition":"...","recommended":true}],"reason":"","tags":""}'></textarea>
+    </div>
+    <div id="decExtPreview" class="card-desc"></div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" id="btnDecExtBack">장부로 돌아가기</button>
+      <button type="button" class="btn btn-primary" id="btnDecExtApply">현재 카드에 반영</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="inImportDecisionJson" accept="application/json,.json" hidden />
 
 <!-- MODAL: NEW MEMBER -->
 <div class="modal" id="modalNewMember" role="dialog" aria-modal="true" aria-hidden="true">
@@ -1415,13 +1923,85 @@
     { id: "opinion", label: "의견", prompt: "안건에 대한 핵심 의견을 간결하고 실용적으로 제시해 주세요." },
     { id: "research", label: "자료조사", prompt: "관련 사례, 핵심 근거, 챙겨야 할 포인트를 조사해 보고해 주세요." },
     { id: "critique", label: "비판검토", prompt: "현재 논의의 허점과 놓친 리스크를 날카롭게 점검해 주세요." },
+    { id: "blindspot", label: "빈틈찾기", prompt: "내가 빠뜨린 경우의 수, 숨은 전제 조건, 최악의 시나리오(Pre-mortem)를 짚어 주세요." },
     { id: "summary", label: "최종정리", prompt: "지금까지의 논의를 종합해 최종 결론과 실행 순서를 정리해 주세요." }
   ];
+
+  const DEC_CATS = ["학교", "육아", "돈", "생활", "기타"];
+  const DEC_CAT_KEY = { "학교": "school", "육아": "kid", "돈": "money", "생활": "life", "기타": "etc" };
+  const DEC_STAGES = [
+    { id: "thinking", label: "고민 중" },
+    { id: "decided", label: "결정 완료" },
+    { id: "reviewed", label: "결과 기록" }
+  ];
+  const DEC_STAGE_LABEL = { thinking: "고민 중", decided: "결정 완료", reviewed: "결과 기록" };
+  const DEC_TYPES = [
+    { id: "choice", emoji: "🔀", label: "A vs B 갈림길", short: "갈림길" },
+    { id: "gonogo", emoji: "🚦", label: "할까 말까", short: "Go/No-Go" },
+    { id: "timing", emoji: "⏳", label: "타이밍 결정", short: "타이밍" },
+    { id: "alloc", emoji: "⚖️", label: "배분·우선순위", short: "배분" }
+  ];
+  const DEC_TYPE_MAP = Object.fromEntries(DEC_TYPES.map(t => [t.id, t]));
+  const DEC_RATINGS = [
+    { id: "good", emoji: "👍", label: "잘한 선택" },
+    { id: "neutral", emoji: "😐", label: "보통" },
+    { id: "regret", emoji: "💭", label: "아쉬움" }
+  ];
+  const DEC_RATING_MAP = Object.fromEntries(DEC_RATINGS.map(r => [r.id, r]));
+  const DEC_AUTO_RULES = [
+    {
+      cat: "학교",
+      rx: /학교|학급|학년|담임|부장|업무분장|수업|학생|학부모|나이스|생기부|생활기록부|연수|회의|전학|출결|학폭|정보|교사|교육과정|동료|교감|교장/g,
+      tags: [
+        [/업무분장|부장|정보부장|학년부장|학폭/, "업무분장"],
+        [/수업|교육과정|프로젝트|평가/, "수업설계"],
+        [/학생|생활지도|상담|갈등|전학/, "학생지도"],
+        [/학부모|알림장|소통|민원/, "학부모소통"],
+        [/생기부|나이스|행정|공문/, "행정업무"]
+      ]
+    },
+    {
+      cat: "육아",
+      rx: /아이|아들|딸|첫째|둘째|육아|유치원|어린이집|초등|학원|수학|영어|독서|책|보드게임|나들이|캠핑|여행|가족|체스|방학|주말|놀이|소마셈|원리셈/g,
+      tags: [
+        [/수학|영어|독서|학원|공부|책|체스|학습/, "자녀교육"],
+        [/나들이|캠핑|여행|주말|방학|체험/, "가족나들이"],
+        [/훈육|습관|루틴|갈등|형제/, "육아습관"],
+        [/건강|병원|수면|식습관/, "아이건강"]
+      ]
+    },
+    {
+      cat: "돈",
+      rx: /주식|매수|매도|종목|투자|포트폴리오|배당|현금|예산|가계부|소비|구매|결제|구독|대출|적금|예금|세금|연금|부동산|이사비용|청약|중도금|가격|비교|할부|비용|돈/g,
+      tags: [
+        [/주식|매수|매도|종목|투자|배당|포트폴리오|ETF/, "투자판단"],
+        [/구매|소비|결제|구독|가격|중고|할부/, "지출결정"],
+        [/부동산|청약|이사|대출|중도금|전세|매매/, "자산·주거"],
+        [/가계부|예산|절약|저축|연금/, "가계관리"]
+      ]
+    },
+    {
+      cat: "생활",
+      rx: /이사|집|인테리어|가구|가전|차|자동차|정비|자전거|운동|러닝|등산|건강|수면|식단|요리|루틴|습관|시간|일정|기계|노트북|폰|시계|앱|도구|정리|휴식/g,
+      tags: [
+        [/운동|러닝|등산|자전거|건강|수면|체력/, "건강·운동"],
+        [/이사|인테리어|가구|가전|입주/, "주거·입주"],
+        [/루틴|습관|시간|일정|생산성|앱/, "루틴·효율"],
+        [/노트북|폰|시계|기계|장비|차|자동차/, "장비·기기"]
+      ]
+    }
+  ];
+  const DEC_TPL_PRESETS = {
+    gonogo: { type: "gonogo", opts: ["A안 — 실행한다 (Go)", "B안 — 하지 않는다 (No-Go)", "C안 — 작게 테스트해 본다"] },
+    change: { type: "choice", opts: ["A안 — 현재 상태 유지", "B안 — 과감하게 바꾼다", "C안 — 단계적 절충안"] },
+    timing: { type: "timing", opts: ["A안 — 지금 바로 실행", "B안 — 조건 충족 시까지 보류", "C안 — 아예 패스한다"] },
+    invest: { type: "alloc", opts: ["A안 — 계획 비중대로 진입", "B안 — 2~3회 분할 접근", "C안 — 현금 보유·관망"] }
+  };
 
   /* 안건 모드: 일반 회의 / 경우의 수 / 마음상담 */
   const AG_MODES = {
     meeting: { id: "meeting", emoji: "💼", label: "일반 회의", space: "meeting", short: "일반" },
-    decision: { id: "decision", emoji: "⚖️", label: "경우의 수", space: "meeting", short: "경우" },
+    decision: { id: "decision", emoji: "⚖️", label: "경우의 수", space: "decision", short: "경우" },
     counsel: { id: "counsel", emoji: "🕯️", label: "마음상담", space: "counsel", short: "상담" }
   };
   const COUNSEL_ROLES = {
@@ -1482,6 +2062,28 @@
       title: "이번 주말 가족 나들이 코스 결정",
       mode: "decision",
       options: ["애월 한담해안·새별오름 코스", "한림 곽지해수욕장·협재 코스"],
+      decision: {
+        category: "육아",
+        dilemmaType: "choice",
+        stage: "thinking",
+        createdAt: "2026-12-08",
+        decidedAt: "",
+        outcomeRating: "",
+        processQuality: "",
+        wouldRepeat: "",
+        options: [
+          { id: "opt-1", name: "애월 한담해안·새별오름 코스", pros: "이동 거리가 짧고 풍경이 뛰어남", cons: "주말 오전 11시 이후 주차 대기 길고 혼잡", condition: "오전 9시 30분 이전 도착 + 맑은 날씨", recommended: true },
+          { id: "opt-2", name: "한림 곽지해수욕장·협재 코스", pros: "주차가 여유롭고 아이들이 모래놀이하기 좋음", cons: "이동 시간이 다소 길어 반나절 일정이 빠듯함", condition: "점심 식사까지 한림 쪽으로 묶을 때", recommended: false }
+        ],
+        chosenOption: "",
+        confidence: 70,
+        reversible: true,
+        reason: "",
+        reviewDue: "",
+        outcome: "",
+        outcomeDate: "",
+        tags: "가족나들이, 제주서쪽, 우천대안"
+      },
       context: "아이들과 함께 무리 없는 동선으로 제주 서쪽 반나절 코스를 정합니다. 비가 올 경우 실내 대안도 필요합니다.",
       status: "active",
       updatedAt: "2026-12-09",
@@ -1538,6 +2140,13 @@
     modeId: "opinion",
     busy: false,
     bridgeMemberId: null,
+    bridgeQueue: [],
+    bridgeTotal: 0,
+    decView: "card",
+    decStageFilter: "all",
+    decCatFilter: "전체",
+    decQuery: "",
+    decQuickOpen: false,
     spaceId: "meeting",
     slide: null,
     sceneKey: "",
@@ -1590,6 +2199,318 @@
     if (h >= 17 && h < 20) return "sunset";
     return "night";
   }
+  function nowSec() { return animT > 0 ? animT : (performance.now() / 1000); }
+  function todayStr() { return new Date().toISOString().slice(0, 10); }
+  function addDaysStr(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function decTagsArr(v) {
+    const arr = Array.isArray(v) ? v : String(v == null ? "" : v).split(/[,，#\n]/);
+    const out = [], seen = {};
+    arr.forEach(t => {
+      const s = String(t || "").trim().replace(/^#+/, "");
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      out.push(s.slice(0, 40));
+    });
+    return out.slice(0, 20);
+  }
+  function decTagsStr(v) { return decTagsArr(v).join(", "); }
+  function decCatOf(v) {
+    const s = String(v || "").trim();
+    if (!s) return "기타";
+    for (const c of DEC_CATS) if (s.indexOf(c) >= 0) return c;
+    if (/학[교년급]|수업|업무|회의/.test(s)) return "학교";
+    if (/아이|육아|아들|아이들|가족/.test(s)) return "육아";
+    if (/돈|금액|예산|결제|구독|투자/.test(s)) return "돈";
+    if (/집|생활|일상|이사|물건/.test(s)) return "생활";
+    return "기타";
+  }
+  function decStageOf(v) {
+    const s = String(v || "").trim();
+    if (s === "thinking" || s === "decided" || s === "reviewed") return s;
+    if (/결과|회고|후기/.test(s)) return "reviewed";
+    if (/결정|완료|선택|정함/.test(s)) return "decided";
+    return "thinking";
+  }
+  function cleanDecisionObj(raw, fallbackOptions) {
+    const d = (raw && typeof raw === "object") ? raw : {};
+    let opts = Array.isArray(d.options) ? d.options : [];
+    if (!opts.length && Array.isArray(fallbackOptions) && fallbackOptions.length) {
+      opts = fallbackOptions.map((n, i) => ({ id: "opt-" + (i + 1), name: String(n || "").trim(), pros: "", cons: "", condition: "", recommended: false }));
+    }
+    const cleanOpts = opts.map((o, i) => {
+      if (typeof o === "string") return { id: "opt-" + (i + 1), name: o.trim().slice(0, 120), pros: "", cons: "", condition: "", recommended: false };
+      return {
+        id: String((o && o.id) || ("opt-" + (i + 1) + "-" + Math.random().toString(36).slice(2, 5))),
+        name: String((o && (o.name || o.option || o.선택지 || o.이름)) || "").trim().slice(0, 120),
+        pros: String((o && (o.pros || o.pro || o.장점)) || "").slice(0, 1000),
+        cons: String((o && (o.cons || o.con || o.단점)) || "").slice(0, 1000),
+        condition: String((o && (o.condition || o.조건 || o.전제)) || "").slice(0, 500),
+        recommended: !!(o && (o.recommended || o.추천))
+      };
+    }).filter(o => o.name || o.pros.trim() || o.cons.trim() || o.condition.trim()).slice(0, 20);
+    const confNum = Number(d.confidence);
+    const dtype = DEC_TYPE_MAP[d.dilemmaType] ? d.dilemmaType : "choice";
+    const rating = DEC_RATING_MAP[d.outcomeRating] ? d.outcomeRating : "";
+    const pq = (d.processQuality === "solid" || d.processQuality === "rushed") ? d.processQuality : "";
+    const wr = (d.wouldRepeat === "yes" || d.wouldRepeat === "no") ? d.wouldRepeat : "";
+    const stage = decStageOf(d.stage || d.status);
+    return {
+      category: DEC_CATS.includes(d.category) ? d.category : decCatOf(d.category),
+      dilemmaType: dtype,
+      stage,
+      createdAt: String(d.createdAt || "").trim().slice(0, 10),
+      decidedAt: String(d.decidedAt || "").trim().slice(0, 10),
+      options: cleanOpts,
+      chosenOption: String(d.chosenOption || "").trim().slice(0, 200),
+      confidence: Number.isFinite(confNum) && confNum >= 0 && confNum <= 100 ? Math.round(confNum) : 70,
+      reversible: d.reversible === false ? false : true,
+      reason: String(d.reason || "").slice(0, 4000),
+      reviewDue: String(d.reviewDue || "").trim().slice(0, 10),
+      outcome: String(d.outcome || "").slice(0, 4000),
+      outcomeDate: String(d.outcomeDate || "").trim().slice(0, 10),
+      outcomeRating: rating,
+      processQuality: pq,
+      wouldRepeat: wr,
+      tags: decTagsStr(d.tags)
+    };
+  }
+  function suggestDecisionMeta(title, context) {
+    const text = (String(title || "") + " " + String(context || "")).trim();
+    if (!text) return { category: "", dilemmaType: "", tags: [], score: 0 };
+    let bestCat = "", bestScore = 0;
+    const tagSet = new Set();
+    DEC_AUTO_RULES.forEach(rule => {
+      const matches = text.match(rule.rx);
+      const cnt = matches ? matches.length : 0;
+      if (cnt > bestScore) { bestScore = cnt; bestCat = rule.cat; }
+      rule.tags.forEach(([rx, label]) => { if (rx.test(text)) tagSet.add(label); });
+    });
+    let dtype = "";
+    if (/할까\s*말까|살까\s*말까|여부|할지\s*말지|참여|신청|도전|포기|거절/.test(text)) dtype = "gonogo";
+    else if (/언제|시기|타이밍|지금|나중|미룰|기다릴|먼저/.test(text)) dtype = "timing";
+    else if (/비중|배분|우선순위|분할|비율|시간표|예산\s*배분/.test(text)) dtype = "alloc";
+    else if (/vs|대|중\s*선택|코스|비교|고민|안\s*중/.test(text)) dtype = "choice";
+    return { category: bestCat, dilemmaType: dtype, tags: [...tagSet].slice(0, 5), score: bestScore };
+  }
+  function daysBetweenStr(a, b) {
+    const da = Date.parse(a || ""), db = Date.parse(b || "");
+    if (!Number.isFinite(da) || !Number.isFinite(db)) return null;
+    return Math.max(0, Math.round((db - da) / 86400000));
+  }
+  function computeDecisionStats() {
+    const all = getDecisionAgendas();
+    all.forEach(ag => {
+      const d = ensureDecision(ag);
+      if (!d.createdAt) d.createdAt = ag.updatedAt || todayStr();
+    });
+    const total = all.length;
+    const thinking = all.filter(a => a.decision.stage === "thinking");
+    const decided = all.filter(a => a.decision.stage === "decided");
+    const reviewed = all.filter(a => a.decision.stage === "reviewed");
+    const decidedOrMore = decided.length + reviewed.length;
+    const rated = all.filter(a => !!a.decision.outcomeRating);
+    const goodCnt = rated.filter(a => a.decision.outcomeRating === "good").length;
+    const neutralCnt = rated.filter(a => a.decision.outcomeRating === "neutral").length;
+    const regretCnt = rated.filter(a => a.decision.outcomeRating === "regret").length;
+    const winRate = rated.length ? Math.round((goodCnt / rated.length) * 100) : null;
+    const execRate = total ? Math.round((decidedOrMore / total) * 100) : 0;
+    const reviewRate = decidedOrMore ? Math.round((reviewed.length / decidedOrMore) * 100) : 0;
+
+    // Average days from createdAt to decidedAt
+    const speeds = all.map(a => {
+      const d = a.decision;
+      if (d.stage === "thinking") return null;
+      return daysBetweenStr(d.createdAt, d.decidedAt || d.outcomeDate || a.updatedAt);
+    }).filter(v => v !== null);
+    const avgDays = speeds.length ? (speeds.reduce((s, v) => s + v, 0) / speeds.length) : null;
+
+    // Category breakdown
+    const catStats = DEC_CATS.map(c => {
+      const list = all.filter(a => a.decision.category === c);
+      const rList = list.filter(a => !!a.decision.outcomeRating);
+      const rGood = rList.filter(a => a.decision.outcomeRating === "good").length;
+      const wait = list.filter(a => a.decision.stage === "decided").length;
+      return {
+        cat: c,
+        count: list.length,
+        pct: total ? Math.round((list.length / total) * 100) : 0,
+        waiting: wait,
+        ratedCount: rList.length,
+        winRate: rList.length ? Math.round((rGood / rList.length) * 100) : null
+      };
+    }).sort((a, b) => b.count - a.count);
+
+    // Dilemma type breakdown
+    const typeStats = DEC_TYPES.map(t => {
+      const cnt = all.filter(a => a.decision.dilemmaType === t.id).length;
+      return Object.assign({}, t, { count: cnt, pct: total ? Math.round((cnt / total) * 100) : 0 });
+    }).sort((a, b) => b.count - a.count);
+
+    // Top Tags
+    const tagMap = new Map();
+    all.forEach(a => {
+      decTagsArr(a.decision.tags).forEach(t => tagMap.set(t, (tagMap.get(t) || 0) + 1));
+    });
+    const topTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+    // Confidence Calibration buckets
+    const buckets = [
+      { id: "high", label: "높은 확신 (80~100%)", min: 80, max: 100, mid: 88 },
+      { id: "mid", label: "보통 확신 (60~79%)", min: 60, max: 79, mid: 70 },
+      { id: "low", label: "낮은 확신 (0~59%)", min: 0, max: 59, mid: 45 }
+    ].map(b => {
+      const list = all.filter(a => a.decision.confidence >= b.min && a.decision.confidence <= b.max);
+      const rList = list.filter(a => !!a.decision.outcomeRating);
+      const g = rList.filter(a => a.decision.outcomeRating === "good").length;
+      return Object.assign({}, b, {
+        total: list.length,
+        rated: rList.length,
+        winRate: rList.length ? Math.round((g / rList.length) * 100) : null
+      });
+    });
+
+    let calibNote = { tone: "", text: "결정 후 실제 결과 판정(👍/😐/💭)이 2건 이상 쌓이면, 내가 과신하는 편인지 지나치게 신중한 편인지 통계로 진단해 드립니다." };
+    const hi = buckets[0], lo = buckets[2];
+    if (rated.length >= 2) {
+      if (hi.rated >= 2 && hi.winRate !== null && hi.winRate <= 65) {
+        calibNote = { tone: "warn", text: `⚠️ 과신 주의 신호: 확신도 80% 이상으로 내린 결정의 만족률이 ${hi.winRate}%입니다. 자신감이 높을수록 '빈틈찾기' 모드로 숨은 전제를 한 번 더 검증해 보세요.` };
+      } else if (lo.rated >= 2 && lo.winRate !== null && lo.winRate >= 70) {
+        calibNote = { tone: "good", text: `💡 과도한 신중함 발견: 확신도 60% 미만으로 망설였던 결정의 만족률이 ${lo.winRate}%나 됩니다. 되돌릴 수 있는(양방향) 결정은 더 과감하고 빠르게 실행해도 좋습니다.` };
+      } else if (winRate !== null && winRate >= 75) {
+        calibNote = { tone: "good", text: `🎯 탄탄한 판단 보정: 현재 전체 선택 만족률이 ${winRate}%로 매우 안정적입니다. 지금의 전제 점검 루틴을 유지하세요.` };
+      } else {
+        calibNote = { tone: "", text: `📊 현재 복기 판정 ${rated.length}건 기준 만족률 ${winRate}%입니다. 과정 품질(논리 충분 vs 성급)을 함께 기록하면 운과 실력을 더 정교하게 분리할 수 있어요.` };
+      }
+    }
+
+    // 2x2 Process vs Outcome Matrix
+    const matrix = { skill: 0, unlucky: 0, lucky: 0, lesson: 0, total: 0 };
+    all.forEach(a => {
+      const d = a.decision;
+      if (!d.processQuality || !d.outcomeRating) return;
+      const goodOut = d.outcomeRating === "good";
+      const solid = d.processQuality === "solid";
+      if (solid && goodOut) matrix.skill++;
+      else if (solid && !goodOut) matrix.unlucky++;
+      else if (!solid && goodOut) matrix.lucky++;
+      else matrix.lesson++;
+      matrix.total++;
+    });
+
+    // Reversibility & Stale reversible decisions (thinking >= 5 days and reversible)
+    const revYes = all.filter(a => a.decision.reversible).length;
+    const revNo = total - revYes;
+    const today = todayStr();
+    const staleReversible = thinking.filter(a => {
+      if (!a.decision.reversible) return false;
+      const age = daysBetweenStr(a.decision.createdAt || a.updatedAt, today);
+      return age !== null && age >= 5;
+    });
+    const overdueReviews = decided.filter(a => isReviewOverdue(a.decision));
+
+    return {
+      total, thinking: thinking.length, decided: decided.length, reviewed: reviewed.length,
+      decidedOrMore, rated: rated.length, goodCnt, neutralCnt, regretCnt,
+      winRate, execRate, reviewRate, avgDays,
+      catStats, typeStats, topTags, buckets, calibNote, matrix,
+      revYes, revNo, staleReversible, overdueReviews
+    };
+  }
+  function ensureDecision(ag) {
+    if (!ag) return null;
+    if (!ag.decision || typeof ag.decision !== "object") {
+      ag.decision = cleanDecisionObj({}, ag.options);
+    } else {
+      ag.decision = cleanDecisionObj(ag.decision, ag.options);
+    }
+    ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
+    return ag.decision;
+  }
+  function isReviewOverdue(dec) {
+    return !!(dec && dec.stage === "decided" && dec.reviewDue && dec.reviewDue <= todayStr());
+  }
+  function getDecisionAgendas() {
+    return state.agendas.filter(a => agMode(a) === "decision");
+  }
+  function countPendingReviews() {
+    let waiting = 0, overdue = 0;
+    getDecisionAgendas().forEach(a => {
+      const d = ensureDecision(a);
+      if (d.stage === "decided") {
+        waiting++;
+        if (isReviewOverdue(d)) overdue++;
+      }
+    });
+    return { waiting, overdue };
+  }
+  function parseDecisionJsonText(text) {
+    let t = String(text || "").trim();
+    if (!t) return [];
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence && fence[1]) t = fence[1].trim();
+    else t = t.replace(/```[a-zA-Z]*/g, "").replace(/```/g, "").trim();
+    let obj = null;
+    try { obj = JSON.parse(t); } catch (e) {}
+    if (obj == null) {
+      const starts = [t.indexOf("{"), t.indexOf("[")].filter(i => i >= 0).sort((a, b) => a - b);
+      if (starts.length) {
+        const s = starts[0];
+        const end = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
+        if (end > s) { try { obj = JSON.parse(t.slice(s, end + 1)); } catch (e) {} }
+      }
+    }
+    if (obj == null) return [];
+    let list = obj;
+    if (!Array.isArray(list)) {
+      if (Array.isArray(obj.records)) list = obj.records;
+      else if (Array.isArray(obj.items)) list = obj.items;
+      else if (obj.record) list = [obj.record];
+      else list = [obj];
+    }
+    return list.map(raw => {
+      const it = (raw && typeof raw === "object") ? raw : {};
+      let opts = it.options || it.선택지 || it.cases || it["경우의 수"] || it.경우의수 || [];
+      if (typeof opts === "string") { try { opts = JSON.parse(opts); } catch (e) { opts = []; } }
+      if (!Array.isArray(opts)) opts = [];
+      const dec = cleanDecisionObj({
+        category: it.category || it.영역 || it.분야,
+        dilemmaType: it.dilemmaType || it.유형,
+        stage: it.stage || it.status || it.상태,
+        createdAt: (it.createdAt || it.created_at || "").slice(0, 10),
+        decidedAt: it.decidedAt || it.결정일,
+        outcomeRating: it.outcomeRating || it.판정,
+        processQuality: it.processQuality || it.과정품질,
+        wouldRepeat: it.wouldRepeat || it.재선택,
+        options: opts,
+        chosenOption: it.chosenOption || it.choice || it.선택 || it.최종선택 || it.결정,
+        confidence: it.confidence != null ? it.confidence : 70,
+        reversible: it.reversible !== false,
+        reason: it.reason || it.이유,
+        reviewDue: it.reviewDue || it.복기예정일,
+        outcome: it.outcome || it.result || it.결과 || it.회고,
+        outcomeDate: it.outcomeDate || it.결과일,
+        tags: it.tags || it.태그
+      });
+      return {
+        id: String(it.id || "").trim(),
+        title: String(it.title || it.제목 || it.question || it.질문 || "").trim(),
+        context: String(it.situation || it.상황 || it.context || it.background || it.배경 || "").trim(),
+        createdAt: String(it.createdAt || it.created_at || "").trim(),
+        decision: dec
+      };
+    }).filter(x => x.title || x.decision.options.length > 0 || x.decision.reason || x.decision.outcome);
+  }
+  function hasExtractableDecisionJson(text) {
+    if (!text || text.indexOf("{") < 0) return false;
+    if (!/("options"|'options'|"선택지"|"경우의 수")/.test(text)) return false;
+    const parsed = parseDecisionJsonText(text);
+    return parsed.length > 0 && parsed[0].decision.options.length > 0;
+  }
+
   function getActiveModelId(m) {
     if (state.tier === "custom") return (m.customModel || "google/gemini-3.8-flash").trim();
     const map = TIER_MAP[state.tier] || TIER_MAP.budget;
@@ -1780,12 +2701,31 @@
     { x: 640, y: 664, facing: "up" }, { x: 146, y: 636, facing: "right" }
   ];
 
+  const DECISION_SEATS = [
+    { x: 554, y: 444, facing: "down", behindTable: true },
+    { x: 726, y: 444, facing: "down", behindTable: true },
+    { x: 414, y: 512, facing: "right", behindTable: false },
+    { x: 866, y: 512, facing: "left", behindTable: false },
+    { x: 528, y: 602, facing: "up", behindTable: false },
+    { x: 752, y: 602, facing: "up", behindTable: false },
+    { x: 344, y: 468, facing: "right", behindTable: false },
+    { x: 936, y: 468, facing: "left", behindTable: false },
+    { x: 400, y: 636, facing: "up", behindTable: false },
+    { x: 880, y: 636, facing: "up", behindTable: false }
+  ];
+  const DECISION_SPOTS = [
+    { x: 204, y: 536, facing: "right" }, { x: 326, y: 622, facing: "right" },
+    { x: 956, y: 536, facing: "left" }, { x: 1094, y: 610, facing: "left" },
+    { x: 640, y: 660, facing: "up" }, { x: 162, y: 632, facing: "right" }
+  ];
+
   const SPACES = [
     { id: "meeting", name: "회의실", emoji: "🏛️", seats: SEATS, spots: LOUNGE_SPOTS },
     { id: "field", name: "운동장", emoji: "⚽", spots: FIELD_SPOTS },
     { id: "trail", name: "산책로", emoji: "🌊", spots: TRAIL_SPOTS },
     { id: "cafe", name: "카페", emoji: "☕", spots: CAFE_SPOTS },
-    { id: "counsel", name: "상담실", emoji: "🕯️", seats: COUNSEL_SEATS, spots: COUNSEL_SPOTS }
+    { id: "counsel", name: "상담실", emoji: "🕯️", seats: COUNSEL_SEATS, spots: COUNSEL_SPOTS },
+    { id: "decision", name: "결정의 방", emoji: "⚖️", seats: DECISION_SEATS, spots: DECISION_SPOTS }
   ];
   const SPACE_BY_ID = {};
   SPACES.forEach(s => { SPACE_BY_ID[s.id] = s; });
@@ -1811,6 +2751,7 @@
     if (spaceId === "trail") return paintTrail(g, slot);
     if (spaceId === "cafe") return paintCafe(g, slot);
     if (spaceId === "counsel") return paintCounsel(g, slot);
+    if (spaceId === "decision") return paintDecision(g, slot);
     return paintHanjiOffice(g, slot);
   }
 
@@ -2515,6 +3456,202 @@
 
     finishHanji(g);
   }
+
+  function paintDecision(g, slot) {
+    const P = spacePalette(slot);
+    // 1. 한지 서재 벽면 + 우드 웨인스코팅
+    const wall = g.createLinearGradient(0, 0, 0, 426);
+    wall.addColorStop(0, slot === "night" ? "#9C8E78" : (slot === "sunset" ? "#D5C1A8" : "#DFD5C1"));
+    wall.addColorStop(1, slot === "night" ? "#847660" : (slot === "sunset" ? "#C0AA90" : "#CEC1A8"));
+    g.fillStyle = wall; g.fillRect(0, 0, W, 428);
+
+    // 따뜻한 원목 바닥
+    const fl = g.createLinearGradient(0, 426, 0, H);
+    fl.addColorStop(0, slot === "night" ? "#77593C" : (slot === "sunset" ? "#98704D" : "#AB855B"));
+    fl.addColorStop(1, slot === "night" ? "#563E28" : (slot === "sunset" ? "#765336" : "#886441"));
+    g.fillStyle = fl; g.fillRect(0, 426, W, H - 426);
+    g.fillStyle = "rgba(28, 16, 6, 0.16)";
+    for (let y = 466; y < H; y += 44) g.fillRect(0, y, W, 1.5);
+    withPaperShadow(g, () => {
+      g.fillStyle = P.woodD; g.fillRect(0, 418, W, 14);
+      g.fillStyle = "rgba(255,255,255,0.09)"; g.fillRect(0, 419, W, 3);
+    }, 8, 3, 0.28);
+
+    // 2. 중앙 아치형 큰 창 — 창밖 '갈림길' 풍경 (한라산·바다·갈라지는 제주 길)
+    withPaperShadow(g, () => {
+      g.fillStyle = P.wood;
+      rr(g, 372, 46, 536, 306, 22); g.fill();
+    }, 14, 6, 0.35);
+
+    g.save();
+    rr(g, 388, 62, 504, 274, 14);
+    g.clip();
+    // 하늘
+    const sky = g.createLinearGradient(0, 62, 0, 220);
+    sky.addColorStop(0, P.sky1); sky.addColorStop(1, P.sky2);
+    g.fillStyle = sky; g.fillRect(388, 62, 504, 164);
+    if (slot === "night") {
+      g.fillStyle = "rgba(250,244,226,0.85)";
+      [[430, 96, 2.2], [510, 84, 1.5], [760, 92, 2.0], [834, 118, 1.6], [620, 80, 1.4]].forEach(([x, y, r]) => {
+        g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+      });
+    } else {
+      g.fillStyle = slot === "sunset" ? "rgba(255,224,192,0.72)" : "rgba(248,244,234,0.88)";
+      [[480, 112, 46, 14], [790, 102, 52, 16]].forEach(([cx, cy, rx, ry]) => {
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.283); g.fill();
+      });
+    }
+    // 해 / 달
+    withPaperShadow(g, () => {
+      g.fillStyle = P.orb;
+      g.beginPath(); g.arc(640, 118, slot === "night" ? 28 : 32, 0, 6.283); g.fill();
+    }, 14, 0, 0.25);
+    // 한라산 능선
+    withPaperShadow(g, () => {
+      g.fillStyle = P.hill;
+      g.beginPath();
+      g.moveTo(388, 228);
+      g.quadraticCurveTo(510, 178, 640, 198);
+      g.quadraticCurveTo(760, 214, 892, 186);
+      g.lineTo(892, 236); g.lineTo(388, 236);
+      g.closePath(); g.fill();
+    }, 8, -2, 0.22);
+    // 초원 들판
+    const mdw = g.createLinearGradient(0, 224, 0, 336);
+    mdw.addColorStop(0, P.grass1); mdw.addColorStop(1, P.grass2);
+    g.fillStyle = mdw; g.fillRect(388, 224, 504, 114);
+    // Y자 갈림길 (변곡점 상징)
+    withPaperShadow(g, () => {
+      g.fillStyle = P.path1;
+      g.beginPath();
+      g.moveTo(602, 338);
+      g.quadraticCurveTo(618, 294, 622, 276);
+      g.quadraticCurveTo(560, 250, 444, 232);
+      g.lineTo(486, 228);
+      g.quadraticCurveTo(590, 246, 640, 266);
+      g.quadraticCurveTo(690, 246, 794, 228);
+      g.lineTo(836, 232);
+      g.quadraticCurveTo(720, 250, 658, 276);
+      g.quadraticCurveTo(662, 294, 678, 338);
+      g.closePath(); g.fill();
+    }, 6, 2, 0.16);
+    // 갈림길 이정표
+    g.fillStyle = P.woodD; g.fillRect(637, 244, 6, 36);
+    g.fillStyle = "#E8D5B2";
+    g.beginPath(); g.moveTo(638, 248); g.lineTo(612, 248); g.lineTo(606, 253); g.lineTo(612, 258); g.lineTo(638, 258); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(642, 254); g.lineTo(668, 254); g.lineTo(674, 259); g.lineTo(668, 264); g.lineTo(642, 264); g.closePath(); g.fill();
+    // 창살
+    g.fillStyle = P.woodD;
+    g.fillRect(637, 62, 6, 274);
+    g.fillRect(388, 212, 504, 5);
+    g.restore();
+
+    withPaperShadow(g, () => {
+      g.fillStyle = P.woodD; rr(g, 360, 348, 560, 14, 4); g.fill();
+    }, 8, 4, 0.32);
+
+    // 3. 양쪽 원목 서가 (누적된 결정 장부 책장)
+    function bookshelf(bx) {
+      withPaperShadow(g, () => {
+        g.fillStyle = P.woodD; rr(g, bx, 108, 234, 314, 6); g.fill();
+        g.fillStyle = P.wood; rr(g, bx + 12, 120, 210, 290, 4); g.fill();
+        g.fillStyle = "#5B3E24";
+        [188, 258, 328, 398].forEach(y => g.fillRect(bx + 12, y, 210, 7));
+        const cols = ["#C88B4B", "#4F7A8C", "#A8574B", "#5E8668", "#7A6598", "#B99A58", "#8A5E4B"];
+        for (let s = 0; s < 4; s++) {
+          let x = bx + 20;
+          const shelfY = 188 + s * 70;
+          for (let i = 0; i < 10 && x < bx + 208; i++) {
+            const w = 12 + ((i * 7 + s * 11 + bx) % 9);
+            const h = 44 + ((i * 5 + s * 3) % 14);
+            g.fillStyle = cols[(i + s * 2 + (bx > 500 ? 3 : 0)) % cols.length];
+            rr(g, x, shelfY - h, w, h, 2); g.fill();
+            g.fillStyle = "rgba(255,244,218,0.22)";
+            g.fillRect(x + 2, shelfY - h + 8, w - 4, 2);
+            x += w + 4;
+          }
+        }
+      }, 12, 6, 0.34);
+    }
+    bookshelf(74);
+    bookshelf(972);
+
+    // 4. 서재 원형 깔개
+    withPaperShadow(g, () => {
+      g.fillStyle = slot === "night" ? "#3A4958" : "#5D7384";
+      g.beginPath(); g.ellipse(640, 540, 288, 94, 0, 0, 6.283); g.fill();
+      g.strokeStyle = "rgba(242, 214, 152, 0.32)"; g.lineWidth = 2.5;
+      g.beginPath(); g.ellipse(640, 538, 268, 82, 0, 0, 6.283); g.stroke();
+    }, 12, 6, 0.3);
+
+    // 5. 좌석 의자 (뒤쪽 2개는 테이블보다 먼저)
+    function decChair(cx, cy) {
+      withPaperShadow(g, () => {
+        g.fillStyle = P.wood; rr(g, cx - 32, cy - 28, 64, 50, 8); g.fill();
+        g.fillStyle = P.woodD; rr(g, cx - 28, cy + 12, 56, 13, 4); g.fill();
+      }, 8, 4, 0.28);
+    }
+    decChair(DECISION_SEATS[0].x, DECISION_SEATS[0].y);
+    decChair(DECISION_SEATS[1].x, DECISION_SEATS[1].y);
+
+    // 6. 중앙 결정 원탁 + 황금 천칭저울
+    withPaperShadow(g, () => {
+      g.fillStyle = P.woodD;
+      g.beginPath(); g.ellipse(640, 514, 174, 72, 0, 0, 6.283); g.fill();
+      g.fillStyle = slot === "night" ? "#8E6945" : "#A97E52";
+      g.beginPath(); g.ellipse(640, 500, 174, 70, 0, 0, 6.283); g.fill();
+      g.strokeStyle = "rgba(242, 214, 152, 0.22)"; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(640, 500, 154, 58, 0, 0, 6.283); g.stroke();
+    }, 16, 8, 0.4);
+
+    // 천칭저울 (황동 한지 공예 스타일)
+    withPaperShadow(g, () => {
+      const sx = 640, sy = 498;
+      // 받침대
+      g.fillStyle = "#B88635";
+      g.beginPath(); g.ellipse(sx, sy + 12, 26, 8, 0, 0, 6.283); g.fill();
+      g.fillStyle = "#DFAA4E";
+      g.fillRect(sx - 3.5, sy - 46, 7, 58);
+      g.beginPath(); g.arc(sx, sy - 48, 6.5, 0, 6.283); g.fill();
+      // 가로대
+      g.strokeStyle = "#E8BA62"; g.lineWidth = 4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(sx - 44, sy - 42); g.lineTo(sx + 44, sy - 42); g.stroke();
+      // 줄 & 접시
+      g.strokeStyle = "rgba(246, 224, 168, 0.85)"; g.lineWidth = 1.5;
+      [-42, 42].forEach(dx => {
+        g.beginPath(); g.moveTo(sx + dx, sy - 42); g.lineTo(sx + dx - 12, sy - 16); g.stroke();
+        g.beginPath(); g.moveTo(sx + dx, sy - 42); g.lineTo(sx + dx + 12, sy - 16); g.stroke();
+        g.fillStyle = "#E5B454";
+        g.beginPath(); g.ellipse(sx + dx, sy - 14, 15, 5, 0, 0, 6.283); g.fill();
+        g.fillStyle = "#B88635";
+        g.beginPath(); g.arc(sx + dx, sy - 14, 14, 0, Math.PI); g.fill();
+      });
+    }, 10, 4, 0.34);
+
+    // 탁상 노트 & 깃펜 소품
+    withPaperShadow(g, () => {
+      g.fillStyle = "#F5EFE0";
+      rr(g, 526, 494, 42, 28, 3); g.fill();
+      g.fillStyle = "rgba(120,96,60,0.45)";
+      g.fillRect(533, 502, 26, 2); g.fillRect(533, 509, 22, 2); g.fillRect(533, 516, 18, 2);
+      g.fillStyle = "#F5EFE0";
+      rr(g, 712, 496, 40, 26, 3); g.fill();
+    }, 6, 2, 0.25);
+
+    // 앞/옆 의자
+    decChair(DECISION_SEATS[2].x, DECISION_SEATS[2].y);
+    decChair(DECISION_SEATS[3].x, DECISION_SEATS[3].y);
+    decChair(DECISION_SEATS[4].x, DECISION_SEATS[4].y);
+    decChair(DECISION_SEATS[5].x, DECISION_SEATS[5].y);
+
+    // 7. 천장 따뜻한 서재 조명 빛
+    const glow = g.createRadialGradient(640, 420, 20, 640, 460, 420);
+    glow.addColorStop(0, `rgba(248, 212, 138, ${0.14 + P.glow * 0.42})`);
+    glow.addColorStop(1, "rgba(248, 212, 138, 0)");
+    g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+    finishHanji(g);
+  }
   /* ==========================================================================
      무대 캐릭터 엔진 — 1.7배 큰 비서 · 시그니처 소품 · 자율 산책 · 회의 집합
      ========================================================================== */
@@ -2526,7 +3663,8 @@
     field: ["공 차실 분?", "잔디 냄새 좋다", "한 바퀴 돌고 올게요", "여기 바람 시원해"],
     trail: ["산책 중~", "바람 좋다!", "유채꽃 폈네", "돌담길 최고"],
     cafe: ["커피 한 잔 ☕", "감귤 주스 🍊", "원두 향 좋다", "잠깐 쉬고 올게요"],
-    counsel: ["마음이 차분해져요", "차 한 잔 하세요", "천천히 이야기해요"]
+    counsel: ["마음이 차분해져요", "차 한 잔 하세요", "천천히 이야기해요"],
+    decision: ["전제 조건부터 보죠", "빠뜨린 선택지가 있을까?", "되돌릴 수 있는 결정인가요?", "최악의 경우를 따져봐요", "복기 기준을 남겨둬요"]
   };
 
   const SIGNATURE = {
@@ -3059,7 +4197,7 @@
   /* ---------- 자율 산책 · 통통 뛰기 · 말풍선 ---------- */
   function updateIdle(t, dt) {
     // 회의 집합 시간이 끝나면 다시 자율 산책 모드로
-    if (ui.meetingActive && animT > ui.meetingUntil) {
+    if (ui.meetingActive && t > ui.meetingUntil) {
       ui.meetingActive = false;
       layoutCast(false);
       renderSpaceTabs();
@@ -3094,7 +4232,7 @@
         if (t > a.nextBubble) {
           a.nextBubble = t + 8 + Math.random() * 9;
           if (a.space === ui.spaceId && !a.bubble && !a.thinking && visibleBubbles < 2 && Math.random() < 0.65) {
-            const mpool = BUBBLES.meeting;
+            const mpool = BUBBLES[a.space] || BUBBLES.meeting;
             a.bubble = { text: mpool[Math.floor(Math.random() * mpool.length)], until: t + 3.4 };
             visibleBubbles++;
           }
@@ -3185,6 +4323,29 @@
   }
 
   /* ---------- 공간 탭 · 화살표 · 좌우 스와이프 ---------- */
+  function renderStageLedgerBtn() {
+    const btn = document.getElementById("btnStageLedger");
+    const badge = document.getElementById("stageLedgerBadge");
+    const foldBtn = document.getElementById("btnFoldLedger");
+    const ag = getAgenda();
+    const inDec = ui.spaceId === "decision";
+    if (btn) btn.hidden = !inDec;
+    if (foldBtn) foldBtn.hidden = !(ui.stageCollapsed && (inDec || (ag && agMode(ag) === "decision")));
+    if (badge) {
+      const { waiting, overdue } = countPendingReviews();
+      if (overdue > 0) {
+        badge.hidden = false;
+        badge.className = "sl-badge due";
+        badge.textContent = `복기 ${overdue}`;
+      } else if (waiting > 0) {
+        badge.hidden = false;
+        badge.className = "sl-badge";
+        badge.textContent = `대기 ${waiting}`;
+      } else {
+        badge.hidden = true;
+      }
+    }
+  }
   function renderSpaceTabs() {
     const ag = getAgenda();
     const agSp = agSpaceIdOf(ag);
@@ -3194,6 +4355,7 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.classList.toggle("meeting-space", !!ag && ui.meetingActive && ag.status !== "archived" && agSp === b.dataset.space);
     });
+    renderStageLedgerBtn();
   }
   function agSpaceIdOf(ag) { return agendaSpace(ag); }
 
@@ -3219,7 +4381,7 @@
     ui.sceneKey = key;
     if (ag) {
       ui.meetingActive = true;
-      ui.meetingUntil = performance.now() + 90000;
+      ui.meetingUntil = nowSec() + 90;
     }
     layoutCast(!!o.animate, ag);
     renderSpaceTabs();
@@ -3233,7 +4395,7 @@
   function gatherForMeeting(ag) {
     if (!ag) return;
     ui.meetingActive = true;
-    ui.meetingUntil = performance.now() + 90000;
+    ui.meetingUntil = nowSec() + 90;
     ui.sceneKey = [ag.id, agMode(ag), (ag.attendees || []).join("|"), ag.status].join(":");
     layoutCast(true, ag);
     renderSpaceTabs();
@@ -3338,10 +4500,39 @@
     document.getElementById("hdrCount").textContent = `참석 ${att.length}명`;
   }
 
+  function renderDecisionStrip() {
+    const mount = document.getElementById("decisionStripMount");
+    if (!mount) return;
+    const ag = getAgenda();
+    if (!ag || agMode(ag) !== "decision") { mount.innerHTML = ""; return; }
+    const d = ensureDecision(ag);
+    const rec = d.options.find(o => o.recommended);
+    const pickTxt = d.chosenOption
+      ? `선택 · ${d.chosenOption}`
+      : (rec && rec.name ? `추천 · ${rec.name}` : `선택지 ${d.options.length}개`);
+    const dueHtml = isReviewOverdue(d)
+      ? `<span class="d-due-pill">⏰ 복기 시기 (${esc(d.reviewDue)})</span>`
+      : (d.reviewDue && d.stage === "decided" ? `<span style="font-size:11px;color:var(--ink-3);">복기 ${esc(d.reviewDue)}</span>` : "");
+    mount.innerHTML = `
+      <div class="dec-strip">
+        <div class="dec-strip-info">
+          <span class="d-badge d-cat-${DEC_CAT_KEY[d.category] || "etc"}">${esc(d.category)}</span>
+          <span class="d-st st-${d.stage}">${esc(DEC_STAGE_LABEL[d.stage] || "고민 중")}</span>
+          <span class="dec-strip-pick">${esc(pickTxt)}</span>
+          ${dueHtml}
+        </div>
+        <div class="dec-strip-acts">
+          <button type="button" class="btn btn-soft btn-sm" id="btnStripExtract">✨ 대화 추출</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnStripLedger">⚖️ 결정 카드</button>
+        </div>
+      </div>`;
+  }
+
   function renderLog() {
     const ag = getAgenda();
     const sumMount = document.getElementById("summaryMount");
     const stream = document.getElementById("logStream");
+    renderDecisionStrip();
     if (!ag) { sumMount.innerHTML = ""; stream.innerHTML = `<div class="empty-log">새 안건을 열어 회의를 시작해 보세요.</div>`; return; }
 
     sumMount.innerHTML = ag.summary
@@ -3356,8 +4547,10 @@
       return;
     }
 
+    const isDecAg = agMode(ag) === "decision";
     stream.innerHTML = ag.messages.map(m => {
       const cls = m.senderId === "director" ? " director" : m.senderId === "system" ? " system" : "";
+      const canApply = isDecAg && m.senderId !== "director" && hasExtractableDecisionJson(m.content);
       return `
         <article class="msg-item${cls}">
           <div class="msg-top">
@@ -3369,6 +4562,7 @@
             <div class="msg-meta">
               ${m.caption ? `<span>${esc(m.caption)}</span>` : ""}
               <span>${esc(m.time || "")}</span>
+              ${canApply ? `<button type="button" class="msg-apply-dec" data-apply-dec="${m.id}">⚖️ 카드에 반영</button>` : ""}
               <button type="button" class="msg-copy" data-copy-msg="${m.id}">복사</button>
             </div>
           </div>
@@ -3570,11 +4764,21 @@
   function modeBrief(ag, m) {
     const mode = agMode(ag);
     if (mode === "decision") {
-      const opts = (ag.options || []).filter(Boolean);
+      const d = ensureDecision(ag);
+      const optLines = (d.options || []).map((o, i) => {
+        const parts = [`- 선택지 ${String.fromCharCode(65 + i)}: ${o.name || "이름 없음"}${o.recommended ? " [추천]" : ""}`];
+        if (o.pros) parts.push(`  · 장점: ${o.pros.replace(/\n+/g, " / ")}`);
+        if (o.cons) parts.push(`  · 단점: ${o.cons.replace(/\n+/g, " / ")}`);
+        if (o.condition) parts.push(`  · 전제/조건: ${o.condition.replace(/\n+/g, " / ")}`);
+        return parts.join("\n");
+      }).join("\n");
       return [
-        "# 안건 유형: ⚖️ 경우의 수 비교",
-        opts.length ? "비교할 선택지:\n" + opts.map((o, i) => `- 선택지 ${String.fromCharCode(65 + i)}: ${o}`).join("\n") : "",
-        "각 선택지의 장점·단점·리스크·예상 결과를 나란히 비교하고, 마지막 줄에 '추천: 선택지 X — 이유' 형식으로 하나를 추천하세요."
+        `# 안건 유형: ⚖️ 경우의 수 비교 (${d.category} · ${DEC_STAGE_LABEL[d.stage] || "고민 중"})`,
+        `결정 특성: 확신도 ${d.confidence}% · ${d.reversible ? "되돌리기 쉬움(가역적)" : "되돌리기 어려움(비가역적)"}`,
+        optLines ? "현재 정리된 경우의 수:\n" + optLines : "",
+        d.chosenOption ? `최종 선택: ${d.chosenOption}${d.reason ? " (이유: " + d.reason.replace(/\n+/g, " / ") + ")" : ""}` : "",
+        d.outcome ? `실제 결과·회고: ${d.outcome.replace(/\n+/g, " / ")}` : "",
+        "각 선택지의 장점·단점·전제조건·리스크를 비교하고, 빠뜨린 선택지가 있다면 짚어 주세요. 마지막 줄에 '추천: 선택지 X — 이유' 형식으로 제시하세요."
       ].filter(Boolean).join("\n");
     }
     if (mode === "counsel") {
@@ -3668,16 +4872,26 @@
     return { content, caption: `${meta.label} · ${krw}원 (체험)`, krw };
   }
 
-  function openBridgeSheet(memberId, customPrompt) {
+  function openBridgeSheet(memberId, customPrompt, queueMeta) {
     const ag = getAgenda(), m = getMember(memberId);
     if (!ag || !m) return;
     ui.bridgeMemberId = memberId;
     const md = MODES.find(x => x.id === ui.modeId) || MODES[0];
     const dir = document.getElementById("cmdInput").value.trim() || md.prompt;
-    document.getElementById("bridgeTitle").textContent = `${m.name} · 수동 브릿지`;
+    const qStep = queueMeta ? ` (${queueMeta.index}/${queueMeta.total})` : "";
+    document.getElementById("bridgeTitle").textContent = `${m.name} · 수동 브릿지${qStep}`;
     document.getElementById("bridgePromptBox").value = customPrompt || buildPrompt(ag, m, dir, md);
     document.getElementById("bridgeReplyBox").value = "";
+    const skipBtn = document.getElementById("btnSkipBridge");
+    if (skipBtn) skipBtn.hidden = !(ui.bridgeQueue && ui.bridgeQueue.length > 0);
     openOverlay("modalBridge");
+  }
+  function openNextBridgeInQueue() {
+    if (!ui.bridgeQueue || !ui.bridgeQueue.length) { ui.bridgeTotal = 0; closeAll(); return; }
+    const next = ui.bridgeQueue.shift();
+    const total = ui.bridgeTotal || (ui.bridgeQueue.length + 1);
+    const index = total - ui.bridgeQueue.length;
+    openBridgeSheet(next.memberId, next.prompt, total > 1 ? { index, total } : null);
   }
 
   async function handleSend() {
@@ -3692,31 +4906,34 @@
     const targets = ui.targetId === "ALL" ? att : [getMember(ui.targetId)].filter(Boolean);
     if (!targets.length) { showToast("먼저 참석자를 소집해 주세요"); return; }
 
-    // 회의 시작: 흗어져 있던 참석자가 안건 공간(회의실/상담실)으로 모입니다
+    // 회의 시작: 흩어져 있던 참석자가 안건 공간(회의실/결정의 방/상담실)으로 모입니다
     gatherForMeeting(ag);
-
-    // If single manual-mode target selected, open clean Manual Bridge sheet directly
-    if (targets.length === 1 && targets[0].execMode === "manual") {
-      openBridgeSheet(targets[0].id, buildPrompt(ag, targets[0], directive, md));
-      return;
-    }
 
     ag.messages.push({
       id: uid("m"), senderId: "director", senderName: "지휘자", color: "#E5AC53",
       mission: `${ui.targetId === "ALL" ? "참석자 전원" : targets[0].name} · ${md.label}`,
       caption: "", time: nowTime(), content: directive
     });
-    ag.updatedAt = new Date().toISOString().slice(0, 10);
+    ag.updatedAt = todayStr();
     inp.value = ""; inp.style.height = "auto";
     saveState(); renderLog();
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 
+    // 수동 브릿지 대상자만 있는 경우 큐에 넣고 즉시 첫 비서 시트 오픈
+    const manualTargets = targets.filter(m => m.execMode === "manual");
+    const apiTargets = targets.filter(m => m.execMode !== "manual");
+
+    if (!apiTargets.length && manualTargets.length) {
+      ui.bridgeTotal = manualTargets.length;
+      ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
+      openNextBridgeInQueue();
+      return;
+    }
+
     ui.busy = true;
     document.getElementById("btnSend").disabled = true;
 
-    let firstManual = null;
-    for (const m of targets) {
-      if (m.execMode === "manual") { if (!firstManual) firstManual = m; continue; }
+    for (const m of apiTargets) {
       setActorStatus(m.id, { thinking: true, bubbleText: "생각 정리 중..." });
       try {
         const res = state.apiKey ? await callApi(m, ag, directive, md) : await runDemo(m, ag, directive, md);
@@ -3742,9 +4959,13 @@
     }
 
     ui.busy = false;
-    ui.meetingUntil = performance.now() + 90000;
+    ui.meetingUntil = nowSec() + 90;
     document.getElementById("btnSend").disabled = false;
-    if (firstManual) openBridgeSheet(firstManual.id, buildPrompt(ag, firstManual, directive, md));
+    if (manualTargets.length) {
+      ui.bridgeTotal = manualTargets.length;
+      ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
+      openNextBridgeInQueue();
+    }
   }
 
   /* ==========================================================================
@@ -3762,8 +4983,9 @@
     if (el) { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); }
   }
 
-  document.getElementById("scrim").addEventListener("click", closeAll);
-  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+  const cancelCloseAll = () => { ui.bridgeQueue = []; ui.bridgeTotal = 0; closeAll(); };
+  document.getElementById("scrim").addEventListener("click", cancelCloseAll);
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", cancelCloseAll));
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
   document.getElementById("btnOpenAgenda").addEventListener("click", () => {
@@ -3780,6 +5002,7 @@
     document.getElementById("stageCollapsible").classList.toggle("collapsed", ui.stageCollapsed);
     const toggleBtn = document.getElementById("btnToggleStage");
     toggleBtn.textContent = ui.stageCollapsed ? "▼ 무대 펼치기" : "▲ 무대 접기";
+    renderStageLedgerBtn();
     // 접기/펼치기 전환(0.4s) 후 버튼이 상단 고정 헤더에 가려지지 않도록 위치 보정
     const keepToggleVisible = () => {
       const hdr = document.querySelector(".top-header");
@@ -3796,6 +5019,13 @@
   });
 
   document.getElementById("logStream").addEventListener("click", e => {
+    const ap = e.target.closest("[data-apply-dec]");
+    if (ap) {
+      const ag = getAgenda();
+      const m = ag && ag.messages.find(x => x.id === ap.dataset.applyDec);
+      if (ag && m) applyExtractedJsonToAgenda(ag, m.content);
+      return;
+    }
     const b = e.target.closest("[data-copy-msg]");
     if (!b) return;
     const ag = getAgenda();
@@ -3850,10 +5080,15 @@
       mission: (ag.missions && ag.missions[m.id]) || "",
       caption: "수동 브릿지 · 0원", time: nowTime(), content: txt
     });
-    ag.updatedAt = new Date().toISOString().slice(0, 10);
-    saveState(); renderLog(); closeAll();
+    ag.updatedAt = todayStr();
+    saveState(); renderLog();
     setActorStatus(m.id, { speaking: true, bubbleText: txt.slice(0, 40) + "…", duration: 4.5 });
     showToast(`${m.name}의 답변을 기록했어요`);
+    if (ui.bridgeQueue && ui.bridgeQueue.length) openNextBridgeInQueue();
+    else { ui.bridgeTotal = 0; closeAll(); }
+  });
+  document.getElementById("btnSkipBridge").addEventListener("click", () => {
+    openNextBridgeInQueue();
   });
 
   // Agenda Drawer
@@ -3926,7 +5161,7 @@
     document.getElementById("newAgOptionsBox").hidden = newAgMode !== "decision";
     const hint = document.getElementById("newAgModeHint");
     if (hint) hint.textContent = newAgMode === "decision"
-      ? "🏛️ 회의실에서 선택지별 장단점·리스크를 비교하고 추천을 정리합니다."
+      ? "⚖️ 결정의 방으로 모여 선택지별 장단점·전제조건을 비교하고 장부에 기록합니다."
       : newAgMode === "counsel"
         ? "🕯️ 상담실로 이동해 비서들이 심리상담 역할로 함께 이야기합니다."
         : "🏛️ 회의실에서 비서들이 안건을 함께 논의합니다.";
@@ -3946,6 +5181,9 @@
     document.getElementById("inNewAgTitle").value = "";
     document.getElementById("inNewAgCtx").value = "";
     ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach(id => { document.getElementById(id).value = ""; });
+    newAgCatManual = false; newAgDtypeManual = false;
+    setNewAgCatUI("생활"); setNewAgDtypeUI("choice");
+    const ah = document.getElementById("newAgAutoHint"); if (ah) ah.textContent = "";
     setNewAgMode("meeting");
     document.getElementById("newAgMemGrid").innerHTML = state.members.map((m, i) => `
       <label class="chk-pill"><input type="checkbox" value="${m.id}" ${i < 3 ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
@@ -3961,6 +5199,58 @@
     });
     renderNewAgMissions();
   }));
+  let newAgCat = "생활";
+  let newAgCatManual = false;
+  let newAgDtype = "choice";
+  let newAgDtypeManual = false;
+  function setNewAgCatUI(c) {
+    newAgCat = c;
+    document.querySelectorAll("#newAgCatChips [data-new-cat]").forEach(x => x.classList.toggle("active", x.dataset.newCat === c));
+  }
+  function setNewAgDtypeUI(dt) {
+    newAgDtype = dt;
+    document.querySelectorAll("#newAgTypeChips [data-new-dtype]").forEach(x => x.classList.toggle("active", x.dataset.newDtype === dt));
+  }
+  function runNewAgAutoClassify() {
+    if (newAgMode !== "decision") return;
+    const s = suggestDecisionMeta(document.getElementById("inNewAgTitle").value, document.getElementById("inNewAgCtx").value);
+    const hint = document.getElementById("newAgAutoHint");
+    if (s.category && !newAgCatManual) {
+      setNewAgCatUI(s.category);
+      if (hint) hint.textContent = `✨ "${s.category}" 자동 감지`;
+    } else if (hint && !s.category) {
+      hint.textContent = "";
+    }
+    if (s.dilemmaType && !newAgDtypeManual) setNewAgDtypeUI(s.dilemmaType);
+  }
+  document.getElementById("inNewAgTitle").addEventListener("input", runNewAgAutoClassify);
+  document.getElementById("inNewAgCtx").addEventListener("input", runNewAgAutoClassify);
+  document.getElementById("newAgCatChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-cat]");
+    if (!b) return;
+    newAgCatManual = true;
+    setNewAgCatUI(b.dataset.newCat);
+    const hint = document.getElementById("newAgAutoHint");
+    if (hint) hint.textContent = "";
+  });
+  document.getElementById("newAgTypeChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-dtype]");
+    if (!b) return;
+    newAgDtypeManual = true;
+    setNewAgDtypeUI(b.dataset.newDtype);
+  });
+  document.getElementById("newAgTplBar").addEventListener("click", e => {
+    const b = e.target.closest("[data-new-tpl]");
+    if (!b) return;
+    const tpl = DEC_TPL_PRESETS[b.dataset.newTpl];
+    if (!tpl) return;
+    newAgDtypeManual = true;
+    setNewAgDtypeUI(tpl.type);
+    ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach((id, i) => {
+      document.getElementById(id).value = tpl.opts[i] || "";
+    });
+    showToast("⚡ 선택지 뼈대를 채웠어요");
+  });
   document.getElementById("btnCreateAgenda").addEventListener("click", () => {
     const title = document.getElementById("inNewAgTitle").value.trim();
     if (!title) { showToast("안건 제목을 입력해 주세요"); return; }
@@ -3970,16 +5260,24 @@
     const options = ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"]
       .map(id => document.getElementById(id).value.trim())
       .filter(Boolean);
-    if (newAgMode === "decision" && options.length < 2) {
-      showToast("비교할 선택지를 2개 이상 적어 주세요");
-      return;
-    }
+    const ctx = document.getElementById("inNewAgCtx").value.trim();
+    const today = todayStr();
     const ag = {
-      id: uid("ag"), title, context: document.getElementById("inNewAgCtx").value.trim(),
+      id: uid("ag"), title, context: ctx,
       mode: newAgMode, options: newAgMode === "decision" ? options : [],
-      status: "active", updatedAt: new Date().toISOString().slice(0, 10),
+      status: "active", updatedAt: today,
       attendees, missions, summary: "", messages: []
     };
+    if (newAgMode === "decision") {
+      const sug = suggestDecisionMeta(title, ctx);
+      ag.decision = cleanDecisionObj({
+        category: newAgCatManual ? newAgCat : (sug.category || newAgCat),
+        dilemmaType: newAgDtypeManual ? newAgDtype : (sug.dilemmaType || newAgDtype),
+        stage: "thinking",
+        createdAt: today,
+        tags: sug.tags.join(", ")
+      }, options);
+    }
     state.agendas.unshift(ag);
     state.activeAgendaId = ag.id;
     ui.agTab = "active";
@@ -3995,7 +5293,13 @@
       const id = sw.dataset.togAtt;
       const idx = ag.attendees.indexOf(id);
       if (idx >= 0) ag.attendees.splice(idx, 1); else ag.attendees.push(id);
-      saveState(); renderMembersSheet(); renderHeader(); renderCmdPills(); syncActors();
+      saveState(); renderMembersSheet(); renderHeader(); renderCmdPills();
+      syncActors();
+      ui.meetingActive = true;
+      ui.meetingUntil = nowSec() + 90;
+      ui.sceneKey = [ag.id, agMode(ag), (ag.attendees || []).join("|"), ag.status].join(":");
+      layoutCast(true);
+      renderSpaceTabs();
       return;
     }
     const br = e.target.closest("[data-open-bridge]");
@@ -4349,6 +5653,7 @@
       webSearch: !!state.webSearch,
       timeMode: state.timeMode || "auto",
       globalCtx: state.globalCtx || "",
+      hideCounsel: !!state.hideCounsel,
       spendKrw: Number(state.spendKrw) || 0,
       activeAgendaId: state.activeAgendaId || ""
     };
@@ -4366,9 +5671,11 @@
   }
   function fbAgendaPlain(ag) {
     if (!ag || typeof ag !== "object") return "";
+    const mode = agMode(ag);
     return fbSig({
       title: ag.title || "", context: ag.context || "", status: ag.status || "active",
-      mode: agMode(ag), options: ag.options || [],
+      mode, options: ag.options || [],
+      decision: (mode === "decision" || ag.decision) ? cleanDecisionObj(ag.decision, ag.options) : null,
       updatedAt: ag.updatedAt || "", attendees: ag.attendees || [], missions: ag.missions || {},
       summary: ag.summary || "", messages: ag.messages || []
     });
@@ -4383,17 +5690,23 @@
     ag.status = ["active", "paused", "archived"].indexOf(ag.status) >= 0 ? ag.status : "active";
     ag.mode = ["meeting", "decision", "counsel"].indexOf(ag.mode) >= 0 ? ag.mode : "meeting";
     ag.options = Array.isArray(ag.options)
-      ? ag.options.map(o => String(o || "").trim()).filter(Boolean).slice(0, 4)
+      ? ag.options.map(o => String(o || "").trim()).filter(Boolean).slice(0, 20)
       : [];
+    if (ag.mode === "decision" || (ag.decision && typeof ag.decision === "object")) {
+      ag.decision = cleanDecisionObj(ag.decision, ag.options);
+      ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
+    } else {
+      delete ag.decision;
+    }
     ag.updatedAt = String(ag.updatedAt || "");
+    ag.rev = String(ag.rev || "");
     ag.attendees = Array.isArray(ag.attendees) ? ag.attendees.map(String) : [];
     ag.missions = (ag.missions && typeof ag.missions === "object") ? ag.missions : {};
     ag.summary = String(ag.summary || "");
     ag.messages = Array.isArray(ag.messages) ? ag.messages.filter(m => m && m.id) : [];
     return ag;
   }
-  /** 두 기기에서 같은 안건을 고쳤을 때: 최신 rev 쪽을 기준으로 하되, 회의록은 id 기준으로 합칩니다
-      (한쪽에서 방금 보낸 지시·답변이 다른 쪽 스냅샷 때문에 사라지지 않게). */
+  /** 두 기기에서 같은 안건을 고쳤을 때: 최신 rev 쪽을 기준으로 하되, 회의록과 경우의 수 결정 필드를 안전하게 합칩니다. */
   function fbMergeAgenda(local, remote) {
     const r = fbCleanAgenda(remote);
     if (!r) return fbCleanAgenda(local);
@@ -4411,6 +5724,23 @@
     out.missions = Object.assign({}, other.missions || {}, base.missions || {});
     if (!(out.options && out.options.length)) out.options = other.options || [];
     if (!(out.attendees && out.attendees.length)) out.attendees = other.attendees || [];
+    if (out.mode === "decision" || out.decision || other.decision) {
+      const bd = cleanDecisionObj(out.decision, out.options);
+      const od = cleanDecisionObj(other.decision, other.options);
+      if (!bd.options.length && od.options.length) bd.options = od.options;
+      if (!bd.chosenOption && od.chosenOption) bd.chosenOption = od.chosenOption;
+      if (!bd.reason && od.reason) bd.reason = od.reason;
+      if (!bd.outcome && od.outcome) { bd.outcome = od.outcome; bd.outcomeDate = bd.outcomeDate || od.outcomeDate; }
+      if (!bd.reviewDue && od.reviewDue) bd.reviewDue = od.reviewDue;
+      if (!bd.tags && od.tags) bd.tags = od.tags;
+      if (!bd.createdAt && od.createdAt) bd.createdAt = od.createdAt;
+      if (!bd.decidedAt && od.decidedAt) bd.decidedAt = od.decidedAt;
+      if (!bd.outcomeRating && od.outcomeRating) bd.outcomeRating = od.outcomeRating;
+      if (!bd.processQuality && od.processQuality) bd.processQuality = od.processQuality;
+      if (!bd.wouldRepeat && od.wouldRepeat) bd.wouldRepeat = od.wouldRepeat;
+      out.decision = bd;
+      out.options = bd.options.map(o => o.name).filter(Boolean);
+    }
     return out;
   }
 
@@ -4428,8 +5758,7 @@
         FB.db = F.initializeFirestore(FB.app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
       } catch (e) { FB.db = F.getFirestore(FB.app); }
       if (!FB.authUnsub) {
-        A.onAuthStateChanged(FB.auth, u => fbOnAuth(u));
-        FB.authUnsub = function () {};
+        FB.authUnsub = A.onAuthStateChanged(FB.auth, u => fbOnAuth(u));
       }
       try { A.getRedirectResult(FB.auth).catch(err => fbAuthError(err)); } catch (e) {}
     }).catch(err => {
@@ -4534,7 +5863,7 @@
       if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
     }
     const p = data.prefs || {};
-    ["tier", "webSearch", "timeMode", "globalCtx", "activeAgendaId"].forEach(k => {
+    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "activeAgendaId"].forEach(k => {
       if (p[k] === undefined) return;
       if (k === "activeAgendaId") {
         /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다. */
@@ -4659,6 +5988,7 @@
     const doc = fbCleanAgenda(ag) || {};
     doc.id = String(id);
     doc.rev = new Date().toISOString();
+    if (ag && typeof ag === "object") ag.rev = doc.rev;
     FB.dirty.add(key);
     FB.knownAgendas.set(String(id), doc);
     fbMarkBusy();
@@ -4789,6 +6119,7 @@
     FB.seeded = false; FB.booting = false;
   }
   function fbDestroyApp() {
+    try { if (typeof FB.authUnsub === "function") FB.authUnsub(); } catch (e) {}
     try { if (FB.app && FB.mod && FB.mod.app.deleteApp) FB.mod.app.deleteApp(FB.app).catch(() => {}); } catch (e) {}
     FB.app = null; FB.auth = null; FB.db = null; FB.mod = null; FB.authUnsub = null;
   }
@@ -4869,6 +6200,1199 @@
     if (fbMode()) fbBoot();
   }
   fbInit();
+
+
+  /* ==========================================================================
+     경우의 수 전용 장부 엔진 (현재 안건 카드 ↔ 전체 결정 장부 · 추출 · 패턴 복기)
+     ========================================================================== */
+  function openDecisionLedger(view) {
+    if (view === "card" || view === "ledger" || view === "stats") ui.decView = view;
+    else {
+      const ag = getAgenda();
+      ui.decView = (ag && agMode(ag) === "decision") ? "card" : "ledger";
+    }
+    ui.decQuickOpen = false;
+    renderDecisionModal();
+    openOverlay("modalDecisionLedger");
+  }
+
+  function renderDecisionModal() {
+    document.querySelectorAll("#decViewTabs [data-dec-view]").forEach(b => {
+      const on = b.dataset.decView === ui.decView;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (ui.decView === "card") renderDecisionCardView();
+    else if (ui.decView === "stats") renderDecisionStatsView();
+    else renderDecisionLedgerView();
+  }
+
+  function renderDecisionCardView() {
+    const body = document.getElementById("decModalBody");
+    const foot = document.getElementById("decModalFoot");
+    const ag = getAgenda();
+
+    if (!ag || agMode(ag) !== "decision") {
+      foot.style.display = "none";
+      body.innerHTML = `
+        <div class="card-block" style="text-align:center;padding:26px 18px;gap:12px;">
+          <div style="font-size:32px;line-height:1;">⚖️</div>
+          <div class="card-title">${ag ? "현재 안건은 일반/상담 모드입니다" : "열려 있는 안건이 없습니다"}</div>
+          <p class="card-desc">현재 안건을 <b>경우의 수</b> 모드로 전환해 결정 카드를 붙이거나, 새 경우의 수 안건을 열어 보세요.</p>
+          <div class="row-gap" style="justify-content:center;margin-top:4px;">
+            ${ag ? `<button type="button" class="btn btn-primary btn-sm" id="btnConvertToDec">이 안건을 경우의 수로 전환</button>` : ""}
+            <button type="button" class="btn btn-soft btn-sm" id="btnNewDecFromCard">+ 새 경우의 수 열기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnGoLedgerFromCard">📚 전체 장부 보기</button>
+          </div>
+        </div>`;
+      const cvt = document.getElementById("btnConvertToDec");
+      if (cvt) cvt.onclick = () => {
+        ag.mode = "decision";
+        ensureDecision(ag);
+        saveState(); renderAll();
+        renderDecisionModal();
+        showToast("⚖️ 현재 안건을 경우의 수로 전환했어요");
+      };
+      const nw = document.getElementById("btnNewDecFromCard");
+      if (nw) nw.onclick = openNewDecisionAgendaModal;
+      const gl = document.getElementById("btnGoLedgerFromCard");
+      if (gl) gl.onclick = () => { ui.decView = "ledger"; renderDecisionModal(); };
+      return;
+    }
+
+    const d = ensureDecision(ag);
+    const opts = d.options.length ? d.options : [{ id: uid("opt"), name: "", pros: "", cons: "", condition: "", recommended: false }];
+
+    body.innerHTML = `
+      <div class="card-block">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <span class="card-title">${esc(ag.title)}</span>
+          <div class="row-gap">
+            <button type="button" class="btn btn-primary btn-sm" id="btnDecExtract">✨ 대화에서 추출</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnDecQuickToggle">📥 JSON 붙여넣기</button>
+          </div>
+        </div>
+        <div id="decQuickBox" ${ui.decQuickOpen ? "" : "hidden"} style="display:${ui.decQuickOpen ? "flex" : "none"};flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+          <textarea class="textarea dec-code-ta" id="decQuickInput" placeholder='피클/AI가 준 JSON을 그대로 붙여넣으세요 (json 코드블록 포함 가능)'></textarea>
+          <div class="row-gap" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnDecQuickApply">현재 카드에 적용</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="field">
+          <div class="row-between">
+            <label>영역</label>
+            <button type="button" class="dec-auto-chip" id="btnDcAutoTag">⚡ 자동 분류·태그 제안</button>
+          </div>
+          <div class="dec-chip-row" id="dcCatChips">
+            ${DEC_CATS.map(c => `<button type="button" class="dec-chip ${d.category === c ? "active" : ""}" data-dc-cat="${c}">${c}</button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label>고민 유형</label>
+          <div class="dec-chip-row" id="dcTypeChips">
+            ${DEC_TYPES.map(t => `<button type="button" class="dec-chip ${d.dilemmaType === t.id ? "active" : ""}" data-dc-dtype="${t.id}">${t.emoji} ${t.short}</button>`).join("")}
+          </div>
+        </div>
+        <div id="dcAutoSuggestBar" class="dec-auto-bar" hidden></div>
+        <div class="field">
+          <label>결정 단계</label>
+          <div class="segmented" id="dcStageSeg">
+            ${DEC_STAGES.map(s => `<button type="button" class="seg-btn ${d.stage === s.id ? "active" : ""}" data-dc-stage="${s.id}">${s.label}</button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label for="dcContext">당시 상황 / 핵심 질문</label>
+          <textarea class="textarea" id="dcContext" placeholder="무엇이 고민이었고, 어떤 제약·전제 속에서 정해야 하나요?">${esc(ag.context || "")}</textarea>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">경우의 수 선택지</span>
+          <span style="font-size:11.5px;color:var(--ink-3);">장점·단점·전제조건을 나란히 견줘 보세요</span>
+        </div>
+        <div id="dcOptsMount" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="btnDcAddOpt">+ 선택지 추가</button>
+      </div>
+
+      <div class="card-block">
+        <div class="card-title">최종 결정 · 판단 비계</div>
+        <div class="field">
+          <label for="dcChosen">최종 선택</label>
+          <select class="select" id="dcChosen"></select>
+        </div>
+        <div class="dec-opt-2col">
+          <div class="field">
+            <label>결정 당시 확신도</label>
+            <div class="dec-chip-row" id="dcConfChips">
+              ${[30, 50, 70, 85, 95].map(v => `<button type="button" class="dec-chip ${d.confidence === v ? "active" : ""}" data-dc-conf="${v}" style="padding:0 9px;height:28px;font-size:11.5px;">${v}%</button>`).join("")}
+            </div>
+          </div>
+          <div class="field">
+            <label>결정 가역성 (되돌릴 수 있는가)</label>
+            <div class="segmented" id="dcRevSeg">
+              <button type="button" class="seg-btn ${d.reversible ? "active" : ""}" data-dc-rev="1">🔄 양방향</button>
+              <button type="button" class="seg-btn ${!d.reversible ? "active" : ""}" data-dc-rev="0">🚪 단방향</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dcReason">결정 이유</label>
+          <textarea class="textarea" id="dcReason" placeholder="왜 이 선택을 했나요? 어떤 기준을 가장 무겁게 봤나요?">${esc(d.reason || "")}</textarea>
+        </div>
+        <div class="field">
+          <div class="row-between">
+            <label for="dcReviewDue">복기 예정일 (나중에 다시 꺼내 볼 날짜)</label>
+            <div class="row-gap" style="gap:4px;">
+              <button type="button" class="dec-chip" data-due-add="14" style="height:24px;padding:0 8px;font-size:11px;">+2주</button>
+              <button type="button" class="dec-chip" data-due-add="30" style="height:24px;padding:0 8px;font-size:11px;">+1달</button>
+              <button type="button" class="dec-chip" data-due-add="90" style="height:24px;padding:0 8px;font-size:11px;">+3달</button>
+            </div>
+          </div>
+          <input type="date" class="input" id="dcReviewDue" value="${esc(d.reviewDue || "")}" />
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-title">실제 결과 · 사후 복기 (통계 연동)</div>
+        <div class="field">
+          <label>결과 판정 (만족률·확신도 보정 통계에 반영)</label>
+          <div class="segmented" id="dcRatingSeg">
+            ${DEC_RATINGS.map(r => `<button type="button" class="seg-btn ${d.outcomeRating === r.id ? "active" : ""}" data-dc-rate="${r.id}">${r.emoji} ${r.label}</button>`).join("")}
+          </div>
+        </div>
+        <div class="dec-opt-2col">
+          <div class="field">
+            <label>결정 과정 품질 (운 vs 실력 구분)</label>
+            <div class="segmented" id="dcProcSeg">
+              <button type="button" class="seg-btn ${d.processQuality === "solid" ? "active" : ""}" data-dc-proc="solid">🧠 논리 충분</button>
+              <button type="button" class="seg-btn ${d.processQuality === "rushed" ? "active" : ""}" data-dc-proc="rushed">⚡ 성급·직감</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>다시 돌아간다면?</label>
+            <div class="segmented" id="dcRepeatSeg">
+              <button type="button" class="seg-btn ${d.wouldRepeat === "yes" ? "active" : ""}" data-dc-rep="yes">🔁 같은 선택</button>
+              <button type="button" class="seg-btn ${d.wouldRepeat === "no" ? "active" : ""}" data-dc-rep="no">↩️ 다른 선택</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dcOutcome">그래서 어땠나요? (결과 & 회고)</label>
+          <textarea class="textarea" id="dcOutcome" placeholder="결정한 뒤 실제 결과는 어땠나요? 당시 전제 중 맞은 것과 빗나간 것은?">${esc(d.outcome || "")}</textarea>
+        </div>
+        <div class="dec-opt-2col">
+          <div class="field">
+            <label for="dcOutDate">결과 기록일</label>
+            <input type="date" class="input" id="dcOutDate" value="${esc(d.outcomeDate || "")}" />
+          </div>
+          <div class="field">
+            <label for="dcTags">태그 (쉼표 구분)</label>
+            <input type="text" class="input" id="dcTags" value="${esc(d.tags || "")}" placeholder="예: 업무분장, 육아, 투자" />
+          </div>
+        </div>
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnDcSave">💾 결정 카드 저장</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnDcAskRoom">💬 빈틈 묻기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnDcCopyPrompt">📋 피클 질문</button>
+      </div>`;
+
+    let draftCat = d.category;
+    let draftType = d.dilemmaType || "choice";
+    let draftStage = d.stage;
+    let draftConf = d.confidence;
+    let draftRev = d.reversible;
+    let draftChosen = d.chosenOption || "";
+    let draftRating = d.outcomeRating || "";
+    let draftProc = d.processQuality || "";
+    let draftRepeat = d.wouldRepeat || "";
+    const optsMount = document.getElementById("dcOptsMount");
+
+    function readCardOpts() {
+      return Array.from(optsMount.querySelectorAll(".dec-opt-edit")).map((row, idx) => ({
+        id: row.dataset.optId || ("opt-" + (idx + 1)),
+        name: row.querySelector('[data-k="name"]').value.trim().slice(0, 120),
+        pros: row.querySelector('[data-k="pros"]').value.slice(0, 1000),
+        cons: row.querySelector('[data-k="cons"]').value.slice(0, 1000),
+        condition: row.querySelector('[data-k="condition"]').value.slice(0, 500),
+        recommended: row.querySelector(".dec-opt-rec").classList.contains("on")
+      }));
+    }
+
+    function refreshChosenSelect(renamedOld, renamedNew) {
+      const sel = document.getElementById("dcChosen");
+      if (renamedOld && draftChosen === renamedOld) draftChosen = renamedNew || "";
+      const curList = readCardOpts();
+      const names = curList.map(o => o.name).filter(Boolean);
+      sel.innerHTML = `<option value="">아직 고르지 않음</option>` +
+        names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+      if (draftChosen && names.includes(draftChosen)) sel.value = draftChosen;
+      else if (draftChosen && !names.includes(draftChosen)) {
+        // 선택지 목록에 없는 기존 값이라도 조용히 날리지 않고 옵션 유지
+        sel.innerHTML += `<option value="${esc(draftChosen)}">${esc(draftChosen)} (직접 기록)</option>`;
+        sel.value = draftChosen;
+      } else sel.value = "";
+      optsMount.querySelectorAll(".dec-opt-edit").forEach(row => {
+        const nm = row.querySelector('[data-k="name"]').value.trim();
+        row.classList.toggle("is-chosen", !!(sel.value && nm === sel.value));
+      });
+    }
+
+    function renumberOpts() {
+      optsMount.querySelectorAll(".dec-opt-edit").forEach((row, i) => {
+        row.querySelector(".dec-opt-idx").textContent = String(i + 1);
+      });
+    }
+
+    function addOptRow(o) {
+      const row = document.createElement("div");
+      row.className = "dec-opt-edit";
+      row.dataset.optId = o.id || uid("opt");
+      row.innerHTML = `
+        <div class="dec-opt-head">
+          <span class="dec-opt-idx"></span>
+          <button type="button" class="dec-opt-rec ${o.recommended ? "on" : ""}">${o.recommended ? "★ 추천" : "☆ 추천"}</button>
+          <button type="button" class="dec-opt-del" aria-label="선택지 삭제">✕</button>
+        </div>
+        <input type="text" class="input" data-k="name" maxlength="120" placeholder="선택지 이름 (예: A안 — 지금처럼 간다)" />
+        <div class="dec-opt-2col">
+          <div class="field"><label>장점</label><textarea class="textarea" data-k="pros" style="min-height:56px;" placeholder="좋은 점"></textarea></div>
+          <div class="field"><label>단점</label><textarea class="textarea" data-k="cons" style="min-height:56px;" placeholder="걸리는 점·리스크"></textarea></div>
+        </div>
+        <div class="field"><label>전제 · 조건</label><input type="text" class="input" data-k="condition" maxlength="500" placeholder="이 선택이 최선이 되는 조건·전제" /></div>
+      `;
+      const nameEl = row.querySelector('[data-k="name"]');
+      nameEl.value = o.name || "";
+      nameEl.dataset.prevName = o.name || "";
+      row.querySelector('[data-k="pros"]').value = o.pros || "";
+      row.querySelector('[data-k="cons"]').value = o.cons || "";
+      row.querySelector('[data-k="condition"]').value = o.condition || "";
+      const recBtn = row.querySelector(".dec-opt-rec");
+      recBtn.onclick = () => {
+        const on = !recBtn.classList.contains("on");
+        recBtn.classList.toggle("on", on);
+        recBtn.textContent = on ? "★ 추천" : "☆ 추천";
+      };
+      row.querySelector(".dec-opt-del").onclick = () => { row.remove(); renumberOpts(); refreshChosenSelect(); };
+      nameEl.addEventListener("input", () => {
+        const prev = nameEl.dataset.prevName || "";
+        const next = nameEl.value.trim();
+        nameEl.dataset.prevName = next;
+        refreshChosenSelect(prev, next);
+      });
+      optsMount.appendChild(row);
+      return row;
+    }
+
+    opts.forEach(addOptRow);
+    renumberOpts();
+    refreshChosenSelect();
+
+    document.getElementById("dcChosen").addEventListener("change", e => {
+      draftChosen = e.target.value;
+      if (draftChosen && draftStage === "thinking") {
+        draftStage = "decided";
+        document.querySelectorAll("#dcStageSeg [data-dc-stage]").forEach(x => x.classList.toggle("active", x.dataset.dcStage === draftStage));
+      }
+      refreshChosenSelect();
+    });
+    document.getElementById("btnDcAddOpt").onclick = () => {
+      const r = addOptRow({ id: uid("opt") });
+      renumberOpts();
+      r.querySelector('[data-k="name"]').focus();
+    };
+    document.getElementById("dcCatChips").onclick = e => {
+      const b = e.target.closest("[data-dc-cat]"); if (!b) return;
+      draftCat = b.dataset.dcCat;
+      document.querySelectorAll("#dcCatChips [data-dc-cat]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    document.getElementById("dcTypeChips").onclick = e => {
+      const b = e.target.closest("[data-dc-dtype]"); if (!b) return;
+      draftType = b.dataset.dcDtype;
+      document.querySelectorAll("#dcTypeChips [data-dc-dtype]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    document.getElementById("dcRatingSeg").onclick = e => {
+      const b = e.target.closest("[data-dc-rate]"); if (!b) return;
+      draftRating = (draftRating === b.dataset.dcRate) ? "" : b.dataset.dcRate;
+      document.querySelectorAll("#dcRatingSeg [data-dc-rate]").forEach(x => x.classList.toggle("active", x.dataset.dcRate === draftRating));
+      if (draftRating && draftStage !== "reviewed") {
+        draftStage = "reviewed";
+        document.querySelectorAll("#dcStageSeg [data-dc-stage]").forEach(x => x.classList.toggle("active", x.dataset.dcStage === "reviewed"));
+        const od = document.getElementById("dcOutDate");
+        if (od && !od.value) od.value = todayStr();
+      }
+    };
+    document.getElementById("dcProcSeg").onclick = e => {
+      const b = e.target.closest("[data-dc-proc]"); if (!b) return;
+      draftProc = (draftProc === b.dataset.dcProc) ? "" : b.dataset.dcProc;
+      document.querySelectorAll("#dcProcSeg [data-dc-proc]").forEach(x => x.classList.toggle("active", x.dataset.dcProc === draftProc));
+    };
+    document.getElementById("dcRepeatSeg").onclick = e => {
+      const b = e.target.closest("[data-dc-rep]"); if (!b) return;
+      draftRepeat = (draftRepeat === b.dataset.dcRep) ? "" : b.dataset.dcRep;
+      document.querySelectorAll("#dcRepeatSeg [data-dc-rep]").forEach(x => x.classList.toggle("active", x.dataset.dcRep === draftRepeat));
+    };
+    function renderAutoSuggestBar(forceShow) {
+      const bar = document.getElementById("dcAutoSuggestBar");
+      if (!bar) return;
+      const sug = suggestDecisionMeta(ag.title, document.getElementById("dcContext").value);
+      const curTags = decTagsArr(document.getElementById("dcTags").value);
+      const newTags = sug.tags.filter(t => !curTags.includes(t));
+      const catDiff = sug.category && sug.category !== draftCat;
+      const typeDiff = sug.dilemmaType && sug.dilemmaType !== draftType;
+      if (!catDiff && !typeDiff && !newTags.length) {
+        bar.hidden = true;
+        if (forceShow) showToast("이미 영역과 태그가 잘 분류되어 있어요");
+        return;
+      }
+      bar.hidden = false;
+      bar.innerHTML = `<span>✨ 추천:</span>` +
+        (catDiff ? `<button type="button" class="dec-auto-chip" data-sug-cat="${sug.category}">영역 → ${sug.category}</button>` : "") +
+        (typeDiff ? `<button type="button" class="dec-auto-chip" data-sug-type="${sug.dilemmaType}">유형 → ${DEC_TYPE_MAP[sug.dilemmaType].short}</button>` : "") +
+        newTags.map(t => `<button type="button" class="dec-auto-chip" data-sug-tag="${esc(t)}">+#${esc(t)}</button>`).join("");
+    }
+    document.getElementById("btnDcAutoTag").onclick = () => renderAutoSuggestBar(true);
+    document.getElementById("dcAutoSuggestBar").onclick = e => {
+      const bc = e.target.closest("[data-sug-cat]");
+      if (bc) {
+        draftCat = bc.dataset.sugCat;
+        document.querySelectorAll("#dcCatChips [data-dc-cat]").forEach(x => x.classList.toggle("active", x.dataset.dcCat === draftCat));
+        renderAutoSuggestBar(false);
+        return;
+      }
+      const bt = e.target.closest("[data-sug-type]");
+      if (bt) {
+        draftType = bt.dataset.sugType;
+        document.querySelectorAll("#dcTypeChips [data-dc-dtype]").forEach(x => x.classList.toggle("active", x.dataset.dcDtype === draftType));
+        renderAutoSuggestBar(false);
+        return;
+      }
+      const btag = e.target.closest("[data-sug-tag]");
+      if (btag) {
+        const el = document.getElementById("dcTags");
+        el.value = decTagsStr([el.value, btag.dataset.sugTag].filter(Boolean).join(", "));
+        renderAutoSuggestBar(false);
+      }
+    };
+    renderAutoSuggestBar(false);
+    document.getElementById("dcStageSeg").onclick = e => {
+      const b = e.target.closest("[data-dc-stage]"); if (!b) return;
+      draftStage = b.dataset.dcStage;
+      document.querySelectorAll("#dcStageSeg [data-dc-stage]").forEach(x => x.classList.toggle("active", x === b));
+      const od = document.getElementById("dcOutDate");
+      if (draftStage === "reviewed" && od && !od.value) od.value = todayStr();
+    };
+    document.getElementById("dcConfChips").onclick = e => {
+      const b = e.target.closest("[data-dc-conf]"); if (!b) return;
+      draftConf = Number(b.dataset.dcConf);
+      document.querySelectorAll("#dcConfChips [data-dc-conf]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    document.getElementById("dcRevSeg").onclick = e => {
+      const b = e.target.closest("[data-dc-rev]"); if (!b) return;
+      draftRev = b.dataset.dcRev === "1";
+      document.querySelectorAll("#dcRevSeg [data-dc-rev]").forEach(x => x.classList.toggle("active", x === b));
+    };
+    body.querySelectorAll("[data-due-add]").forEach(b => {
+      b.onclick = () => { document.getElementById("dcReviewDue").value = addDaysStr(Number(b.dataset.dueAdd)); };
+    });
+
+    function commitCardDraft(silent) {
+      const cleanOpts = readCardOpts().filter(o => o.name || o.pros.trim() || o.cons.trim() || o.condition.trim());
+      ag.context = document.getElementById("dcContext").value.trim();
+      const nextChosen = document.getElementById("dcChosen").value;
+      const prevDecidedAt = d.decidedAt || "";
+      const nextDecidedAt = (draftStage !== "thinking" || nextChosen) ? (prevDecidedAt || todayStr()) : "";
+      ag.decision = cleanDecisionObj({
+        category: draftCat,
+        dilemmaType: draftType,
+        stage: draftStage,
+        createdAt: d.createdAt || ag.updatedAt || todayStr(),
+        decidedAt: nextDecidedAt,
+        options: cleanOpts,
+        chosenOption: nextChosen,
+        confidence: draftConf,
+        reversible: draftRev,
+        reason: document.getElementById("dcReason").value.trim(),
+        reviewDue: document.getElementById("dcReviewDue").value,
+        outcome: document.getElementById("dcOutcome").value.trim(),
+        outcomeDate: document.getElementById("dcOutDate").value,
+        outcomeRating: draftRating,
+        processQuality: draftProc,
+        wouldRepeat: draftRepeat,
+        tags: document.getElementById("dcTags").value
+      });
+      ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
+      ag.updatedAt = todayStr();
+      saveState();
+      renderAll();
+      if (!silent) showToast("⚖️ 결정 카드를 저장했어요");
+    }
+
+    document.getElementById("btnDcSave").onclick = () => { commitCardDraft(false); closeAll(); };
+    document.getElementById("btnDcCopyPrompt").onclick = () => {
+      commitCardDraft(true);
+      copyText(buildDecisionPromptFor(ag));
+    };
+    document.getElementById("btnDcAskRoom").onclick = () => {
+      commitCardDraft(true);
+      ui.modeId = "blindspot";
+      renderCmdPills();
+      const inp = document.getElementById("cmdInput");
+      inp.value = "지금 정리한 경우의 수 카드에서 내가 빠뜨린 선택지, 숨은 전제 조건, 그리고 최악의 시나리오를 짚어 주세요.";
+      inp.style.height = "auto";
+      inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+      closeAll();
+      inp.focus();
+      showToast("지시창에 빈틈찾기 질문을 준비했어요");
+    };
+    document.getElementById("btnDecQuickToggle").onclick = () => {
+      ui.decQuickOpen = !ui.decQuickOpen;
+      const box = document.getElementById("decQuickBox");
+      box.hidden = !ui.decQuickOpen;
+      box.style.display = ui.decQuickOpen ? "flex" : "none";
+      if (ui.decQuickOpen) document.getElementById("decQuickInput").focus();
+    };
+    document.getElementById("btnDecQuickApply").onclick = () => {
+      const raw = document.getElementById("decQuickInput").value;
+      if (applyExtractedJsonToAgenda(ag, raw)) {
+        ui.decQuickOpen = false;
+        renderDecisionModal();
+      }
+    };
+    document.getElementById("btnDecExtract").onclick = () => {
+      commitCardDraft(true);
+      triggerDecisionExtraction(ag);
+    };
+  }
+
+  /* ---------- 회의록 → 결정 카드 자동 추출 (API / 데모 / 수동 브릿지) ---------- */
+  function buildExtractionPrompt(ag) {
+    const d = ensureDecision(ag);
+    const msgs = (ag.messages || []).map(m => `[${m.senderName}] ${m.content}`).join("\n\n");
+    return [
+      `아래는 안건 「${ag.title}」에 대한 비서실 회의록입니다.`,
+      ag.context ? `배경: ${ag.context}` : "",
+      d.options.length ? `기존 선택지: ${d.options.map(o => o.name).join(" / ")}` : "",
+      "\n--- 회의록 ---",
+      msgs || "(아직 대화가 없습니다. 안건 제목과 배경을 토대로 2~3개의 핵심 경우의 수를 제안해 주세요.)",
+      "--- 끝 ---\n",
+      "위 논의에서 나온 경우의 수를 빠짐없이 구조화하여 **반드시 아래 JSON 형식만** 출력해 주세요 (설명 문구 없이 JSON 코드블록 하나로).",
+      JSON.stringify({
+        category: d.category || "생활",
+        stage: d.stage || "thinking",
+        options: [
+          { name: "선택지 이름", pros: "핵심 장점", cons: "단점·리스크", condition: "이 선택이 최선이 되는 전제·조건", recommended: false }
+        ],
+        chosenOption: d.chosenOption || "",
+        reason: d.reason || "",
+        tags: d.tags || ""
+      }, null, 2)
+    ].filter(Boolean).join("\n");
+  }
+
+  function applyExtractedJsonToAgenda(ag, rawText) {
+    const parsed = parseDecisionJsonText(rawText);
+    if (!parsed.length) {
+      showToast("읽을 수 있는 경우의 수 JSON을 찾지 못했어요");
+      return false;
+    }
+    const item = parsed[0];
+    const cur = ensureDecision(ag);
+    const next = item.decision;
+    if (next.options.length) {
+      // 기존에 같은 이름의 선택지가 있으면 덮어쓰고, 새 선택지는 추가
+      const byName = new Map(cur.options.map(o => [o.name, o]));
+      next.options.forEach(no => {
+        if (no.name && byName.has(no.name)) {
+          const ex = byName.get(no.name);
+          ex.pros = no.pros || ex.pros;
+          ex.cons = no.cons || ex.cons;
+          ex.condition = no.condition || ex.condition;
+          ex.recommended = no.recommended;
+        } else {
+          cur.options.push(no);
+        }
+      });
+    }
+    if (item.context && !ag.context) ag.context = item.context;
+    if (next.category && next.category !== "기타") cur.category = next.category;
+    if (next.chosenOption) cur.chosenOption = next.chosenOption;
+    if (next.reason) cur.reason = next.reason;
+    if (next.outcome) cur.outcome = next.outcome;
+    if (next.outcomeDate) cur.outcomeDate = next.outcomeDate;
+    if (next.reviewDue) cur.reviewDue = next.reviewDue;
+    if (next.tags) cur.tags = decTagsStr([cur.tags, next.tags].filter(Boolean).join(", "));
+    if (next.stage && next.stage !== "thinking") cur.stage = next.stage;
+    ag.decision = cleanDecisionObj(cur);
+    ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
+    ag.updatedAt = todayStr();
+    saveState();
+    renderAll();
+    showToast(`⚖️ 선택지 ${ag.decision.options.length}건을 결정 카드에 반영했어요`);
+    return true;
+  }
+
+  function openDecExtractBridge(ag) {
+    document.getElementById("decExtTitle").textContent = `✨ 대화에서 경우의 수 추출 · ${ag.title.slice(0, 18)}`;
+    document.getElementById("decExtPromptBox").value = buildExtractionPrompt(ag);
+    document.getElementById("decExtJsonBox").value = "";
+    document.getElementById("decExtPreview").textContent = state.apiKey
+      ? "수동으로 피클이나 외부 AI 응답을 붙여넣어 반영할 수도 있습니다."
+      : "OpenRouter API 키가 설정되지 않아 수동 브릿지(복붙)로 추출합니다. API 키를 넣으면 원클릭 자동 추출도 됩니다.";
+    openOverlay("modalDecExtract");
+  }
+
+  async function triggerDecisionExtraction(ag) {
+    if (!ag) return;
+    if (!state.apiKey) {
+      openDecExtractBridge(ag);
+      return;
+    }
+    const prompt = buildExtractionPrompt(ag);
+    const apiMem = state.members.find(m => m.execMode === "api") || state.members[0];
+    const baseModel = getActiveModelId(apiMem);
+    showToast("✨ 회의록에서 경우의 수를 추출하는 중…");
+    try {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + state.apiKey,
+          "Content-Type": "application/json",
+          "HTTP-Referer": location.href,
+          "X-Title": "Jeju AI Office"
+        },
+        body: JSON.stringify({
+          model: baseModel,
+          messages: [
+            { role: "system", content: "당신은 의사결정 기록 정리 비서입니다. 회의록에서 경우의 수(선택지·장점·단점·전제조건·추천)를 정확히 뽑아 요청된 JSON 형식으로만 답하세요." },
+            { role: "user", content: prompt }
+          ]
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
+      const content = data.choices?.[0]?.message?.content || "";
+      const meta = getModelMeta(baseModel);
+      const usd = ((data.usage?.prompt_tokens || 700) / 1e6) * meta.inP + ((data.usage?.completion_tokens || 350) / 1e6) * meta.outP;
+      state.spendKrw = (state.spendKrw || 0) + Math.max(1, Math.round(usd * KRW_RATE));
+      if (applyExtractedJsonToAgenda(ag, content)) {
+        openDecisionLedger("card");
+      } else {
+        openDecExtractBridge(ag);
+        document.getElementById("decExtJsonBox").value = content;
+      }
+    } catch (err) {
+      showToast("자동 추출 실패 — 수동 브릿지로 전환합니다 (" + err.message + ")");
+      openDecExtractBridge(ag);
+    }
+  }
+
+  function buildDecisionPromptFor(ag) {
+    const d = ensureDecision(ag);
+    const L = [];
+    L.push("[고민] " + ag.title);
+    L.push(`영역: ${d.category} · 상태: ${DEC_STAGE_LABEL[d.stage]} · 확신도: ${d.confidence}% · ${d.reversible ? "가역적(양방향)" : "비가역적(단방향)"} · 기록일: ${ag.updatedAt || todayStr()}`);
+    L.push("");
+    if (ag.context) { L.push("■ 당시 상황 / 질문"); L.push(ag.context); L.push(""); }
+    if (d.options.length) {
+      L.push(`■ 경우의 수 (${d.options.length}개)`);
+      d.options.forEach((o, i) => {
+        L.push(`${i + 1}) ${o.name || "이름 없음"}${o.recommended ? "  [내가 추천]" : ""}`);
+        if (o.pros) L.push("   · 장점: " + o.pros.replace(/\s*\n+\s*/g, " / "));
+        if (o.cons) L.push("   · 단점: " + o.cons.replace(/\s*\n+\s*/g, " / "));
+        if (o.condition) L.push("   · 조건: " + o.condition.replace(/\s*\n+\s*/g, " / "));
+      });
+      L.push("");
+    }
+    if (d.chosenOption) {
+      L.push("■ 최종 선택: " + d.chosenOption);
+      if (d.reason) L.push("이유: " + d.reason.replace(/\s*\n+\s*/g, " / "));
+      L.push("");
+    }
+    if (d.outcome) {
+      L.push("■ 실제 결과" + (d.outcomeDate ? ` (${d.outcomeDate})` : ""));
+      L.push(d.outcome);
+      L.push("");
+    }
+    if (decTagsArr(d.tags).length) { L.push("태그: " + decTagsArr(d.tags).map(t => "#" + t).join(" ")); L.push(""); }
+    L.push("—");
+    L.push("이 고민의 경우의 수를 함께 정리해 줘.");
+    L.push("1) 내가 빠뜨린 경우의 수가 있는지, 2) 선택지마다 장점·단점·조건과 추천 순서, 3) 결정 전에 확인할 것과 결정 뒤에 살펴볼 신호를 알려 줘.");
+    L.push("답을 아래 JSON 형식으로도 정리해 주면 이 장부에 그대로 반영할 수 있어.");
+    L.push(JSON.stringify({
+      title: ag.title, category: d.category, stage: d.stage, situation: ag.context,
+      options: [{ name: "", pros: "", cons: "", condition: "", recommended: false }],
+      chosenOption: "", reason: "", outcome: "", tags: d.tags
+    }, null, 2));
+    return L.join("\n");
+  }
+
+  /* ---------- View 2: 전체 결정 장부 & 묶음 패턴 복기 ---------- */
+  function getFilteredDecisionAgendas() {
+    const q = (ui.decQuery || "").trim().toLowerCase();
+    return getDecisionAgendas().filter(ag => {
+      const d = ensureDecision(ag);
+      if (ui.decStageFilter === "decided" && d.stage === "thinking") return false;
+      if (ui.decStageFilter === "waiting" && d.stage !== "decided") return false;
+      if (ui.decCatFilter !== "전체" && d.category !== ui.decCatFilter) return false;
+      if (!q) return true;
+      const hay = [
+        ag.title, ag.context, d.category, d.chosenOption, d.reason, d.outcome, d.tags,
+        ...d.options.map(o => [o.name, o.pros, o.cons, o.condition].join(" "))
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+  }
+
+  function buildPatternReviewContext(list) {
+    const cond = [];
+    if (ui.decStageFilter === "decided") cond.push("결정 완료");
+    else if (ui.decStageFilter === "waiting") cond.push("결과 대기");
+    if (ui.decCatFilter !== "전체") cond.push(ui.decCatFilter);
+    if (ui.decQuery) cond.push(`검색 "${ui.decQuery}"`);
+    const L = [`[내 결정 장부 기록] ${cond.length ? cond.join(" · ") + " · " : ""}${list.length}건`, ""];
+    list.forEach((ag, i) => {
+      const d = ensureDecision(ag);
+      L.push(`${i + 1}. (${ag.updatedAt || "-"} · ${d.category} · ${DEC_STAGE_LABEL[d.stage]} · 확신도 ${d.confidence}%) ${ag.title}`);
+      if (ag.context) L.push("   상황: " + ag.context.replace(/\s*\n+\s*/g, " / ").slice(0, 260));
+      if (d.options.length) L.push("   경우의 수: " + d.options.map(o => (o.name || "이름 없음") + (o.recommended ? "(추천)" : "")).join(" / "));
+      if (d.chosenOption) L.push("   선택: " + d.chosenOption + (d.reason ? " — " + d.reason.replace(/\s*\n+\s*/g, " / ").slice(0, 160) : ""));
+      if (d.outcome) L.push("   결과: " + d.outcome.replace(/\s*\n+\s*/g, " / ").slice(0, 220));
+    });
+    return L.join("\n");
+  }
+
+  function renderDecisionLedgerView() {
+    const body = document.getElementById("decModalBody");
+    const foot = document.getElementById("decModalFoot");
+    const all = getDecisionAgendas();
+    all.forEach(ensureDecision);
+    const cntAll = all.length;
+    const cntDecided = all.filter(a => a.decision.stage !== "thinking").length;
+    const cntWaiting = all.filter(a => a.decision.stage === "decided").length;
+    const cntOverdue = all.filter(a => isReviewOverdue(a.decision)).length;
+
+    const catCounts = { "전체": all.length };
+    DEC_CATS.forEach(c => { catCounts[c] = all.filter(a => a.decision.category === c).length; });
+    const filtered = getFilteredDecisionAgendas();
+
+    body.innerHTML = `
+      <div class="dec-stats">
+        <button type="button" class="dec-stat-btn ${ui.decStageFilter === "all" ? "active" : ""}" data-df-st="all">
+          <div class="n">${cntAll}</div>
+          <div class="l">전체 고민</div>
+        </button>
+        <button type="button" class="dec-stat-btn ${ui.decStageFilter === "decided" ? "active" : ""}" data-df-st="decided">
+          <div class="n blue">${cntDecided}</div>
+          <div class="l">결정 완료</div>
+        </button>
+        <button type="button" class="dec-stat-btn ${ui.decStageFilter === "waiting" ? "active" : ""}" data-df-st="waiting">
+          <div class="n amber">${cntWaiting}</div>
+          <div class="l">결과 대기${cntOverdue ? ` (⏰${cntOverdue})` : ""}</div>
+        </button>
+      </div>
+
+      <div class="card-block" style="gap:9px;">
+        <input type="search" class="input" id="decSearchInput" value="${esc(ui.decQuery)}" placeholder="제목 · 상황 · 선택지 · 태그로 찾기" autocomplete="off" />
+        <div class="dec-cats" id="decCatFilterBar">
+          ${["전체", ...DEC_CATS].map(c => `<button type="button" class="dec-cat-btn ${ui.decCatFilter === c ? "active" : ""}" data-df-cat="${c}">${c} <span class="cn">${catCounts[c] || 0}</span></button>`).join("")}
+        </div>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;padding-top:2px;">
+          <span style="font-size:12px;color:var(--ink-2);">표시 ${filtered.length}건</span>
+          <div class="row-gap">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPatternReview" ${filtered.length ? "" : "disabled"}>📊 이 기록들로 패턴 복기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopyPatternPrompt" ${filtered.length ? "" : "disabled"}>📋 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="decLedgerList" style="display:flex;flex-direction:column;gap:8px;">
+        ${filtered.length ? filtered.map(ag => {
+          const d = ag.decision;
+          const rec = d.options.find(o => o.recommended);
+          const pick = d.chosenOption ? `선택 · ${d.chosenOption}` : (rec && rec.name ? `추천 · ${rec.name}` : "");
+          const overdue = isReviewOverdue(d);
+          return `
+            <button type="button" class="dec-rec-card ${ag.id === state.activeAgendaId ? "current" : ""}" data-open-dec-ag="${ag.id}">
+              <div class="dec-rec-top">
+                <span class="d-badge d-cat-${DEC_CAT_KEY[d.category] || "etc"}">${esc(d.category)}</span>
+                <span class="d-badge d-cat-etc">${DEC_TYPE_MAP[d.dilemmaType]?.emoji || "🔀"} ${DEC_TYPE_MAP[d.dilemmaType]?.short || "갈림길"}</span>
+                <span class="d-st st-${d.stage}">${esc(DEC_STAGE_LABEL[d.stage])}</span>
+                ${d.outcomeRating ? `<span class="d-badge d-rate-${d.outcomeRating}">${DEC_RATING_MAP[d.outcomeRating].emoji} ${DEC_RATING_MAP[d.outcomeRating].label}</span>` : ""}
+                ${overdue ? `<span class="d-due-pill">⏰ 복기 도래</span>` : ""}
+                <span class="dec-rec-date">${esc(ag.updatedAt || "")}</span>
+              </div>
+              <div class="dec-rec-title">${esc(ag.title)}</div>
+              ${ag.context ? `<div class="dec-rec-sub">${esc(ag.context)}</div>` : ""}
+              <div class="dec-rec-foot">
+                <span>선택지 ${d.options.length}개</span>
+                <span>· 확신도 ${d.confidence}%</span>
+                <span>· ${d.reversible ? "양방향" : "단방향"}</span>
+                ${pick ? `<span class="dec-rec-pick">${esc(pick)}</span>` : ""}
+              </div>
+            </button>`;
+        }).join("") : `<div class="card-block" style="text-align:center;padding:28px 16px;color:var(--ink-3);font-size:13px;">조건에 맞는 결정 기록이 없습니다.</div>`}
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap" style="justify-content:space-between;">
+        <div class="row-gap">
+          <button type="button" class="btn btn-primary btn-sm" id="btnLedgerNewDec">+ 새 고민</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnLedgerAutoClassify" title="미분류(기타)나 태그 없는 기록을 자동 분류합니다">⚡ 일괄 자동분류</button>
+        </div>
+        <div class="row-gap">
+          <button type="button" class="btn btn-outline btn-sm" id="btnLedgerImportJson">📥 가져오기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnLedgerExportJson">📤 내보내기</button>
+        </div>
+      </div>`;
+
+    body.querySelectorAll("[data-df-st]").forEach(b => {
+      b.onclick = () => { ui.decStageFilter = b.dataset.dfSt; renderDecisionLedgerView(); };
+    });
+    body.querySelectorAll("[data-df-cat]").forEach(b => {
+      b.onclick = () => { ui.decCatFilter = b.dataset.dfCat; renderDecisionLedgerView(); };
+    });
+    const srch = document.getElementById("decSearchInput");
+    let srchTimer = null;
+    srch.addEventListener("input", () => {
+      clearTimeout(srchTimer);
+      srchTimer = setTimeout(() => {
+        ui.decQuery = srch.value;
+        const pos = srch.selectionStart;
+        renderDecisionLedgerView();
+        const el = document.getElementById("decSearchInput");
+        if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} }
+      }, 140);
+    });
+    body.querySelectorAll("[data-open-dec-ag]").forEach(b => {
+      b.onclick = () => {
+        state.activeAgendaId = b.dataset.openDecAg;
+        saveState();
+        renderAll();
+        ui.decView = "card";
+        renderDecisionModal();
+      };
+    });
+    const prBtn = document.getElementById("btnPatternReview");
+    if (prBtn) prBtn.onclick = () => {
+      if (!filtered.length) return;
+      const ctxText = buildPatternReviewContext(filtered);
+      const directive = "위 누적 결정 기록들에서 내가 반복해서 고민하는 주제와 자주 빠뜨리는 경우의 수를 짚어 줘. 결정 뒤 결과가 좋았던 판단과 아쉬웠던 판단의 차이, 그리고 다음에 비슷한 변곡점에서 먼저 확인할 질문 3개도 정리해 줘.";
+      const label = ui.decCatFilter !== "전체" ? `📊 [${ui.decCatFilter}] 결정 패턴 복기 (${filtered.length}건)` : `📊 결정 패턴 복기 (${filtered.length}건)`;
+      const ag = {
+        id: uid("ag"),
+        title: label,
+        mode: "meeting",
+        options: [],
+        context: ctxText,
+        status: "active",
+        updatedAt: todayStr(),
+        attendees: state.members.slice(0, 4).map(m => m.id),
+        missions: {
+          claude: "반복되는 인지 편향·빠뜨린 경우의 수 분석",
+          gemini: "좋은 판단과 아쉬운 판단의 패턴 대조 및 체크리스트 3개 도출"
+        },
+        summary: "",
+        messages: []
+      };
+      state.agendas.unshift(ag);
+      state.activeAgendaId = ag.id;
+      ui.agTab = "active";
+      saveState(); renderAll(); closeAll();
+      const inp = document.getElementById("cmdInput");
+      inp.value = directive;
+      inp.style.height = "auto";
+      inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+      inp.focus();
+      showToast("📊 패턴 복기 회의를 열었어요 — ↑ 버튼으로 바로 시작하세요!");
+    };
+    const cpBtn = document.getElementById("btnCopyPatternPrompt");
+    if (cpBtn) cpBtn.onclick = () => {
+      if (!filtered.length) return;
+      const txt = buildPatternReviewContext(filtered) +
+        "\n\n—\n이 기록들에서 내가 반복해서 고민하는 주제와 자주 빠뜨리는 경우의 수를 짚어 줘. 결정 뒤 결과가 좋았던 판단과 아쉬웠던 판단의 차이도 보여 줘.\n다음에 비슷한 고민을 할 때 먼저 확인할 질문 3개도 알려 줘.";
+      copyText(txt);
+    };
+    document.getElementById("btnLedgerNewDec").onclick = openNewDecisionAgendaModal;
+    document.getElementById("btnLedgerAutoClassify").onclick = () => {
+      let fixed = 0;
+      getDecisionAgendas().forEach(ag => {
+        const d = ensureDecision(ag);
+        const sug = suggestDecisionMeta(ag.title, ag.context);
+        let touched = false;
+        if (d.category === "기타" && sug.category) { d.category = sug.category; touched = true; }
+        if (!d.tags && sug.tags.length) { d.tags = sug.tags.join(", "); touched = true; }
+        if (d.dilemmaType === "choice" && sug.dilemmaType && sug.dilemmaType !== "choice") { d.dilemmaType = sug.dilemmaType; touched = true; }
+        if (touched) fixed++;
+      });
+      if (!fixed) { showToast("새로 자동 분류할 미정리 기록이 없어요"); return; }
+      saveState(); renderAll(); renderDecisionLedgerView();
+      showToast(`⚡ ${fixed}건의 영역·유형·태그를 자동 정리했어요`);
+    };
+    document.getElementById("btnLedgerImportJson").onclick = () => {
+      const f = document.getElementById("inImportDecisionJson");
+      f.value = ""; f.click();
+    };
+    document.getElementById("btnLedgerExportJson").onclick = () => {
+      if (!all.length) { showToast("내보낼 결정 기록이 없어요"); return; }
+      const records = all.map(ag => {
+        const d = ensureDecision(ag);
+        return {
+          id: ag.id,
+          createdAt: ag.updatedAt ? ag.updatedAt + "T00:00:00.000Z" : new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          category: d.category,
+          dilemmaType: d.dilemmaType,
+          title: ag.title,
+          situation: ag.context || "",
+          options: d.options,
+          chosenOption: d.chosenOption,
+          decidedAt: d.decidedAt,
+          confidence: d.confidence,
+          reversible: d.reversible,
+          reason: d.reason,
+          reviewDue: d.reviewDue,
+          outcome: d.outcome,
+          outcomeDate: d.outcomeDate,
+          outcomeRating: d.outcomeRating,
+          processQuality: d.processQuality,
+          wouldRepeat: d.wouldRepeat,
+          tags: d.tags,
+          status: DEC_STAGE_LABEL[d.stage] || "고민 중"
+        };
+      });
+      const payload = { app: "decision-log", name: "경우의 수", version: 2, exportedAt: new Date().toISOString(), records };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = `gyeongwoo-ui-su-${todayStr()}.json`;
+      a.click();
+      showToast(`${records.length}건의 결정 기록을 JSON으로 내보냈어요`);
+    };
+  }
+
+
+  /* ---------- View 3: 통계 · 인사이트 대시보드 ---------- */
+  function buildStatsAiSummary(st) {
+    const L = [];
+    L.push(`[내 의사결정 통계 요약] 전체 고민 ${st.total}건 (고민 중 ${st.thinking} · 결과 대기 ${st.decided} · 복기 완료 ${st.reviewed})`);
+    L.push(`- 결정 실행률: ${st.execRate}% / 복기 이행률: ${st.reviewRate}% / 선택 만족률: ${st.winRate !== null ? st.winRate + "% (" + st.goodCnt + "/" + st.rated + ")" : "아직 데이터 부족"}`);
+    if (st.avgDays !== null) L.push(`- 평균 결정 소요 기간: ${st.avgDays.toFixed(1)}일`);
+    L.push(`- 가역성 비율: 양방향(되돌리기 쉬움) ${st.revYes}건 vs 단방향(되돌리기 어려움) ${st.revNo}건`);
+    L.push(`- 영역별 고민 비중: ` + st.catStats.filter(c => c.count > 0).map(c => `${c.cat} ${c.count}건(${c.pct}%${c.winRate !== null ? ", 만족률 " + c.winRate + "%" : ""})`).join(" / "));
+    L.push(`- 고민 유형 비중: ` + st.typeStats.filter(t => t.count > 0).map(t => `${t.short} ${t.count}건(${t.pct}%)`).join(" / "));
+    if (st.topTags.length) L.push(`- 최다 반복 키워드(태그): ` + st.topTags.slice(0, 6).map(([k, v]) => `#${k}(${v})`).join(" "));
+    L.push(`- 확신도 보정: ` + st.buckets.map(b => `${b.label} ${b.total}건${b.winRate !== null ? " → 실제 만족률 " + b.winRate + "%" : ""}`).join(" | "));
+    if (st.matrix.total > 0) {
+      L.push(`- 과정×결과 매트릭스(${st.matrix.total}건): 실력(좋은과정+좋은결과) ${st.matrix.skill} · 불운(좋은과정+아쉬움) ${st.matrix.unlucky} · 행운(성급+좋은결과) ${st.matrix.lucky} · 교훈(성급+아쉬움) ${st.matrix.lesson}`);
+    }
+    return L.join("\n");
+  }
+
+  function renderDecisionStatsView() {
+    const body = document.getElementById("decModalBody");
+    const foot = document.getElementById("decModalFoot");
+    const st = computeDecisionStats();
+
+    if (!st.total) {
+      foot.style.display = "none";
+      body.innerHTML = `
+        <div class="card-block" style="text-align:center;padding:30px 18px;gap:10px;">
+          <div style="font-size:32px;line-height:1;">📊</div>
+          <div class="card-title">아직 분석할 결정 기록이 없어요</div>
+          <p class="card-desc">경우의 수 고민을 남기거나 기존 JSON 파일을 가져오면, 내가 주로 무엇을 고민하는지·확신도 대비 만족률은 어떤지 자동으로 통계화해 드립니다.</p>
+          <div class="row-gap" style="justify-content:center;margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnStatsNewDec">+ 첫 고민 남기기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnStatsImport">📥 기존 JSON 가져오기</button>
+          </div>
+        </div>`;
+      document.getElementById("btnStatsNewDec").onclick = openNewDecisionAgendaModal;
+      document.getElementById("btnStatsImport").onclick = () => { const f = document.getElementById("inImportDecisionJson"); f.value = ""; f.click(); };
+      return;
+    }
+
+    const topCat = st.catStats[0];
+    const alertsHtml = [];
+    if (st.overdueReviews.length) {
+      alertsHtml.push(`
+        <div class="stat-callout warn">
+          <b>⏰ 복기 예정일이 지난 결정 ${st.overdueReviews.length}건</b> — 지금 결과를 기록하면 통계 정확도가 올라갑니다.
+          <div class="row-gap" style="margin-top:6px;">
+            ${st.overdueReviews.slice(0, 3).map(a => `<button type="button" class="dec-auto-chip" data-stat-open="${a.id}">${esc(a.title.slice(0, 22))}</button>`).join("")}
+          </div>
+        </div>`);
+    }
+    if (st.staleReversible.length) {
+      alertsHtml.push(`
+        <div class="stat-callout">
+          <b>⚡ 5일 넘게 고민 중인 양방향(가역적) 결정 ${st.staleReversible.length}건</b> — 되돌리기 쉬운 결정은 완벽을 기다리기보다 빨리 실행하고 수정하는 편이 유리합니다.
+          <div class="row-gap" style="margin-top:6px;">
+            ${st.staleReversible.slice(0, 3).map(a => `<button type="button" class="dec-auto-chip" data-stat-open="${a.id}">${esc(a.title.slice(0, 22))}</button>`).join("")}
+          </div>
+        </div>`);
+    }
+
+    body.innerHTML = `
+      <div class="stat-kpi-grid">
+        <div class="stat-kpi">
+          <div class="k-val gold">${st.execRate}%</div>
+          <div class="k-lbl">결정 실행률</div>
+          <div class="k-sub">${st.decidedOrMore} / ${st.total}건</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val blue">${st.reviewRate}%</div>
+          <div class="k-lbl">복기 이행률</div>
+          <div class="k-sub">${st.reviewed} / ${st.decidedOrMore}건</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val green">${st.winRate !== null ? st.winRate + "%" : "-"}</div>
+          <div class="k-lbl">선택 만족률</div>
+          <div class="k-sub">${st.rated ? `👍${st.goodCnt} · 😐${st.neutralCnt} · 💭${st.regretCnt}` : "결과 판정 전"}</div>
+        </div>
+        <div class="stat-kpi">
+          <div class="k-val">${st.avgDays !== null ? st.avgDays.toFixed(1) + "일" : "-"}</div>
+          <div class="k-lbl">평균 고민 기간</div>
+          <div class="k-sub">양방향 ${st.revYes} · 단방향 ${st.revNo}</div>
+        </div>
+      </div>
+
+      ${alertsHtml.join("")}
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🧭 나는 주로 무엇을 고민하는가?</span>
+          <span style="font-size:11.5px;color:var(--gold);font-weight:700;">최다 영역 · ${esc(topCat.cat)} (${topCat.pct}%)</span>
+        </div>
+        <div class="stat-bar-list">
+          ${st.catStats.map(c => `
+            <button type="button" class="stat-bar-row clickable" data-stat-cat="${c.cat}">
+              <div class="stat-bar-top">
+                <span><span class="d-badge d-cat-${DEC_CAT_KEY[c.cat] || "etc"}">${esc(c.cat)}</span></span>
+                <span class="stat-bar-meta">${c.count}건 (${c.pct}%)${c.waiting ? ` · 대기 ${c.waiting}` : ""}${c.winRate !== null ? ` · 만족 ${c.winRate}%` : ""}</span>
+              </div>
+              <div class="stat-track"><div class="stat-fill c-${DEC_CAT_KEY[c.cat] || "etc"}" style="width:${c.pct}%"></div></div>
+            </button>`).join("")}
+        </div>
+        <div style="padding-top:6px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+          <div class="row-between">
+            <span style="font-size:12px;font-weight:700;color:var(--ink-2);">고민의 성격(유형) 분포</span>
+          </div>
+          <div class="dec-chip-row">
+            ${st.typeStats.map(t => `<span class="stat-tag-pill">${t.emoji} ${t.short} <span class="tc">${t.count}건 (${t.pct}%)</span></span>`).join("")}
+          </div>
+          ${st.topTags.length ? `
+            <span style="font-size:12px;font-weight:700;color:var(--ink-2);margin-top:2px;">자주 반복되는 주제 (클릭 시 장부 필터)</span>
+            <div class="stat-tag-cloud">
+              ${st.topTags.map(([tag, cnt]) => `<button type="button" class="stat-tag-pill" data-stat-tag="${esc(tag)}">#${esc(tag)} <span class="tc">${cnt}</span></button>`).join("")}
+            </div>` : ""}
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🎯 확신도 보정 (과신 vs 신중함 진단)</span>
+          <span style="font-size:11px;color:var(--ink-3);">예측 확신도 vs 실제 만족률</span>
+        </div>
+        <div class="stat-bar-list">
+          ${st.buckets.map(b => `
+            <div class="stat-bar-row">
+              <div class="stat-bar-top">
+                <span>${esc(b.label)}</span>
+                <span class="stat-bar-meta">전체 ${b.total}건 · 판정 ${b.rated}건${b.winRate !== null ? ` → 만족률 ${b.winRate}%` : ""}</span>
+              </div>
+              <div class="stat-track"><div class="stat-fill ${b.winRate === null ? "c-etc" : (b.winRate >= 70 ? "c-good" : "c-warn")}" style="width:${b.winRate !== null ? b.winRate : 0}%"></div></div>
+            </div>`).join("")}
+        </div>
+        <div class="stat-callout ${st.calibNote.tone}">${esc(st.calibNote.text)}</div>
+      </div>
+
+      <div class="card-block">
+        <div class="row-between">
+          <span class="card-title">🎲 과정 × 결과 복기 매트릭스 (운과 실력 분리)</span>
+          <span style="font-size:11px;color:var(--ink-3);">기록 ${st.matrix.total}건</span>
+        </div>
+        <div class="stat-matrix">
+          <div class="stat-quad q-skill">
+            <div class="q-head"><span>🏆 실력 (좋은 과정·만족)</span><span class="q-cnt">${st.matrix.skill}</span></div>
+            <div class="q-desc">재현해야 할 나의 황금 판단 패턴</div>
+          </div>
+          <div class="stat-quad q-unlucky">
+            <div class="q-head"><span>🎲 불운 (좋은 과정·아쉬움)</span><span class="q-cnt">${st.matrix.unlucky}</span></div>
+            <div class="q-desc">판단은 합리적이었음 · 결과로 자책 금지</div>
+          </div>
+          <div class="stat-quad q-lucky">
+            <div class="q-head"><span>🍀 행운 (성급함·만족)</span><span class="q-cnt">${st.matrix.lucky}</span></div>
+            <div class="q-desc">운이 좋았던 선택 · 다음엔 위험할 수 있음</div>
+          </div>
+          <div class="stat-quad q-lesson">
+            <div class="q-head"><span>🛠️ 교훈 (성급함·아쉬움)</span><span class="q-cnt">${st.matrix.lesson}</span></div>
+            <div class="q-desc">반드시 체크리스트로 막아야 할 함정</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="btnStatsAiReview">🤖 통계 기반 AI 메타 복기 회의 열기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnStatsCopy">📋 통계 복사</button>
+      </div>`;
+
+    body.querySelectorAll("[data-stat-cat]").forEach(b => {
+      b.onclick = () => {
+        ui.decCatFilter = b.dataset.statCat;
+        ui.decStageFilter = "all";
+        ui.decQuery = "";
+        ui.decView = "ledger";
+        renderDecisionModal();
+      };
+    });
+    body.querySelectorAll("[data-stat-tag]").forEach(b => {
+      b.onclick = () => {
+        ui.decCatFilter = "전체";
+        ui.decStageFilter = "all";
+        ui.decQuery = b.dataset.statTag;
+        ui.decView = "ledger";
+        renderDecisionModal();
+      };
+    });
+    body.querySelectorAll("[data-stat-open]").forEach(b => {
+      b.onclick = () => {
+        state.activeAgendaId = b.dataset.statOpen;
+        saveState(); renderAll();
+        ui.decView = "card";
+        renderDecisionModal();
+      };
+    });
+    document.getElementById("btnStatsCopy").onclick = () => copyText(buildStatsAiSummary(st));
+    document.getElementById("btnStatsAiReview").onclick = () => {
+      const all = getDecisionAgendas();
+      const summaryTxt = buildStatsAiSummary(st) + "\n\n" + buildPatternReviewContext(all.slice(0, 20));
+      const directive = "내 의사결정 통계와 누적 결정 기록을 분석해 줘. 1) 내가 에너지를 가장 많이 쓰는 고민 패턴, 2) 확신도 보정 및 과정·결과 매트릭스에서 드러나는 인지 편향, 3) 결정 품질과 속도를 동시에 높일 개인 맞춤 의사결정 원칙 3가지를 제안해 줘.";
+      const ag = {
+        id: uid("ag"),
+        title: `📊 내 의사결정 통계 메타 진단 (${st.total}건)`,
+        mode: "meeting",
+        options: [],
+        context: summaryTxt,
+        status: "active",
+        updatedAt: todayStr(),
+        attendees: state.members.slice(0, 4).map(m => m.id),
+        missions: {
+          claude: "확신도 보정·과정/결과 매트릭스 기반 인지 편향 정밀 진단",
+          gemini: "반복 고민 영역의 의사결정 시간 단축 전략과 3대 원칙 제안"
+        },
+        summary: "",
+        messages: []
+      };
+      state.agendas.unshift(ag);
+      state.activeAgendaId = ag.id;
+      ui.agTab = "active";
+      saveState(); renderAll(); closeAll();
+      const inp = document.getElementById("cmdInput");
+      inp.value = directive;
+      inp.style.height = "auto";
+      inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+      inp.focus();
+      showToast("🤖 통계 기반 메타 진단 회의를 열었어요 — ↑ 버튼으로 바로 시작하세요!");
+    };
+  }
+
+  function openNewDecisionAgendaModal() {
+    document.getElementById("inNewAgTitle").value = "";
+    document.getElementById("inNewAgCtx").value = "";
+    ["inNewAgOptA", "inNewAgOptB", "inNewAgOptC"].forEach(id => { document.getElementById(id).value = ""; });
+    newAgCatManual = false; newAgDtypeManual = false;
+    setNewAgCatUI("생활"); setNewAgDtypeUI("choice");
+    const ah = document.getElementById("newAgAutoHint"); if (ah) ah.textContent = "";
+    setNewAgMode("decision");
+    document.getElementById("newAgMemGrid").innerHTML = state.members.map((m, i) => `
+      <label class="chk-pill"><input type="checkbox" value="${m.id}" ${i < 3 ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
+    renderNewAgMissions();
+    openOverlay("modalNewAgenda");
+    setTimeout(() => document.getElementById("inNewAgTitle").focus(), 60);
+  }
+
+  // Decision Ledger event bindings
+  document.getElementById("btnStageLedger").addEventListener("click", () => openDecisionLedger());
+  document.getElementById("btnFoldLedger").addEventListener("click", () => openDecisionLedger());
+  document.getElementById("decisionStripMount").addEventListener("click", e => {
+    if (e.target.closest("#btnStripLedger")) openDecisionLedger("card");
+    else if (e.target.closest("#btnStripExtract")) triggerDecisionExtraction(getAgenda());
+  });
+  document.getElementById("decViewTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-dec-view]");
+    if (!b) return;
+    ui.decView = b.dataset.decView;
+    renderDecisionModal();
+  });
+  document.getElementById("btnCopyDecExtPrompt").addEventListener("click", () => {
+    copyText(document.getElementById("decExtPromptBox").value);
+  });
+  document.getElementById("btnDecExtBack").addEventListener("click", () => openDecisionLedger("card"));
+  document.getElementById("btnDecExtApply").addEventListener("click", () => {
+    const ag = getAgenda();
+    if (!ag) return;
+    const raw = document.getElementById("decExtJsonBox").value;
+    if (applyExtractedJsonToAgenda(ag, raw)) openDecisionLedger("card");
+  });
+  document.getElementById("inImportDecisionJson").addEventListener("change", e => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const items = parseDecisionJsonText(r.result);
+      if (!items.length) { showToast("가져올 경우의 수 기록이 없습니다"); return; }
+      let added = 0, updated = 0;
+      const defaultAtt = state.members.slice(0, 3).map(m => m.id);
+      items.forEach(it => {
+        const title = it.title || "(제목 없는 고민)";
+        const id = it.id || uid("ag-dec");
+        const existing = state.agendas.find(a => a.id === id);
+        if (existing) {
+          existing.title = title;
+          existing.context = it.context || existing.context;
+          existing.mode = "decision";
+          existing.decision = cleanDecisionObj(it.decision);
+          existing.options = existing.decision.options.map(o => o.name).filter(Boolean);
+          existing.updatedAt = (it.createdAt || "").slice(0, 10) || todayStr();
+          updated++;
+        } else {
+          state.agendas.unshift({
+            id,
+            title,
+            mode: "decision",
+            options: it.decision.options.map(o => o.name).filter(Boolean),
+            decision: cleanDecisionObj(it.decision),
+            context: it.context || "",
+            status: it.decision.stage === "reviewed" ? "archived" : "active",
+            updatedAt: (it.createdAt || "").slice(0, 10) || todayStr(),
+            attendees: defaultAtt.slice(),
+            missions: {},
+            summary: "",
+            messages: []
+          });
+          added++;
+        }
+      });
+      saveState(); renderAll();
+      ui.decView = "ledger";
+      renderDecisionModal();
+      showToast(`📥 경우의 수 ${added}건 추가${updated ? ` · ${updated}건 갱신` : ""}`);
+    };
+    r.readAsText(f);
+  });
 
   /* ==========================================================================
      INIT
