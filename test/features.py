@@ -198,18 +198,18 @@ def main():
               title_val == "가민 워치 운동 루틴 정리" and "주 3회" in ctx_val and checked == ["kkum", "gpt"],
               f"title={title_val!r} attendees={checked}")
         check("agenda_view.missions_restored", any("부담 없는 아침" in v for v in mission_vals), f"{mission_vals}")
-        check("agenda_view.does_not_switch_until_open",
-              page.inner_text("#hdrTitle") == header_before, page.inner_text("#hdrTitle"))
+        check("agenda_view.card_switches_current",
+              page.inner_text("#hdrTitle") == "가민 워치 운동 루틴 정리", page.inner_text("#hdrTitle"))
         page.screenshot(path=str(OUT / "agenda-view-modal.png"))
 
-        # 수정 저장 (모달만 닫히고 활성 안건은 그대로)
+        # 수정 저장 (모달만 닫히고, 방금 고른 안건이 계속 지금 안건)
         page.fill("#inAgViewCtx", "주 3회 30분 유산소 + 주 2회 근력 — 아침 7시로 확정.")
         page.click("#btnSaveAgendaView")
         page.wait_for_timeout(300)
         saved_ctx = page.evaluate(
             "JSON.parse(localStorage.getItem('jeju-ai-office/hanji-toss-v2')).agendas.find(a => a.id === 'ag-garmin').context")
         check("agenda_view.save_persists", "아침 7시로 확정" in saved_ctx, saved_ctx)
-        check("agenda_view.save_keeps_active", page.inner_text("#hdrTitle") == header_before,
+        check("agenda_view.save_keeps_active", page.inner_text("#hdrTitle") == "가민 워치 운동 루틴 정리",
               page.inner_text("#hdrTitle"))
 
         # 다시 열어 '이 안건 회의실로 열기' → 안건 전환

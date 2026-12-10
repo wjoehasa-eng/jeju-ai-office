@@ -845,6 +845,18 @@
   .ag-item.active { border-color: var(--gold); }
   .ag-item-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
   .ag-item-m { font-size: 11.5px; color: var(--ink-3); display: flex; gap: 6px; }
+  .ag-row { display: flex; align-items: stretch; gap: 6px; }
+  .ag-now { font-size: 10.5px; font-weight: 700; color: #141920; background: var(--gold); padding: 1px 6px; border-radius: 999px; vertical-align: 1px; }
+  .ag-row .ag-item { flex: 1; min-width: 0; }
+  .ag-del {
+    flex: 0 0 40px; width: 40px; min-height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; line-height: 1;
+    border-radius: var(--radius-md);
+    background: var(--bg); border: 1px solid var(--border); color: var(--ink-3);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .ag-del:hover, .ag-del:focus-visible { border-color: rgba(224, 108, 108, 0.65); color: var(--danger); background: rgba(224, 108, 108, 0.12); }
 
   .grp-label { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-top: 2px; }
   .mem-card {
@@ -1779,7 +1791,7 @@
     </div>
     <p class="card-desc" id="hideCounselHint" hidden></p>
     <button type="button" class="btn btn-primary btn-full" id="btnOpenNewAgenda">+ 새 안건 열기</button>
-    <p class="ag-note">카드를 누르면 처음 열 때 입력한 내용이 뜹니다 — 고쳐서 저장하거나 그 안건 회의실로 바로 열 수 있어요.</p>
+    <p class="ag-note">카드를 누르면 그 안건으로 바로 바뀌고(헤더·회의록도 함께 전환), 처음 열 때 입력한 내용이 뜹니다 — 고쳐서 저장하거나 그 안건 회의실로 열 수 있어요. 오른쪽 🗑 은 그 안건을 바로 삭제합니다.</p>
     <div id="agListMount" style="display:flex;flex-direction:column;gap:8px;"></div>
   </div>
   <div class="sheet-foot" id="agFootMount"></div>
@@ -2246,10 +2258,29 @@
     <div class="agv-meta" id="agViewMeta"></div>
   </div>
   <div class="sheet-foot">
+    <div class="row-gap" style="justify-content:space-between;">
+      <button type="button" class="btn btn-danger" id="btnDelAgendaView">🗑 이 안건 삭제</button>
+      <div class="row-gap">
+        <button type="button" class="btn btn-soft" data-close>닫기</button>
+        <button type="button" class="btn btn-outline" id="btnSaveAgendaView">수정 저장</button>
+        <button type="button" class="btn btn-primary" id="btnOpenAgendaRoom">이 안건 회의실로 열기 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL: CONFIRM (앱 안에서 묻는 확인 창 — 브라우저 confirm 은 앱·모바일에서 막히거나 보이지 않습니다) -->
+<div class="modal" id="modalConfirm" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cfTitle">
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="cfTitle">확인</h2>
+    <button type="button" class="icon-btn" id="cfX" aria-label="취소">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="card-desc" id="cfMsg" style="font-size:13px;line-height:1.6;"></p>
+  </div>
+  <div class="sheet-foot">
     <div class="row-gap" style="justify-content:flex-end;">
-      <button type="button" class="btn btn-soft" data-close>닫기</button>
-      <button type="button" class="btn btn-outline" id="btnSaveAgendaView">수정 저장</button>
-      <button type="button" class="btn btn-primary" id="btnOpenAgendaRoom">이 안건 회의실로 열기 →</button>
+      <button type="button" class="btn btn-soft" id="cfCancel">취소</button>
+      <button type="button" class="btn btn-danger" id="cfOk">삭제</button>
     </div>
   </div>
 </div>
@@ -5570,17 +5601,24 @@
       ? list.map(a => {
           const mm = agModeMeta(a);
           const maskedRow = mindLocked() && agMode(a) === "counsel";
+          const rowTitle = maskedRow ? "상담 안건 (잠김)" : a.title;
+          const isCur = a.id === state.activeAgendaId;
           return `
-          <button type="button" class="ag-item ${a.id === state.activeAgendaId ? "active" : ""}" data-sel-ag="${a.id}">
-            <span class="ag-item-t">${mm.emoji} ${esc(maskedRow ? "상담 안건 (잠김)" : a.title)}</span>
-            <span class="ag-item-m"><span>${mm.label}</span><span>·</span><span>참석 ${(a.attendees || []).length}명</span><span>·</span><span>${esc(maskedRow ? "🔒" : (a.updatedAt || ""))}</span></span>
-          </button>`;
+          <div class="ag-row">
+            <button type="button" class="ag-item ${isCur ? "active" : ""}" data-sel-ag="${a.id}"${isCur ? ' aria-current="true"' : ""}>
+              <span class="ag-item-t">${mm.emoji} ${esc(rowTitle)}${isCur ? ' <span class="ag-now">지금</span>' : ""}</span>
+              <span class="ag-item-m"><span>${mm.label}</span><span>·</span><span>참석 ${(a.attendees || []).length}명</span><span>·</span><span>${esc(maskedRow ? "🔒" : (a.updatedAt || ""))}</span></span>
+            </button>
+            <button type="button" class="ag-del" data-del-ag="${a.id}" aria-label="${esc(rowTitle)} 안건 삭제" title="안건 삭제">🗑</button>
+          </div>`;
         }).join("")
       : `<div style="text-align:center;padding:24px;font-size:12.5px;color:var(--ink-3);">${hiddenList.length ? "가려진 상담 안건만 있습니다." : "해당 상태의 안건이 없습니다."}</div>`;
 
     const ag = getAgenda();
     if (!ag) { document.getElementById("agFootMount").innerHTML = ""; return; }
+    const footTitle = (mindLocked() && agMode(ag) === "counsel") ? "상담 안건 (잠김)" : ag.title;
     document.getElementById("agFootMount").innerHTML = `
+      <p class="ag-note" style="margin:0;">지금 안건: <b>${esc(footTitle)}</b></p>
       <div class="row-gap">
         <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnCompress">🗜️ 중간 요약 압축</button>
         <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnExportMd">⬇️ 마크다운(.md)</button>
@@ -5993,6 +6031,77 @@
       `${modeLabel} · ${st} · 참석 ${att.length}명 · 회의록 ${(ag.messages || []).length}건 · 최근 ${ag.updatedAt || "-"}${ag.id === state.activeAgendaId ? " · 지금 열려 있는 안건" : ""}`;
     openOverlay("modalAgendaView");
   }
+  /* ---------------------------------------------------------------- 안건 선택 · 삭제
+     · 카드를 누르면 그 안건이 '지금 안건'으로 바뀝니다(헤더·무대·회의록 함께 전환).
+     · 삭제는 항목마다 붙은 🗑 / 조회 모달의 [이 안건 삭제] / 서랍 하단 [삭제] 세 곳에서,
+       모두 같은 인앱 확인 창을 거칩니다. 브라우저 confirm 은 앱·PWA에서 막히고,
+       예전 '한 번 더 누르면 삭제'는 누가 지워지는지 보이지 않았습니다. */
+  let delTargetId = "";
+  function agendaLabel(ag) {
+    return (mindLocked() && agMode(ag) === "counsel") ? "상담 안건 (잠김)" : String(ag.title || "제목 없는 안건");
+  }
+  function selectAgenda(id) {
+    const ag = state.agendas.find(a => a.id === id);
+    if (!ag || state.activeAgendaId === id) return;
+    state.activeAgendaId = id;
+    saveState(); renderAll(); renderAgendaDrawer();
+  }
+  function closeConfirm() {
+    const m = document.getElementById("modalConfirm");
+    if (!m) return;
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".drawer.open, .modal.open, .popover.open")) document.getElementById("scrim").classList.remove("open");
+  }
+  function askDeleteAgenda(id) {
+    const ag = state.agendas.find(a => a.id === id);
+    if (!ag) return;
+    delTargetId = id;
+    const n = (ag.messages || []).length;
+    const locked = mindLocked() && agMode(ag) === "counsel";
+    const extra = n ? (locked ? " 상담 기록도 함께 사라집니다." : ` 회의록 ${n}건도 함께 사라집니다.`) : "";
+    document.getElementById("cfTitle").textContent = "안건 삭제";
+    document.getElementById("cfMsg").innerHTML = `「<b>${esc(agendaLabel(ag))}</b>」 안건을 삭제할까요?${extra} 되돌릴 수 없습니다.`;
+    const ok = document.getElementById("cfOk");
+    ok.textContent = "삭제";
+    ok.className = "btn btn-danger";
+    const m = document.getElementById("modalConfirm");
+    document.getElementById("scrim").classList.add("open");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    try { ok.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function deleteAgendaById(id) {
+    const ag = state.agendas.find(a => a.id === id);
+    if (!ag) return false;
+    const tab = ag.status;
+    const same = state.agendas.filter(a => a.status === tab);
+    const pos = same.findIndex(a => a.id === id);
+    state.agendas = state.agendas.filter(a => a.id !== id);
+    if (state.activeAgendaId === id) {
+      const rest = same.filter(a => a.id !== id);
+      const next = rest[pos] || rest[pos - 1] || state.agendas[0] || null;
+      state.activeAgendaId = next ? next.id : "";
+      /* 지운 안건과 상태 탭이 달라 목록이 비어 보이지 않게, 다음 안건의 탭으로 맞춥니다. */
+      if (next && !rest.length) ui.agTab = next.status;
+    }
+    if (ui.viewAgendaId === id) ui.viewAgendaId = "";
+    if (agv.id === id) agv = { id: "", mode: "meeting", missions: {} };
+    saveState();
+    renderAll();
+    renderAgendaDrawer();
+    return true;
+  }
+  function runDeleteAgenda() {
+    const id = delTargetId;
+    delTargetId = "";
+    if (!id) return;
+    const fromView = document.getElementById("modalAgendaView").classList.contains("open");
+    if (!deleteAgendaById(id)) return;
+    if (fromView) openOverlay("drawerAgenda");
+    showToast("안건을 삭제했어요");
+  }
+
   function saveAgendaView(openRoom) {
     const ag = state.agendas.find(a => a.id === agv.id);
     if (!ag) return;
@@ -6312,7 +6421,7 @@
     if (el) { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); }
   }
 
-  const cancelCloseAll = () => { ui.bridgeQueue = []; ui.bridgeTotal = 0; closeAll(); };
+  const cancelCloseAll = () => { ui.bridgeQueue = []; ui.bridgeTotal = 0; delTargetId = ""; closeAll(); };
   document.getElementById("scrim").addEventListener("click", cancelCloseAll);
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", cancelCloseAll));
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
@@ -6445,10 +6554,17 @@
     renderAgendaDrawer();
   });
   document.getElementById("agListMount").addEventListener("click", e => {
+    const del = e.target.closest("[data-del-ag]");
+    if (del) { askDeleteAgenda(del.dataset.delAg); return; }
     const it = e.target.closest("[data-sel-ag]");
     if (!it) return;
+    selectAgenda(it.dataset.selAg);
     openAgendaView(it.dataset.selAg);
   });
+  /* 인앱 확인 창 (안건 삭제 공통) */
+  document.getElementById("cfCancel").addEventListener("click", closeConfirm);
+  document.getElementById("cfX").addEventListener("click", closeConfirm);
+  document.getElementById("cfOk").addEventListener("click", () => { closeConfirm(); runDeleteAgenda(); });
 
   // Agenda View Modal (안건 서랍 카드 → 처음 입력한 내용 조회·수정)
   document.getElementById("agViewMode").addEventListener("click", e => {
@@ -6462,6 +6578,7 @@
   });
   document.getElementById("btnSaveAgendaView").addEventListener("click", () => saveAgendaView(false));
   document.getElementById("btnOpenAgendaRoom").addEventListener("click", () => saveAgendaView(true));
+  document.getElementById("btnDelAgendaView").addEventListener("click", () => { if (agv.id) askDeleteAgenda(agv.id); });
   document.getElementById("agFootMount").addEventListener("click", e => {
     const ag = getAgenda();
     if (!ag) return;
@@ -6481,15 +6598,7 @@
       showToast("마크다운(.md) 파일을 저장했어요");
       return;
     }
-    if (e.target.id === "btnDelAgenda") {
-      const btn = e.target;
-      if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "한 번 더 누르면 삭제"; setTimeout(() => { delete btn.dataset.armed; btn.textContent = "삭제"; }, 2500); return; }
-      state.agendas = state.agendas.filter(x => x.id !== ag.id);
-      state.activeAgendaId = state.agendas[0]?.id || null;
-      saveState(); renderAll(); renderAgendaDrawer();
-      showToast("안건을 삭제했어요");
-      return;
-    }
+    if (e.target.id === "btnDelAgenda") { askDeleteAgenda(ag.id); return; }
     const stB = e.target.closest("[data-ag-st]");
     if (stB) {
       ag.status = stB.dataset.agSt;
@@ -11116,6 +11225,8 @@
     snapshot() {
       return {
         spaceId: ui.spaceId,
+        activeAgendaId: state.activeAgendaId || "",
+        openAgendaId: ui.viewAgendaId || "",
         meetingActive: ui.meetingActive,
         meetingUntil: ui.meetingUntil,
         busy: ui.busy,

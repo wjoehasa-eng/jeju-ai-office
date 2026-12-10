@@ -1,0 +1,92 @@
+{
+  "sample_agendas": [
+    "이번 주말 가족 나들이 코스 결정",
+    "가민 워치 운동 루틴 정리"
+  ],
+  "rows": [
+    "상담 C",
+    "상담 B",
+    "상담 A",
+    "이번 주말 가족 나들이 코스 결정"
+  ],
+  "three_counsel_rows_with_delete": "ok",
+  "after_select": {
+    "active": "ag-mxh2wf2bqn90",
+    "expect": "ag-mxh2wf2bqn90"
+  },
+  "now_row": [
+    "🕯️ 상담 B"
+  ],
+  "card_click_switches_current": "ok",
+  "confirm_msg_cancel_case": "「상담 A」 안건을 삭제할까요? 되돌릴 수 없습니다.",
+  "delete_confirm_cancel_keeps": "ok",
+  "delete_b": {
+    "before": [
+      "상담 C",
+      "상담 B",
+      "상담 A",
+      "이번 주말 가족 나들이 코스 결정",
+      "가민 워치 운동 루틴 정리"
+    ],
+    "after": [
+      "상담 C",
+      "상담 A",
+      "이번 주말 가족 나들이 코스 결정",
+      "가민 워치 운동 루틴 정리"
+    ]
+  },
+  "delete_row_targets_that_row": "ok",
+  "delete_from_view": {
+    "before": [
+      "상담 C",
+      "상담 A",
+      "이번 주말 가족 나들이 코스 결정",
+      "가민 워치 운동 루틴 정리"
+    ],
+    "after": [
+      "상담 A",
+      "이번 주말 가족 나들이 코스 결정",
+      "가민 워치 운동 루틴 정리"
+    ]
+  },
+  "delete_from_view_modal": "ok",
+  "foot_vs_current": [
+    "지금 안건: 상담 A",
+    "상담 A"
+  ],
+  "confirm_msg_footer": "「상담 A」 안건을 삭제할까요? 되돌릴 수 없습니다.",
+  "footer_delete_matches_current": "ok",
+  "delete_last_agenda": "ok",
+  "reload_keeps_deleted": "ok",
+  "mobile_rows": {
+    "lw": 318,
+    "sw": 318,
+    "wide": [
+      [
+        318,
+        318
+      ],
+      [
+        318,
+        318
+      ],
+      [
+        318,
+        318
+      ]
+    ],
+    "del": [
+      40,
+      60
+    ]
+  },
+  "mobile_rows_fit": "ok",
+  "mobile_after": [
+    "모바일 상담 2",
+    "이번 주말 가족 나들이 코스 결정",
+    "가민 워치 운동 루틴 정리"
+  ],
+  "mobile_select_then_delete": "ok",
+  "errors": [],
+  "failures": []
+}
