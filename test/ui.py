@@ -1,20 +1,21 @@
 """
-제주 AI 비서실 — 5개 공간 무대 · 캐릭터 · 안건 모드 통합 검증 (Playwright)
+제주 AI 비서실 — 6개 공간 무대 · 캐릭터 · 안건 모드 통합 검증 (Playwright)
 ================================================================================
 로컬에서 앱을 띄우고 **데스크톱(1280px)** 과 **모바일(390px)** 두 화면을 모두 확인합니다.
 
 확인 항목
-  1) 5개 공간 탭 · 무대 위 '배경 이미지 적용' 버튼 제거
-  2) 5개 배경이 모두 코드로 그려지고(캔버스 픽셀 해시) 서로 다름
+  1) 6개 공간 탭 · 무대 위 '배경 이미지 적용' 버튼 제거
+  2) 6개 배경이 모두 코드로 그려지고(캔버스 픽셀 해시) 서로 다름
   3) 캐릭터 크기(1.6~1.8배) · 큰 이름표(11px 이상, 20px 이상) · 이름표가 서로 겹치지 않게 쌓임
   4) 탭 · 좌우 화살표 · 좌우 스와이프로 공간 이동
   5) 자율 산책(위치 변화 · 공간 분산)과 말풍선
   6) 회의 집합: 지시 전송/모임 시 참석자가 안건 공간으로 모여 착석
   7) 설정 → 개별 설정의 모델 드롭다운(기본·대표 모델 + 맨 아래 직접 입력)
   8) 안건 모드 3종: 경우의 수(선택지 → 프롬프트 비교 지시 · 데모 추천), 마음상담(→ 상담실)
-  9) 상담 안건 숨기기 토글(목록 가림 · 헤더 가림)
- 10) 모바일 레이아웃(가로 넘침 없음, 탭·이름표·설정 드롭다운)
- 11) 콘솔/페이지 오류 0건
+  9) 결정의 방: 무대 장부 버튼 → 경우의 수 장부(현재 카드·전체 장부·통계) 열림
+ 10) 상담 안건 숨기기 토글(목록 가림 · 헤더 가림)
+ 11) 모바일 레이아웃(가로 넘침 없음, 탭 6개가 한 줄, 이름표·설정 드롭다운)
+ 12) 콘솔/페이지 오류 0건
 
 실행:  python3 test/ui.py
 결과·스크린샷: verification/2026-12-09-spaces/
@@ -40,7 +41,7 @@ errors, failures, report = [], [], {}
 
 SPACES = [
     ("meeting", "회의실"), ("field", "운동장"), ("trail", "산책로"),
-    ("cafe", "카페"), ("counsel", "상담실"),
+    ("cafe", "카페"), ("counsel", "상담실"), ("decision", "결정의 방"),
 ]
 
 
@@ -145,7 +146,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
 
     def basics():
         assert page.title() == "제주 AI 비서실"
-        assert page.locator("#spaceBar .space-tab").count() == 5, "공간 탭이 5개가 아닙니다"
+        assert page.locator("#spaceBar .space-tab").count() == len(SPACES), "공간 탭 수가 맞지 않습니다"
         assert page.locator("#stageUploadPill").count() == 0, "무대 위 배경 이미지 버튼이 남아 있습니다"
         assert page.locator("#stageBox #inQuickBg").count() == 0
         assert page.locator(".stage-label").count() == 6, "이름표 6개가 아닙니다"
@@ -179,17 +180,19 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
             assert st["sd"] > 8, f"{name} 배경이 거의 비어 있습니다 {st}"
             hashes[sid] = st["hash"]
             page.screenshot(path=str(OUT / f"02-space-{sid}.png"))
-        assert len(set(hashes.values())) == 5, f"공간 배경이 서로 다르지 않습니다 {hashes}"
+        assert len(set(hashes.values())) == len(SPACES), f"공간 배경이 서로 다르지 않습니다 {hashes}"
 
     step("spaces_render", spaces_render)
 
     def arrows_and_swipe():
-        page.click("#btnSpacePrev")
+        page.click("#btnSpacePrev")            # 회의실(첫)에서 이전 → 결정의 방(마지막)으로 순환
         page.wait_for_timeout(650)
-        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "cafe"
-        page.click("#btnSpaceNext")
+        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "decision"
+        page.click("#btnSpaceNext")            # 결정의 방 → 회의실
         page.wait_for_timeout(650)
-        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "counsel"
+        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "meeting"
+        page.click("#btnSpacePrev")            # 다시 결정의 방(마지막 공간)으로
+        page.wait_for_timeout(650)
         box = page.locator("#stageBox").bounding_box()
         cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
         page.mouse.move(cx + 120, cy)
@@ -198,15 +201,15 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         page.mouse.up()
         page.wait_for_timeout(700)
         report["after_swipe"] = page.evaluate("() => window.__jeju.snapshot().spaceId")
-        # 상담실(마지막)에서 왼쪽으로 넘기면 첫 공간(회의실)으로 순환합니다
+        # 결정의 방(마지막)에서 왼쪽으로 넘기면 첫 공간(회의실)으로 순환합니다
         assert report["after_swipe"] == "meeting", report["after_swipe"]
-        # 오른쪽으로 넘기면 다시 상담실
+        # 오른쪽으로 넘기면 다시 결정의 방
         page.mouse.move(cx - 120, cy)
         page.mouse.down()
         page.mouse.move(cx + 120, cy, steps=10)
         page.mouse.up()
         page.wait_for_timeout(700)
-        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "counsel"
+        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "decision"
 
     step("arrows_and_swipe", arrows_and_swipe)
 
@@ -237,7 +240,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
             if _ % 4 == 3:
                 cur = page.evaluate("() => window.__jeju.snapshot().spaceId")
                 idx = SPACES.index(next(s for s in SPACES if s[0] == cur))
-                page.evaluate(f"() => window.__jeju.setSpace('{SPACES[(idx + 1) % 5][0]}')")
+                page.evaluate(f"() => window.__jeju.setSpace('{SPACES[(idx + 1) % len(SPACES)][0]}')")
         report["idle_bubble"] = seen
         assert seen, "말풍선이 20초 안에 나타나지 않았습니다"
         page.screenshot(path=str(OUT / "03-idle-bubble.png"))
@@ -257,6 +260,30 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         page.screenshot(path=str(OUT / "04-gathered.png"))
 
     step("gather_on_send", gather_on_send)
+
+    def decision_ledger():
+        page.click('#spaceBar [data-space="decision"]')
+        page.wait_for_timeout(750)
+        assert page.evaluate("() => window.__jeju.snapshot().spaceId") == "decision"
+        st = canvas_stats(page)
+        report["space_decision"] = st
+        assert st["sd"] > 8, f"결정의 방 배경이 거의 비어 있습니다 {st}"
+        page.screenshot(path=str(OUT / "06-decision-room.png"))
+        page.click("#btnStageLedger")
+        page.wait_for_timeout(400)
+        assert page.get_attribute("#modalDecisionLedger", "aria-hidden") == "false", "장부가 열리지 않았습니다"
+        for view in ["card", "ledger", "stats"]:
+            page.click(f'#decViewTabs [data-dec-view="{view}"]')
+            page.wait_for_timeout(350)
+            body = page.inner_text("#decModalBody")
+            report[f"ledger_{view}"] = len(body)
+            assert len(body.strip()) > 40, (view, body[:80])
+            page.screenshot(path=str(OUT / f"07-ledger-{view}.png"))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(300)
+        assert page.get_attribute("#modalDecisionLedger", "aria-hidden") == "true", "장부가 닫히지 않았습니다"
+
+    step("decision_ledger", decision_ledger)
 
     def model_dropdown():
         page.click("#btnOpenSettings")
@@ -399,7 +426,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         assert bar[1] <= bar[0] + 2, bar
         tabs = mp.evaluate("""() => [...document.querySelectorAll('#spaceBar .space-tab')].map(b => Math.round(b.getBoundingClientRect().width))""")
         report["mobile_tabs"] = tabs
-        assert len(tabs) == 5 and sum(tabs) <= bar[0], tabs
+        assert len(tabs) == len(SPACES) and sum(tabs) <= bar[0], tabs
         lab = mp.evaluate("""() => { const l = document.querySelector('.stage-label.on'); const cs = getComputedStyle(l); return { font: parseFloat(cs.fontSize), h: l.getBoundingClientRect().height }; }""")
         report["mobile_label"] = lab
         assert lab["font"] >= 11 and lab["h"] >= 20, lab

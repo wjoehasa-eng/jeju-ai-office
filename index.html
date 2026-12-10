@@ -1016,9 +1016,11 @@
   /* ==========================================================================
      6TH SPACE & DECISION LEDGER (경우의 수 장부 통합)
      ========================================================================== */
+  /* 좁은 화면에서 6개 탭이 가로 스크롤 없이 한 줄에 다 들어가도록 (360px 기준 확인) */
   @media (max-width: 480px) {
-    .space-tab { font-size: 10.5px; padding: 0 5px; gap: 2px; }
-    .space-tab .sp-em { font-size: 11.5px; }
+    .space-bar { gap: 2px; padding: 2px; }
+    .space-tab { font-size: 10px; padding: 0 3px; gap: 1px; }
+    .space-tab .sp-em { font-size: 10.5px; }
   }
   .stage-ledger-btn {
     position: absolute;
