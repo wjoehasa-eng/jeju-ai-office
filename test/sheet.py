@@ -77,6 +77,21 @@ SEED = [
         "tags": "",
         "status": "결정 완료",
     },
+    {
+        "id": "dl_seed_3",
+        "createdAt": "2026-12-08T00:00:00.000Z",
+        "updatedAt": "2026-12-08T10:00:00.000Z",
+        "category": "돈",
+        "title": "중고 SUV 살까",
+        "situation": "",
+        "optionsJson": "[{\"name\":\"A안 — 산다\",\"pros\":\"\",\"cons\":\"\",\"condition\":\"\",\"recommended\":true}]",
+        "chosenOption": "",
+        "reason": "",
+        "outcome": "",
+        "outcomeDate": "",
+        "tags": "차",
+        "status": "고민 중",
+    },
 ]
 
 STATE = {"rows": [dict(r) for r in SEED], "log": [], "fail_load": False}
@@ -249,6 +264,9 @@ with sync_playwright() as pw:
     if a2:
         check("시드2 단계 결정 완료", a2["stage"] == "decided", a2["stage"])
         check("시드2 최종 선택", a2["chosen"] == "A안 — 옮긴다", a2["chosen"])
+    a3 = by_id(page, "dl_seed_3")
+    check("optionsJson 만 있는 줄도 선택지로 풀림", bool(a3) and a3["optionCount"] == 1,
+          str(a3 and a3["optionCount"]))
 
     page.evaluate("() => window.__jeju.openLedger('ledger')")
     page.wait_for_timeout(500)

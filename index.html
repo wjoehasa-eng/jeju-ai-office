@@ -6354,13 +6354,23 @@
       status: DEC_STAGE_LABEL[d.stage] || "고민 중"
     };
   }
+  /** 시트 한 줄의 선택지 — 배열로 와도, optionsJson 문자열로 와도 받습니다. */
+  function syRowOptions(r) {
+    if (!r) return [];
+    if (Array.isArray(r.options)) return r.options;
+    const raw = r.optionsJson || r.options_json || "";
+    if (typeof raw === "string" && raw.trim()) {
+      try { const p = JSON.parse(raw); if (Array.isArray(p)) return p; } catch (e) {}
+    }
+    return [];
+  }
   /** 시트에서 받은 한 줄 → 같은 모양(내용 비교용). */
   function syCanonRow(r) {
     return {
       category: DEC_CATS.includes(r.category) ? r.category : decCatOf(r.category),
       title: String(r.title || "").trim().slice(0, 200),
       situation: String(r.situation || "").trim().slice(0, 4000),
-      options: syNormOpts(r.options),
+      options: syNormOpts(syRowOptions(r)),
       chosenOption: String(r.chosenOption || "").trim().slice(0, 200),
       reason: String(r.reason || "").slice(0, 4000),
       outcome: String(r.outcome || "").slice(0, 4000),
@@ -6413,7 +6423,7 @@
       stage: stage,
       createdAt: cur.createdAt || day(r.createdAt) || todayStr(),
       decidedAt: cur.decidedAt || (stage !== "thinking" ? (day(r.updatedAt) || day(r.createdAt)) : ""),
-      options: Array.isArray(r.options) ? r.options : [],
+      options: syRowOptions(r),
       chosenOption: r.chosenOption,
       confidence: cur.confidence,
       reversible: cur.reversible,
