@@ -1899,7 +1899,11 @@
       </div>
       <p class="card-desc">4자리 PIN을 정하면 <b>상담실 요약·마음기록 장부·합동회의 자료·상담 회의록</b>이 가려지고 PIN을 넣어야 다시 보입니다. PIN은 평문으로 저장하지 않고 <b>SHA-256 해시</b>로만 이 기기에 남깁니다(잊으면 되돌릴 수 없으니 잊지 마세요).</p>
       <div class="field">
-        <label for="inPin1">PIN 4자리</label>
+        <label for="inPinCur">현재 PIN (해제·변경할 때만)</label>
+        <input type="password" class="input" id="inPinCur" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="letter-spacing:6px;" />
+      </div>
+      <div class="field">
+        <label for="inPin1">새 PIN 4자리</label>
         <div class="row-gap">
           <input type="password" class="input" id="inPin1" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="flex:1;letter-spacing:6px;" />
           <input type="password" class="input" id="inPin2" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="한 번 더" style="flex:1;letter-spacing:6px;" />
@@ -8705,6 +8709,16 @@
     if (sec) setTimeout(() => { try { sec.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }, 120);
     showToast("PIN 4자리를 정하면 한 번에 잠글 수 있어요");
   }
+  /** 현재 PIN이 맞는지 확인합니다(설정·해제는 현재 PIN을 아는 사람만). */
+  function mindCheckCurrentPin(say) {
+    const cur = (document.getElementById("inPinCur") || {}).value || "";
+    if (!PRIV.hash) return Promise.resolve(true);
+    if (!/^\d{4}$/.test(cur)) { say("현재 PIN 4자리를 먼저 넣어 주세요", true); return Promise.resolve(false); }
+    return mindSha256(cur).then(h => {
+      if (h !== PRIV.hash) { say("현재 PIN이 맞지 않습니다", true); return false; }
+      return true;
+    }).catch(() => false);
+  }
   function mindPinSetFromInputs() {
     const a = (document.getElementById("inPin1") || {}).value || "";
     const b = (document.getElementById("inPin2") || {}).value || "";
@@ -8712,24 +8726,32 @@
     const say = (t, bad) => { if (msg) { msg.textContent = t; msg.className = "fb-status" + (bad ? " err" : ""); } showToast(t); };
     if (!/^\d{4}$/.test(a)) { say("PIN은 숫자 4자리로 정해 주세요", true); return; }
     if (a !== b) { say("두 번 넣은 PIN이 서로 다릅니다", true); return; }
-    mindSha256(a).then(h => {
-      mindSavePin(h);
-      PRIV.locked = false;
-      const i1 = document.getElementById("inPin1"); if (i1) i1.value = "";
-      const i2 = document.getElementById("inPin2"); if (i2) i2.value = "";
-      mindRenderSettings();
-      renderAll();
-      say("PIN을 설정했어요. 🔒 버튼으로 잠그면 상담 자료가 가려집니다", false);
+    return mindCheckCurrentPin(say).then(okCheck => {
+      if (!okCheck) return;
+      return mindSha256(a).then(h => {
+        mindSavePin(h);
+        PRIV.locked = false;
+        ["inPinCur", "inPin1", "inPin2"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+        mindRenderSettings();
+        renderAll();
+        say("PIN을 설정했어요. 🔒 버튼으로 잠그면 상담 자료가 가려집니다", false);
+      });
     }).catch(err => say(String((err && err.message) || err), true));
   }
   function mindPinClear() {
     if (!PRIV.hash) { showToast("PIN이 설정되어 있지 않습니다"); return; }
-    if (!confirm("PIN 잠금을 해제할까요?\n\n· 이 기기에 저장된 PIN 해시를 지웁니다.\n· 마음기록은 그대로 남습니다.")) return;
-    mindSavePin("");
-    PRIV.locked = false;
-    mindRenderSettings();
-    renderAll();
-    showToast("PIN 잠금을 해제했어요");
+    const msg = document.getElementById("pinInfo");
+    const say = (t, bad) => { if (msg) { msg.textContent = t; msg.className = "fb-status" + (bad ? " err" : ""); } showToast(t); };
+    return mindCheckCurrentPin(say).then(okCheck => {
+      if (!okCheck) return;
+      if (!confirm("PIN 잠금을 해제할까요?\n\n· 이 기기에 저장된 PIN 해시를 지웁니다.\n· 마음기록은 그대로 남습니다.")) return;
+      mindSavePin("");
+      PRIV.locked = false;
+      const cur = document.getElementById("inPinCur"); if (cur) cur.value = "";
+      mindRenderSettings();
+      renderAll();
+      showToast("PIN 잠금을 해제했어요");
+    });
   }
   function mindRenderSettings() {
     const badge = document.getElementById("pinBadge");
