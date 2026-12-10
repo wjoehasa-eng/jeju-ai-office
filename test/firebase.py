@@ -668,7 +668,11 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         p1.click("#btnOpenAgenda")
         p1.wait_for_timeout(300)
         p1.locator("#agListMount .ag-item", has_text="이번 주말").first.click()
-        p1.wait_for_timeout(600)
+        p1.wait_for_timeout(500)
+        # v8: 서랍 카드를 누르면 안건 조회 모달이 열립니다 → '이 안건 회의실로 열기'로 들어갑니다.
+        if p1.locator("#btnOpenAgendaRoom").is_visible():
+            p1.click("#btnOpenAgendaRoom")
+            p1.wait_for_timeout(700)
         txt = p1.inner_text("#logStream")
         report["log_head"] = txt[:400]
         report["log_len"] = len(txt)
