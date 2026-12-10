@@ -1644,6 +1644,26 @@
       <div class="fb-msg" id="fbMsg"></div>
     </section>
 
+    <!-- 경우의 수 시트 연동 (구글 시트 /exec) -->
+    <section class="card-block" id="sheetSection">
+      <div class="row-between">
+        <span class="card-title">⚖️ 경우의 수 시트 연동 <span class="fb-badge" id="sheetBadge">미연결</span></span>
+      </div>
+      <p class="card-desc">「[비공개] 경우의 수」 시트의 웹 앱(<code>…/exec</code>) 주소를 넣으면 <b>결정 장부</b>가 그 시트의 <b>고민기록</b> 탭과 저절로 맞춰집니다. 시트에 줄을 더해도 이 장부로 들어오고, 여기서 저장한 결정 카드는 시트에도 함께 남습니다. <b>주소는 이 기기에만</b> 저장됩니다.</p>
+      <div class="field">
+        <label for="sheetUrl">시트 웹 앱 주소 (/exec)</label>
+        <input type="url" class="input" id="sheetUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="sheetSave">저장하고 연결</button>
+        <button type="button" class="btn btn-soft btn-sm" id="sheetPull">지금 불러오기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="sheetCopyLink">이 페이지 링크 복사(#s=)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="sheetOff">연결 해제</button>
+      </div>
+      <div class="fb-status" id="sheetInfo"></div>
+      <div class="fb-msg" id="sheetMsg"></div>
+    </section>
+
     <!-- OpenRouter API -->
     <section class="card-block">
       <div class="row-between">
@@ -2182,6 +2202,7 @@
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     fbMirrorSoon();
+    sheetPushSoon();
   }
   function saveLocalState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function uid(p) { return p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -4749,6 +4770,7 @@
 
     document.getElementById("inGlobalCtx").value = state.globalCtx || "";
     fbRenderSettings();
+    syRenderSettings();
   }
 
   function renderAll() {
@@ -5586,9 +5608,16 @@
     try { o = fbNormalizeConfig(JSON.parse(b64d(decodeURIComponent(m[1])))); } catch (e) { o = null; }
     return o;
   }
+  /* 주소창 해시에서 한 파라미터만 지웁니다(#fb=…&s=… 처럼 둘이 같이 있어도 다른 하나는 남깁니다). */
+  function hashDelParam(name) {
+    const h = String(location.hash || "").replace(/^#/, "");
+    if (!h) return;
+    const keep = h.split("&").filter(p => p && p.split("=")[0] !== name);
+    try { history.replaceState(null, "", location.pathname + location.search + (keep.length ? "#" + keep.join("&") : "")); } catch (e) {}
+  }
   function fbStripHash() {
     try {
-      if (/[#&]fb=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      if (/[#&]fb=/.test(location.hash)) hashDelParam("fb");
     } catch (e) {}
   }
   function fbLoadCfg() {
@@ -6160,7 +6189,7 @@
   }
   function fbCopyLink() {
     if (!fbMode()) { FB.msg = "먼저 Firebase 설정을 저장해 주세요."; fbRenderSettings(); showToast("먼저 Firebase 설정을 저장해 주세요"); return; }
-    const link = location.origin + location.pathname + "#fb=" + b64e(JSON.stringify(FB.cfg));
+    const link = location.origin + location.pathname + "#fb=" + b64e(JSON.stringify(FB.cfg)) + (SY.url ? "&s=" + b64e(SY.url) : "");
     const done = () => {
       FB.msg = "설정이 담긴 링크를 복사했어요. 다른 기기에서 열면 설정을 다시 치지 않아도 됩니다(로그인은 그 기기에서 따로).";
       FB.msgErr = false;
@@ -6202,6 +6231,509 @@
     if (fbMode()) fbBoot();
   }
   fbInit();
+
+
+  /* ==========================================================================
+     경우의 수 시트 연동 (구글 시트 /exec + Firestore 하이브리드)
+     ─────────────────────────────────────────────────────────────────────────
+     · 「[비공개] 경우의 수」 시트의 Apps Script 웹 앱(…/exec)을 설정에 넣으면,
+       시트 `고민기록` 탭과 이 앱의 결정 장부(agenda.decision)를 양방향으로 맞춥니다.
+     · 읽기: JSONP GET ?action=load  /  쓰기: saveRecord (작으면 GET, 크면 text/plain POST)
+       — decision-log 의 Code.gs 1.0.0 API 그대로라 시트 쪽 코드는 고칠 필요가 없습니다.
+     · 주소는 이 브라우저에만 저장되고 공개 파일에는 남지 않습니다.
+     · 시트가 비어 있어도 이 기기 기록을 지우지 않고, 줄 단위 저장만 합니다(통째로 덮는 요청 없음).
+     ========================================================================== */
+  const SY_URL_LS = "jeju.sheet.url.v1";     // 시트 웹 앱 주소 (이 브라우저에만)
+  const SY_META_LS = "jeju.sheet.meta.v1";   // 기록별 동기화 기준(내용 지문·시트 수정 시각)
+  const SY = {
+    url: "", pulled: false, busy: false, status: "off",
+    err: "", msg: "", msgErr: false,
+    meta: {}, deleted: [], lastPull: "",
+    timer: null, chain: Promise.resolve(), pushed: 0
+  };
+
+  /* ------------------------------------------------------------ 주소 다루기 */
+  /** my-portal 이 만드는 #s=<base64url> 값이거나, /exec 주소·포털 링크를 통째로 붙여넣은 값. */
+  function syDecodeHash(raw) {
+    let t = String(raw == null ? "" : raw).trim();
+    try { t = decodeURIComponent(t); } catch (e) {}
+    if (/^https?:\/\//i.test(t)) return t;
+    const b = b64d(t);
+    if (/^https?:\/\//i.test(b)) return b;
+    return "";
+  }
+  /** 붙여넣은 글에서 /exec 주소를 뽑아 정리합니다. 아니면 빈 문자열. */
+  function syNormUrl(v) {
+    let s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    const m = s.match(/#s=([^&\s]+)/);
+    if (m) { const d = syDecodeHash(m[1]); if (d) s = d; }
+    const m2 = s.match(/https?:\/\/script\.google\.com\/[^\s'"]+/);
+    if (m2) s = m2[0];
+    s = s.replace(/\/dev([?#].*)?$/, "/exec");
+    if (!/^https:\/\/script\.google\.com\//.test(s)) return "";
+    return s;
+  }
+  function syHashParam(name) {
+    const m = String(location.hash || "").match(new RegExp("[#&]" + name + "=([^&]+)"));
+    return m ? m[1] : "";
+  }
+  function syLoadCfg() {
+    try {
+      const u = syNormUrl(localStorage.getItem(SY_URL_LS) || "");
+      if (u) SY.url = u;
+    } catch (e) {}
+    const hv = syHashParam("s");
+    if (hv) {
+      const u = syNormUrl(syDecodeHash(hv));
+      if (u) {
+        SY.url = u;
+        try { localStorage.setItem(SY_URL_LS, u); } catch (e) {}
+      }
+    }
+    syLoadMeta();
+  }
+  function syLoadMeta() {
+    SY.meta = {}; SY.deleted = []; SY.pulled = false; SY.lastPull = "";
+    try {
+      const raw = localStorage.getItem(SY_META_LS);
+      if (!raw) return;
+      const o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      if (String(o.url || "") !== SY.url) return;      // 주소가 바뀌면 예전 기준은 버립니다
+      if (o.records && typeof o.records === "object") {
+        Object.keys(o.records).forEach(k => {
+          const r = o.records[k];
+          if (!r || typeof r !== "object") return;
+          SY.meta[k] = { sig: String(r.sig || ""), rowSig: String(r.rowSig || ""), sheetUpdatedAt: String(r.sheetUpdatedAt || "") };
+        });
+      }
+      if (Array.isArray(o.deleted)) SY.deleted = o.deleted.map(String).slice(-400);
+      SY.pulled = !!o.pulled;
+      SY.lastPull = String(o.lastPull || "");
+    } catch (e) {}
+  }
+  function sySaveMeta() {
+    try {
+      localStorage.setItem(SY_META_LS, JSON.stringify({
+        url: SY.url, pulled: SY.pulled, lastPull: SY.lastPull,
+        records: SY.meta, deleted: SY.deleted.slice(-400)
+      }));
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------ 기록 변환 */
+  function syHash(s) {
+    let h = 5381;
+    const t = String(s);
+    for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36) + ":" + t.length;
+  }
+  function syNormOpts(list) {
+    return (Array.isArray(list) ? list : []).map(o => ({
+      name: String((o && o.name) || "").trim().slice(0, 120),
+      pros: String((o && o.pros) || "").trim().slice(0, 1000),
+      cons: String((o && o.cons) || "").trim().slice(0, 1000),
+      condition: String((o && o.condition) || "").trim().slice(0, 500),
+      recommended: !!(o && o.recommended)
+    })).filter(o => o.name || o.pros || o.cons || o.condition).slice(0, 20);
+  }
+  /** 이 앱의 결정 장부 → 시트 13칸과 같은 모양(내용 비교용). */
+  function syCanonAgenda(ag) {
+    const d = ensureDecision(ag) || {};
+    return {
+      category: DEC_CATS.includes(d.category) ? d.category : decCatOf(d.category),
+      title: String(ag.title || "").trim().slice(0, 200),
+      situation: String(ag.context || "").trim().slice(0, 4000),
+      options: syNormOpts(d.options),
+      chosenOption: String(d.chosenOption || "").trim().slice(0, 200),
+      reason: String(d.reason || "").slice(0, 4000),
+      outcome: String(d.outcome || "").slice(0, 4000),
+      outcomeDate: String(d.outcomeDate || "").trim().slice(0, 10),
+      tags: decTagsStr(d.tags),
+      status: DEC_STAGE_LABEL[d.stage] || "고민 중"
+    };
+  }
+  /** 시트에서 받은 한 줄 → 같은 모양(내용 비교용). */
+  function syCanonRow(r) {
+    return {
+      category: DEC_CATS.includes(r.category) ? r.category : decCatOf(r.category),
+      title: String(r.title || "").trim().slice(0, 200),
+      situation: String(r.situation || "").trim().slice(0, 4000),
+      options: syNormOpts(r.options),
+      chosenOption: String(r.chosenOption || "").trim().slice(0, 200),
+      reason: String(r.reason || "").slice(0, 4000),
+      outcome: String(r.outcome || "").slice(0, 4000),
+      outcomeDate: String(r.outcomeDate || "").trim().slice(0, 10),
+      tags: decTagsStr(r.tags),
+      status: DEC_STAGE_LABEL[decStageOf(r.status)] || "고민 중"
+    };
+  }
+  function sySigAgenda(ag) { return syHash(JSON.stringify(syCanonAgenda(ag))); }
+  function sySigRow(r) { return syHash(JSON.stringify(syCanonRow(r))); }
+  /** 앱 → 시트로 보낼 기록. 시트가 읽는 13개 칸만 담습니다. */
+  function syRecordOf(ag) {
+    const d = ensureDecision(ag) || {};
+    const c = syCanonAgenda(ag);
+    return {
+      id: String(ag.id),
+      createdAt: (d.createdAt || ag.updatedAt || todayStr()) + "T00:00:00.000Z",
+      updatedAt: new Date().toISOString(),
+      category: c.category,
+      title: c.title,
+      situation: c.situation,
+      options: c.options,
+      chosenOption: c.chosenOption,
+      reason: c.reason,
+      outcome: c.outcome,
+      outcomeDate: c.outcomeDate,
+      tags: c.tags,
+      status: c.status
+    };
+  }
+  /** 시트 한 줄을 이 앱의 안건으로 반영합니다. 시트에 없는 칸(확신도·유형 등)은 이 기기 값을 지킵니다. */
+  function syApplyRow(ag, r) {
+    const cur = ensureDecision(ag) || {};
+    const stage = decStageOf(r.status);
+    const day = (v) => String(v || "").slice(0, 10);
+    ag.title = String(r.title || ag.title || "").trim().slice(0, 200) || ag.title;
+    ag.context = String(r.situation || "").slice(0, 4000);
+    ag.mode = "decision";
+    ag.decision = cleanDecisionObj({
+      category: String(r.category || cur.category || "기타"),
+      dilemmaType: cur.dilemmaType,
+      stage: stage,
+      createdAt: cur.createdAt || day(r.createdAt) || todayStr(),
+      decidedAt: cur.decidedAt || (stage !== "thinking" ? (day(r.updatedAt) || day(r.createdAt)) : ""),
+      options: Array.isArray(r.options) ? r.options : [],
+      chosenOption: r.chosenOption,
+      confidence: cur.confidence,
+      reversible: cur.reversible,
+      reason: r.reason,
+      reviewDue: cur.reviewDue,
+      outcome: r.outcome,
+      outcomeDate: r.outcomeDate,
+      outcomeRating: cur.outcomeRating,
+      processQuality: cur.processQuality,
+      wouldRepeat: cur.wouldRepeat,
+      tags: r.tags
+    });
+    ag.options = ag.decision.options.map(o => o.name).filter(Boolean);
+    ag.updatedAt = day(r.updatedAt) || day(r.createdAt) || todayStr();
+    if (stage === "reviewed" && ag.status !== "archived") ag.status = "archived";
+    else if (stage !== "reviewed" && ag.status === "archived") ag.status = "active";
+  }
+  function syAgendaFromRow(r) {
+    const ag = {
+      id: String(r.id),
+      title: String(r.title || "").slice(0, 200),
+      mode: "decision",
+      options: [],
+      decision: null,
+      context: "",
+      status: "active",
+      updatedAt: todayStr(),
+      attendees: state.members.slice(0, 3).map(m => m.id),
+      missions: {},
+      summary: "",
+      messages: []
+    };
+    ag.decision = cleanDecisionObj({ category: r.category, stage: decStageOf(r.status) }, []);
+    syApplyRow(ag, r);
+    return ag;
+  }
+
+  /* ------------------------------------------------------------ 시트 통신 */
+  function syApiGet(action, data) {
+    return new Promise((resolve, reject) => {
+      const base = SY.url;
+      if (!base) { reject(new Error("시트가 연결되어 있지 않습니다.")); return; }
+      const cb = "__syCb" + Math.random().toString(36).slice(2, 9);
+      const qs = "action=" + encodeURIComponent(action)
+        + (data ? "&d=" + encodeURIComponent(JSON.stringify(data)) : "")
+        + "&callback=" + cb + "&t=" + Date.now();
+      const sc = document.createElement("script");
+      let done = false;
+      const timer = setTimeout(() => { finish(); reject(new Error("응답이 없습니다. 시트 배포 권한(모든 사용자)을 확인해 주세요.")); }, 22000);
+      function finish() {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        try { window[cb] = function () {}; } catch (e) {}
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+      }
+      window[cb] = d => { finish(); resolve(d); };
+      /* JSONP 가 아닌 응답(로그인 페이지·오류 HTML)이면 스크립트는 로드되지만 콜백이 오지 않습니다. */
+      sc.onload = () => {
+        if (done) return;
+        finish();
+        reject(new Error("시트 응답이 JSON 형식이 아니에요. …/exec 주소와 배포 권한(모든 사용자)을 확인해 주세요."));
+      };
+      sc.onerror = () => { finish(); reject(new Error("시트에 연결하지 못했습니다.")); };
+      sc.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + qs;
+      document.head.appendChild(sc);
+    });
+  }
+  function syApiPost(action, data) {
+    const base = SY.url;
+    if (!base) return Promise.reject(new Error("시트가 연결되어 있지 않습니다."));
+    const body = JSON.stringify(Object.assign({ action: action }, data || {}));
+    return fetch(base, {
+      method: "POST", mode: "cors", redirect: "follow", cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body
+    }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(t => {
+        let d = null;
+        try { d = JSON.parse(t); } catch (e) { throw new Error("응답을 읽지 못했습니다."); }
+        if (d && d.ok === false) throw new Error(d.error || "저장하지 못했습니다.");
+        return d;
+      });
+  }
+  /** 요청은 한 줄로 세워 보냅니다. 길면 POST 를 먼저 시도하고 안 되면 GET(JSONP)으로. */
+  function syApi(action, data) {
+    const run = () => {
+      const size = data ? encodeURIComponent(JSON.stringify(data)).length : 0;
+      if (size > 3500) return syApiPost(action, data).catch(() => syApiGet(action, data));
+      return syApiGet(action, data);
+    };
+    const p = SY.chain.then(run, run);
+    SY.chain = p.catch(() => {});
+    return p;
+  }
+
+  /* ------------------------------------------------------------ 맞추기 */
+  function syNewer(a, b) {
+    const ta = Date.parse(String(a || "")), tb = Date.parse(String(b || ""));
+    if (!(ta > 0)) return false;
+    if (!(tb > 0)) return true;
+    return ta > tb;
+  }
+  /** 시트 한 줄을 장부에 합칩니다. id 로 중복을 막고, 마지막으로 맞춘 내용과 비교해 최신을 남깁니다. */
+  function syMergeRow(r, st) {
+    if (!r || typeof r !== "object") return;
+    const id = String(r.id || "").trim();
+    if (!id || !String(r.title || "").trim()) return;
+    const rowSig = sySigRow(r);
+    const rowUpd = String(r.updatedAt || r.createdAt || "");
+    const local = state.agendas.find(a => String(a.id) === id);
+    const m = SY.meta[id];
+
+    if (!local) {
+      if (SY.deleted.indexOf(id) >= 0) return;      // 이 기기에서 지운 기록은 되살리지 않습니다
+      const ag = syAgendaFromRow(r);
+      state.agendas.unshift(ag);
+      SY.meta[id] = { sig: sySigAgenda(ag), rowSig: rowSig, sheetUpdatedAt: rowUpd };
+      st.added++;
+      return;
+    }
+    const localSig = sySigAgenda(local);
+    const adopt = () => { SY.meta[id] = { sig: sySigAgenda(local), rowSig: rowSig, sheetUpdatedAt: rowUpd }; };
+
+    if (!m) {
+      if (syNewer(rowUpd, local.updatedAt)) { syApplyRow(local, r); adopt(); st.applied++; }
+      else SY.meta[id] = { sig: "", rowSig: "", sheetUpdatedAt: rowUpd };   // 이 기기 것이 더 새로움 → 다음 저장 때 올립니다
+      return;
+    }
+    const localChanged = localSig !== m.sig;
+    const rowChanged = rowSig !== m.rowSig;
+    if (!localChanged && !rowChanged) { m.sheetUpdatedAt = rowUpd; return; }
+    if (!localChanged && rowChanged) { syApplyRow(local, r); adopt(); st.applied++; return; }
+    if (localChanged && !rowChanged) { m.sheetUpdatedAt = rowUpd; return; }   // 이 기기 것이 앞섬 → 다음 저장 때 올립니다
+    if (rowSig === localSig) { adopt(); return; }
+    if (syNewer(rowUpd, local.updatedAt)) { syApplyRow(local, r); adopt(); st.applied++; }
+    else { m.sheetUpdatedAt = rowUpd; }
+  }
+  function sySweepDeleted() {
+    const ids = {};
+    state.agendas.forEach(a => { if (a && a.id) ids[String(a.id)] = true; });
+    Object.keys(SY.meta).forEach(id => {
+      if (ids[id]) return;
+      if (SY.deleted.indexOf(id) < 0) SY.deleted.push(id);
+    });
+    if (SY.deleted.length > 400) SY.deleted = SY.deleted.slice(-400);
+  }
+  /** 아직 시트에 없는(또는 시트보다 새) 결정 카드를 시트에 저장합니다. 실패해도 앱 동작은 막지 않습니다. */
+  function syFlush() {
+    if (!SY.url || !SY.pulled) return Promise.resolve(0);
+    const jobs = [];
+    state.agendas.forEach(ag => {
+      if (!ag || !ag.id || agMode(ag) !== "decision") return;
+      const id = String(ag.id);
+      if (SY.deleted.indexOf(id) >= 0) return;
+      if (!String(ag.title || "").trim()) return;
+      const sig = sySigAgenda(ag);
+      const m = SY.meta[id];
+      if (m && m.sig === sig) return;
+      jobs.push({ ag: ag, id: id, sig: sig });
+    });
+    if (!jobs.length) return Promise.resolve(0);
+    let ok = 0;
+    let chain = Promise.resolve();
+    jobs.slice(0, 40).forEach(job => {
+      chain = chain.then(() => syApi("saveRecord", { record: syRecordOf(job.ag) }).then(res => {
+        if (!res || res.ok !== true) throw new Error((res && res.error) || "저장하지 못했습니다.");
+        SY.meta[job.id] = { sig: job.sig, rowSig: job.sig, sheetUpdatedAt: "*" };
+        ok++;
+        sySaveMeta();
+      }).catch(err => { SY.err = String((err && err.message) || err); }));
+    });
+    return chain.then(() => {
+      SY.pushed += ok;
+      if (ok) { SY.msg = (SY.msg ? SY.msg + " · " : "") + `시트에 ${ok}건 저장`; SY.msgErr = false; }
+      syRenderSettings();
+      return ok;
+    });
+  }
+  function syPull(manual) {
+    if (!SY.url) { if (manual) showToast("먼저 시트 주소를 저장해 주세요"); return Promise.resolve(false); }
+    if (SY.busy) return Promise.resolve(false);
+    SY.busy = true; SY.status = "connecting"; SY.err = ""; SY.msg = ""; SY.msgErr = false;
+    syRenderSettings();
+    const st = { added: 0, applied: 0 };
+    return syApi("load").then(res => {
+      if (!res || res.ok === false) throw new Error((res && res.error) || "시트를 읽지 못했습니다.");
+      const rows = Array.isArray(res.records) ? res.records : [];
+      sySweepDeleted();
+      rows.forEach(r => syMergeRow(r, st));
+      SY.pulled = true;
+      SY.lastPull = new Date().toISOString();
+      sySaveMeta();
+      SY.status = "on";
+      if (st.added || st.applied) {
+        saveState();
+        renderAll();
+        const md = document.getElementById("modalDecisionLedger");
+        if (md && md.classList.contains("open")) renderDecisionModal();
+      } else {
+        saveLocalState();
+      }
+      const parts = [];
+      if (st.added) parts.push(`새 기록 ${st.added}건`);
+      if (st.applied) parts.push(`시트 내용 반영 ${st.applied}건`);
+      SY.msg = `시트 「고민기록」 ${rows.length}건 확인` + (parts.length ? ` · ${parts.join(" · ")}` : " · 새로 받을 기록 없음");
+      SY.msgErr = false;
+      if (manual) showToast(SY.msg);
+      syRenderSettings();
+      return syFlush().then(() => true);
+    }).catch(err => {
+      SY.status = "error";
+      SY.err = String((err && err.message) || err);
+      if (manual) showToast("시트에서 불러오지 못했어요 — " + SY.err);
+      return false;
+    }).then(v => { SY.busy = false; syRenderSettings(); return v; });
+  }
+  /** 결정 카드를 저장할 때마다(디바운스) 시트에도 함께 남깁니다. */
+  function sheetPushSoon() {
+    if (!SY.url || !SY.pulled) return;
+    if (SY.timer) clearTimeout(SY.timer);
+    SY.timer = setTimeout(() => { SY.timer = null; sySweepDeleted(); sySaveMeta(); syFlush(); }, 700);
+  }
+
+  /* ------------------------------------------------------------ 화면 표시 */
+  function syStatusInfo() {
+    if (!SY.url) return { cls: "", label: "미연결", text: "아직 시트를 연결하지 않았습니다. 「[비공개] 경우의 수」 시트의 웹 앱 주소(…/exec)를 위에 붙여넣고 [저장하고 연결]을 누르세요. 연결 전에도 이 앱 안에서 결정 장부는 그대로 동작합니다." };
+    if (SY.busy || SY.status === "connecting") return { cls: "warn", label: "불러오는 중", text: "시트에서 「고민기록」을 읽는 중이에요…" };
+    if (SY.status === "error") return { cls: "err", label: "오류", text: "시트에 연결하지 못했어요 — " + (SY.err || "주소와 배포 권한(모든 사용자)을 확인해 주세요.") + " (이 기기에 저장한 장부는 그대로입니다)" };
+    const t = SY.lastPull ? new Date(SY.lastPull) : null;
+    return {
+      cls: "on", label: "연결됨",
+      text: "시트 「고민기록」과 맞추는 중" + (t ? ` · 마지막 ${pad2(t.getHours())}:${pad2(t.getMinutes())}` : "") + ` · 결정 장부 ${getDecisionAgendas().length}건`
+    };
+  }
+  function syRenderSettings() {
+    const badge = document.getElementById("sheetBadge");
+    const info = document.getElementById("sheetInfo");
+    if (!badge || !info) return;
+    const s = syStatusInfo();
+    badge.textContent = s.label;
+    badge.className = "fb-badge" + (s.cls ? " " + s.cls : "");
+    info.textContent = s.text;
+    const msg = document.getElementById("sheetMsg");
+    if (msg) { msg.textContent = SY.msg || ""; msg.className = "fb-msg" + (SY.msgErr ? " err" : ""); }
+    const box = document.getElementById("sheetUrl");
+    if (box && document.activeElement !== box) box.value = SY.url || "";
+    const pullBtn = document.getElementById("sheetPull");
+    if (pullBtn) pullBtn.disabled = !SY.url || SY.busy;
+    const offBtn = document.getElementById("sheetOff");
+    if (offBtn) offBtn.disabled = !SY.url;
+    const linkBtn = document.getElementById("sheetCopyLink");
+    if (linkBtn) linkBtn.disabled = !SY.url;
+  }
+
+  /* ------------------------------------------------------------ 단추 동작 */
+  function sySaveFromInput() {
+    const box = document.getElementById("sheetUrl");
+    const url = syNormUrl(box ? box.value : "");
+    if (!url) {
+      SY.msg = "Apps Script 웹 앱 주소(…/exec)를 넣어 주세요. 예: https://script.google.com/macros/s/…/exec";
+      SY.msgErr = true; syRenderSettings();
+      showToast("시트 주소를 읽지 못했어요");
+      return;
+    }
+    const changed = SY.url !== url;
+    SY.url = url;
+    try { localStorage.setItem(SY_URL_LS, url); } catch (e) {}
+    if (changed) { SY.meta = {}; SY.deleted = []; SY.pulled = false; SY.lastPull = ""; }
+    SY.busy = false; SY.chain = Promise.resolve();   // 앞선 요청이 멈춰 있어도 새 주소로 바로 시작
+    hashDelParam("s");      // 주소에 남은 예전 #s= 가 새 설정을 덮지 않도록
+    SY.status = "connecting"; SY.msg = "주소를 저장했어요. 시트에 연결하는 중…"; SY.msgErr = false; SY.err = "";
+    sySaveMeta(); syRenderSettings();
+    syApi("ping").then(res => {
+      if (!res || res.ok !== true) throw new Error((res && res.error) || "연결 확인에 실패했습니다.");
+      SY.status = "on";
+      SY.msg = "시트 「" + (res.sheet || "경우의 수") + "」에 연결했어요" + (res.version ? " (v" + res.version + ")" : "") + " — 「고민기록」을 불러옵니다.";
+      syRenderSettings();
+      return syPull(false);
+    }).then(() => {
+      if (SY.status === "on") showToast("시트에 연결했어요 — 결정 장부가 시트와 함께 저장됩니다");
+    }).catch(err => {
+      SY.status = "error";
+      SY.err = String((err && err.message) || err);
+      SY.msg = "연결하지 못했어요 — " + SY.err; SY.msgErr = true;
+      showToast("시트에 연결하지 못했어요");
+    }).then(() => syRenderSettings());
+  }
+  function syTurnOff() {
+    if (!SY.url) return;
+    if (!confirm("시트 연결을 해제할까요?\n\n· 이 기기의 결정 장부는 그대로 남습니다.\n· 시트의 고민기록도 지워지지 않습니다. 다시 연결하면 그대로 다시 맞춰집니다.")) return;
+    SY.url = ""; SY.status = "off"; SY.pulled = false; SY.err = ""; SY.msg = ""; SY.msgErr = false;
+    SY.meta = {}; SY.deleted = []; SY.lastPull = "";
+    try { localStorage.removeItem(SY_URL_LS); } catch (e) {}
+    try { localStorage.removeItem(SY_META_LS); } catch (e) {}
+    hashDelParam("s");
+    syRenderSettings();
+    showToast("시트 연결을 해제했어요 — 이 기기 장부는 그대로입니다");
+  }
+  function syCopyLink() {
+    if (!SY.url) { SY.msg = "먼저 시트 주소를 저장해 주세요."; SY.msgErr = true; syRenderSettings(); showToast("먼저 시트 주소를 저장해 주세요"); return; }
+    const link = location.origin + location.pathname + "#s=" + b64e(SY.url);
+    const done = () => {
+      SY.msg = "시트 주소가 담긴 링크를 복사했어요. 다른 기기에서 열면 주소를 다시 치지 않아도 됩니다(장부는 그 기기에서 한 번 불러옵니다).";
+      SY.msgErr = false; syRenderSettings(); showToast("링크를 복사했어요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done).catch(() => { copyText(link); done(); });
+    else { copyText(link); done(); }
+  }
+  function syBind() {
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on("sheetSave", "click", sySaveFromInput);
+    on("sheetPull", "click", () => syPull(true));
+    on("sheetOff", "click", syTurnOff);
+    on("sheetCopyLink", "click", syCopyLink);
+    window.addEventListener("online", () => { if (SY.url && SY.status === "error") syPull(false); });
+    /* 다른 탭에서 장부를 고쳤을 때도 시트와 다시 맞춥니다. */
+    window.addEventListener("focus", () => { if (SY.url && SY.pulled && !SY.busy) syFlush(); });
+  }
+  function syInit() {
+    syBind();
+    syLoadCfg();
+    syRenderSettings();
+    if (SY.url) {
+      const go = () => { sySweepDeleted(); sySaveMeta(); syPull(false); };
+      if (document.readyState === "complete") setTimeout(go, 600);
+      else window.addEventListener("load", () => setTimeout(go, 600), { once: true });
+    }
+  }
+  syInit();
 
 
   /* ==========================================================================
@@ -7434,7 +7966,28 @@
     },
     endMeeting() { ui.meetingActive = false; ui.meetingUntil = 0; layoutCast(false); renderSpaceTabs(); },
     gather() { gatherForMeeting(getAgenda()); },
-    setSpace(id) { setSpace(id); }
+    setSpace(id) { setSpace(id); },
+    /* 경우의 수 시트 연동 상태(읽기 전용) */
+    sheet() {
+      return {
+        url: SY.url, status: SY.status, pulled: SY.pulled, busy: SY.busy,
+        metaKeys: Object.keys(SY.meta).length, deleted: SY.deleted.slice(),
+        lastPull: SY.lastPull, msg: SY.msg, err: SY.err, pushed: SY.pushed
+      };
+    },
+    agendas() {
+      return state.agendas.map(a => ({
+        id: a.id, title: a.title, mode: agMode(a),
+        stage: a.decision ? a.decision.stage : "",
+        category: a.decision ? a.decision.category : "",
+        optionCount: a.decision ? a.decision.options.length : 0,
+        chosen: a.decision ? a.decision.chosenOption : "",
+        tags: a.decision ? a.decision.tags : "",
+        updatedAt: a.updatedAt
+      }));
+    },
+    openSettings() { renderSettings(); openOverlay("modalSettings"); },
+    openLedger(v) { openDecisionLedger(v || "ledger"); }
   };
 })();
 </script>
