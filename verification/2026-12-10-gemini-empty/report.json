@@ -36,6 +36,22 @@
       "ok": true,
       "extra": "['', '', '']"
     },
+    "thinking.single_call": {
+      "ok": true,
+      "extra": "1"
+    },
+    "thinking.body_used": {
+      "ok": true,
+      "extra": "추론 파트 제외 확인 / 본문은 사진 두 장의 바다와 오름을 근거로 정리했습니다. / 좋습니다. 사진을 보니 이동 동선부터 정리하는 게 좋겠습니다."
+    },
+    "thinking.excluded_from_body": {
+      "ok": true,
+      "extra": "추론 파트 제외 확인 / 본문은 사진 두 장의 바다와 오름을 근거로 정리했습니다. / 좋습니다. 사진을 보니 이동 동선부터 정리하는 게 좋겠습니다."
+    },
+    "thinking.no_error_bubble": {
+      "ok": true,
+      "extra": "['', '', '']"
+    },
     "retry.called_twice": {
       "ok": true,
       "extra": "2"
@@ -60,25 +76,77 @@
       "ok": true,
       "extra": "['', '', '']"
     },
+    "retry.stop_also_retried": {
+      "ok": true,
+      "extra": "2"
+    },
+    "retry.stop_second_budget": {
+      "ok": true,
+      "extra": "8192"
+    },
+    "retry.stop_second_minimal": {
+      "ok": true,
+      "extra": "{'effort': 'minimal'}"
+    },
+    "retry.stop_answer_recorded": {
+      "ok": true,
+      "extra": "['stop 빈 응답 재시도 확인', '좋습니다. 사진을 보니 이동 동선부터 정리하', '좋습니다. 사진을 보니 이동 동선부터 정리하']"
+    },
     "empty.called_twice": {
       "ok": true,
       "extra": "2"
     },
     "empty.error_message_shown": {
       "ok": true,
-      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · native=MAX_TOKENS · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선"
     },
     "empty.reason_in_message": {
       "ok": true,
-      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · native=MAX_TOKENS · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "empty.native_finish_reason": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · native=MAX_TOKENS · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "empty.tokens_reported": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · native=MAX_TOKENS · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
     },
     "empty.reasoning_only_hint": {
       "ok": true,
-      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=length · native=MAX_TOKENS · 출력 토큰 4096 · 추론 4096 · 추론 내용만 반환) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
     },
     "empty.app_not_stuck_busy": {
       "ok": true,
       "extra": ""
+    },
+    "diag.no_choices": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (choices 비어 있음 · 출력 토큰 0) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "diag.refusal_retried_once": {
+      "ok": true,
+      "extra": "2"
+    },
+    "diag.refusal_shown": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=stop · refusal: I can't assist with that request. · 출력 토큰 4096 · 추론 4096) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "diag.provider_error": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=stop · provider_error: upstream_timeout · 출력 토큰 4096 · 추론 4096) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
+    },
+    "diag.http_error_message": {
+      "ok": true,
+      "extra": "Provider returned error"
+    },
+    "safety.no_retry": {
+      "ok": true,
+      "extra": "1"
+    },
+    "safety.reason_shown": {
+      "ok": true,
+      "extra": "빈 응답이 반환되었습니다 (finish_reason=content_filter · native=SAFETY · 출력 토큰 4096 · 추론 4096) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요."
     },
     "param.retried_without_reasoning": {
       "ok": true,
@@ -100,6 +168,54 @@
       "ok": true,
       "extra": "['', '', '']"
     },
+    "ladder.minimal_to_low_calls": {
+      "ok": true,
+      "extra": "3"
+    },
+    "ladder.second_minimal": {
+      "ok": true,
+      "extra": "({'effort': 'minimal'}, 8192)"
+    },
+    "ladder.third_low": {
+      "ok": true,
+      "extra": "{'effort': 'low'}"
+    },
+    "ladder.answer_recorded": {
+      "ok": true,
+      "extra": "['minimal 거부 → low', '좋습니다. 사진을 보니 이동 동선부터 정리하', '좋습니다. 사진을 보니 이동 동선부터 정리하']"
+    },
+    "ladder.no_error_bubble": {
+      "ok": true,
+      "extra": "['', '', '']"
+    },
+    "ladder.removed_calls": {
+      "ok": true,
+      "extra": "4"
+    },
+    "ladder.last_without_reasoning": {
+      "ok": true,
+      "extra": "['model', 'messages', 'max_tokens']"
+    },
+    "ladder.removed_answer_recorded": {
+      "ok": true,
+      "extra": "['minimal·low 거부 → 제거', '좋습니다. 사진을 보니 이동 동선부터 정리하', '좋습니다. 사진을 보니 이동 동선부터 정리하']"
+    },
+    "skip.seeded_attachment": {
+      "ok": true,
+      "extra": "{'agenda': '이번 주말 가족 나들이 코스 결정', 'files': 1}"
+    },
+    "skip.drive_get_attempted": {
+      "ok": true,
+      "extra": "2"
+    },
+    "skip.caption_flag": {
+      "ok": true,
+      "extra": "20:23\n복사 / Gemini 3.8 Flash · 3원 · 첨부 1개 미전달\n20:24\n복사 / Claude Haiku 5.5 · 1원 · 첨부 1개 미전달\n20:24\n복사"
+    },
+    "skip.answer_recorded": {
+      "ok": true,
+      "extra": "['사라진 사진이 있는 안건', '사진 두 장을 보니 바다와 오름이 함께 있습', '좋습니다. 사진을 보니 이동 동선부터 정리하']"
+    },
     "mobile.390_no_horizontal_overflow": {
       "ok": true,
       "extra": "{'doc': 390, 'win': 390}"
@@ -113,12 +229,41 @@
       "google/gemini-3.8-flash",
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
       "google/gemini-3.8-flash",
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.8-flash",
       "google/gemini-3.8-flash",
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "google/gemini-3.8-flash",
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.8-flash",
       "anthropic/claude-haiku-5.5"
     ]

@@ -59,7 +59,11 @@
   - ⚙️ 개별 설정: 비서마다 모델 ID 직접 지정
 - 답변마다 토큰 사용량으로 예상 금액(원)을 계산해 회의록 캡션과 누적 금액에 반영합니다(환율 1,400원 기준).
 - 호출에는 `max_tokens`(4096)를 항상 넣고, `google/gemini-*` 계열에만 `reasoning: { effort: "low" }` 를 함께 보냅니다.
-  추론(thinking) 토큰이 본문 예산을 다 쓰면 응답이 비므로, 비면 한 번 더(길이 제한이면 `max_tokens` 8192 · `effort: minimal`) 시도하고, 그래도 비면 `finish_reason`·출력/추론 토큰 수를 오류 문구에 남깁니다.
+  reasoning 파라미터를 모르는 모델(400)이면 **`minimal` → `low` → reasoning 제거** 순으로 한 단계씩 낮춰 다시 시도합니다(PDF 폴백보다 먼저 해결).
+  추론(thinking) 토큰이 본문 예산을 다 쓰면 응답이 비므로, **안전 필터 차단이 아닌 빈 응답은 `max_tokens` 8192 · `effort: minimal`로 한 번 더** 시도하고,
+  그래도 비면 `finish_reason`·`native_finish_reason`(`native=`)·`provider_error`·`refusal`·출력/추론 토큰 수·"추론 내용만 반환"을 오류 문구에 남깁니다.
+  안전 필터(`content_filter`·`SAFETY` 등)로 끊긴 빈 응답은 같은 결과라 재시도하지 않고 바로 사유를 보여 줍니다.
+  본문 추출에서 `thinking`·`reasoning`·`thought` 타입 파트는 빼고 실제 답변 텍스트만 씁니다.
 
 ## 📎 파일 첨부 (사진 · PDF · 문서)
 
@@ -76,6 +80,7 @@
 - **텍스트·코드(`.txt` `.md` `.csv` `.json` `.html` `.css` `.js` `.ts` `.py` `.yml` `.xml` `.log` 등)**: UTF-8로 읽어 파일당 **30,000자**까지 보관하고, 넘으면 잘라서 안내합니다.
 - **PDF`.pdf`**: Base64 dataURL로 저장하고 OpenRouter 파일 파트로 전달합니다.
 - **AI 전달**: 사진은 `image_url`, PDF는 `file`, 텍스트는 `[첨부 파일: 파일명]\n…내용…` 형태로 프롬프트에 들어갑니다. 첨부가 없는 메시지는 기존 문자열 포맷 그대로라 호출 호환성이 유지됩니다. PDF를 지원하지 않는 모델이 400으로 거절하면 **파일 본문만 빼고 한 번 더 시도**하고, 회의록 캡션에 `PDF 미지원 모델`로 표시합니다.
+드라이브에서 받지 못한 첨부가 있으면 캡션에 `첨부 N개 미전달`도 함께 붙습니다.
 - **피클 시트 브릿지**: `directive` 열에 `[첨부: 파일명]`, `prompt` 열에는 파일명·텍스트 발췌가 함께 실립니다.
 - **용량 가드**: Firestore 1MB 문서 제한을 넘지 않도록 메시지 한 건 **450KB**, 안건 자료 **450KB**, 안건 하나 전체(회의록 포함) **620KB**로 막고 넘으면 토스트로 알립니다. 저장 공간(localStorage)이 차도 조용히 실패하지 않고 안내합니다.
 - **☁️ 드라이브 저장소를 연결하면 이 620KB 제한이 사라집니다** — 사진·PDF는 내 구글 드라이브에 올라가고 안건 문서에는 파일 정보만 남습니다(아래 「☁️ 구글 드라이브 대용량 첨부」).
@@ -194,7 +199,7 @@
 | --- | --- |
 | `index.html` | 앱 전체 (단일 파일, 빌드 없음) — 3계층 UI + 무대 캔버스 |
 | `manifest.webmanifest` | PWA 설치 정보 (이름 `AI 비서실`, 테마 `#0F141B`) |
-| `sw.js` | 서비스 워커 오프라인 캐시 (`jeju-ai-office-v15`, Firebase/Google 도메인은 캐시 제외) |
+| `sw.js` | 서비스 워커 오프라인 캐시 (`jeju-ai-office-v16`, Firebase/Google 도메인은 캐시 제외) |
 | `icon-192.png`, `icon-512.png` | 홈 화면 아이콘 |
 | `jeju-ai-office-team.jpg` | 공유 미리보기(og:image) · 원본 일러스트 |
 | `empty-desk.jpg` | 이전 버전에서 쓰던 빈 책상 이미지(현재 미사용, 보존) |
@@ -204,7 +209,7 @@
 | `test/features.py` | 안건 조회 모달·진행 배지·피클 시트 브릿지(enqueue/poll/ack) 검증 (목 시트 서버 내장) |
 | `test/agenda_done_empty.py` | 안건 완료 뒤 첫 화면 비우기 — 완료 직후·새로고침·클라우드 복원·완료 안건 열람/재개·새 안건 대화 (데스크톱 + 390px) |
 | `test/attachments.py` | 📎 파일 첨부 — 칩·붙여넣기·드래그&드롭·새 안건 자료·OpenRouter payload(image_url/file/텍스트)·용량 가드 (데스크톱 + 390px) |
-| `test/gemini_empty.py` | 제미나이 빈 응답 수정 — `max_tokens`·Gemini `reasoning.effort`·배열 content 파싱·빈 응답 재시도(예산 확대)·사유 표시·reasoning 거부 폴백 |
+| `test/gemini_empty.py` | 제미나이 빈 응답 수정 — `max_tokens`·Gemini `reasoning.effort`·배열 content·thinking 파트 제외·빈 응답 재시도(8192+minimal)·안전 필터는 재시도 안 함·진단 문구(finish/native/provider_error/refusal/토큰)·reasoning 단계 하향(minimal→low→제거)·`첨부 N개 미전달` 캡션 |
 | `test/drive_attachments.py` | ☁️ 드라이브 첨부 — 연결 테스트(ping)·900KB PDF 업로드·문서에는 파일 정보만·AI 멀티모달·새로고침 뒤 드라이브 읽기·미리보기·빼기(delete)·620KB 폴백 |
 | `apps-script/Code.gs` | 피클 회의 브릿지용 Google Apps Script 웹앱 (시트 `pickle_queue`) |
 | `apps-script/DriveBridge.gs` | ☁️ 드라이브 첨부 저장소용 Apps Script 웹앱 (upload · delete · ping · `?id=` 읽기) |

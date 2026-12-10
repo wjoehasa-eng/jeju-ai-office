@@ -7008,6 +7008,8 @@
   const OR_MAX_TOKENS = 4096;
   const OR_MAX_TOKENS_RETRY = 8192;
   const OR_RETRY_DELAY = 600;
+  const OR_EFFORT_LADDER = ["minimal", "low"];   // 거절되면 이 순서로 낮추고, 마지막엔 reasoning을 뺍니다
+  const OR_SAFETY_RE = /safety|content_filter|prohibited|recitation|block/i;
 
   function orHeaders() {
     return {
@@ -7019,41 +7021,90 @@
   }
   function orIsGemini(modelId) { return /^google\/gemini/i.test(String(modelId || "")); }
   function orSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-  function orErrMsg(res, data) { return (data && data.error && data.error.message) || `HTTP ${res.status}`; }
+  function orChoice(data) { return (data && Array.isArray(data.choices) && data.choices[0]) || {}; }
+  /* 오류 문구: choices[0].error(모델·프로바이더 오류) → data.error → HTTP 상태 순으로 뽑습니다. */
+  function orErrPick(e) {
+    if (e == null) return "";
+    if (typeof e === "string") return e.trim();
+    if (typeof e !== "object") return String(e);
+    const msg = e.message || e.code || e.type || e.status || "";
+    return String(msg || "").trim();
+  }
+  function orErrMsg(res, data) {
+    const ch = orChoice(data);
+    const msg = orErrPick(ch.error) || orErrPick(data && data.error) || orErrPick(data && data.provider_error);
+    return msg || `HTTP ${res.status}`;
+  }
+  /* 어느 필드에 오류가 실려 왔든 한 번에 모읍니다. */
+  function orErrors(data) {
+    const ch = orChoice(data), msg = ch.message || {};
+    return [
+      orErrPick(ch.error), orErrPick(msg.error), orErrPick(data && data.error),
+      orErrPick(data && data.provider_error), orErrPick(ch.provider_error)
+    ].filter(Boolean);
+  }
 
-  /* content: 문자열 · [{type:"text", text:"…"}] 배열 · {text} 객체 모두 허용 */
+  /* content: 문자열 · [{type:"text", text:"…"}] 배열 · {text} 객체 모두 허용.
+     thinking·reasoning·thought 파트는 '본문'이 아니므로 본문 추출에서 제외합니다. */
+  const OR_REASON_TYPES = /^(thinking|reasoning|reasoning_content|thought)$/i;
   function orContentText(content) {
+    const partText = part => {
+      if (typeof part === "string") return part;
+      if (!part || typeof part !== "object") return "";
+      if (OR_REASON_TYPES.test(String(part.type || ""))) return "";
+      if (typeof part.text === "string") return part.text;
+      if (typeof part.value === "string") return part.value;
+      return "";
+    };
     if (typeof content === "string") return content.trim();
-    if (Array.isArray(content)) {
-      return content.map(part => {
-        if (typeof part === "string") return part;
-        if (!part || typeof part !== "object") return "";
-        if (typeof part.text === "string") return part.text;
-        if (typeof part.value === "string") return part.value;
-        return "";
-      }).join("").trim();
-    }
+    if (Array.isArray(content)) return content.map(partText).join("").trim();
     if (content && typeof content === "object" && typeof content.text === "string") return content.text.trim();
     return "";
   }
-  function orChoice(data) { return (data && Array.isArray(data.choices) && data.choices[0]) || {}; }
   function orFinishReason(data) {
     const ch = orChoice(data);
     return String(ch.finish_reason || ch.native_finish_reason || "");
   }
+  /* 본문이 아니라 추론만 온 경우 — message.reasoning / reasoning_content 또는 추론 타입 파트 */
   function orReasonText(msg) {
-    const r = msg && (msg.reasoning || msg.reasoning_content);
-    return typeof r === "string" ? r.trim() : "";
+    if (!msg) return "";
+    const direct = msg.reasoning || msg.reasoning_content || msg.thinking;
+    if (typeof direct === "string" && direct.trim()) return direct.trim();
+    if (Array.isArray(msg.content)) {
+      return msg.content
+        .filter(p => p && typeof p === "object" && OR_REASON_TYPES.test(String(p.type || "")))
+        .map(p => String(p.text || p.value || "")).join("").trim();
+    }
+    return "";
   }
-  /* 빈 응답의 실제 사유 — finish_reason · 출력/추론 토큰 · 추론만 온 경우 */
+  /* 빈 응답의 실제 사유 — choices 유무 · finish_reason · native_finish_reason ·
+     프로바이더 오류 · refusal · 출력/추론 토큰 · 추론만 온 경우 */
   function orDiag(data) {
-    const ch = orChoice(data), msg = ch.message || {}, u = (data && data.usage) || {};
-    const rt = (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
     const bits = [];
+    const chs = (data && Array.isArray(data.choices)) ? data.choices : [];
+    const ch = chs[0] || {}, msg = ch.message || {}, u = (data && data.usage) || {};
+    const rt = (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
+    if (!chs.length) bits.push("choices 비어 있음");
     if (ch.finish_reason) bits.push(`finish_reason=${ch.finish_reason}`);
+    if (ch.native_finish_reason) bits.push(`native=${ch.native_finish_reason}`);
+    const errs = orErrors(data);
+    if (errs.length) bits.push(`provider_error: ${errs[0].slice(0, 80)}`);
+    const refusal = [msg.refusal, ch.refusal, data && data.refusal]
+      .filter(x => x && x !== false)
+      .map(x => (typeof x === "string" ? x : JSON.stringify(x)))[0];
+    if (refusal) bits.push(`refusal: ${String(refusal).slice(0, 80)}`);
     if (u.completion_tokens != null) bits.push(`출력 토큰 ${u.completion_tokens}${rt ? ` · 추론 ${rt}` : ""}`);
     if (orReasonText(msg)) bits.push("추론 내용만 반환");
     return bits.join(" · ");
+  }
+  /* 안전 필터·정책 차단으로 끊긴 응답 — 재시도해도 같은 결과라 재시도하지 않습니다. */
+  function isSafetyStop(data) {
+    const ch = orChoice(data), msg = ch.message || {};
+    const raw = [
+      ch.finish_reason, ch.native_finish_reason, msg.refusal, ch.refusal,
+      orErrPick(ch.error), orErrPick(msg.error), orErrPick(data && data.error), orErrPick(data && data.provider_error)
+    ].filter(Boolean).map(String).join(" ");
+    return OR_SAFETY_RE.test(raw);
   }
 
   async function orPost(body) {
@@ -7063,7 +7114,7 @@
   }
 
   /* opts: { model, messages, fallbackMessages?, maxTokens?, effort? }
-     → { text, data, pdfDropped, retried } */
+     → { text, data, pdfDropped, retried, safetyStop } */
   async function orChat(opts) {
     const model = opts.model;
     const maxFirst = opts.maxTokens || OR_MAX_TOKENS;
@@ -7072,38 +7123,57 @@
     let effort = opts.effort || "low";
     let noReasoning = !orIsGemini(model);   // 추론 미지원 모델에는 reasoning 파라미터를 보내지 않습니다
     let pdfDropped = false;
+    let retried = false;
 
     const send = async () => {
       const body = { model, messages, max_tokens: maxTokens };
       if (!noReasoning) body.reasoning = { effort };
       return orPost(body);
     };
-    const failed = r => !r.res.ok || !!r.data.error;
-    const looksParam = r => /reasoning|effort|thinking|unsupported (parameter|value)|invalid (parameter|request)/i.test(orErrMsg(r.res, r.data));
+    const failed = r => !r.res.ok || !!(r.data && r.data.error);
+    const looksReasoningParam = r =>
+      /reasoning|effort|thinking|unsupported (parameter|value)|invalid (parameter|request)|not supported/i
+        .test(orErrMsg(r.res, r.data));
+    const looksPdfParam = r =>
+      !looksReasoningParam(r)
+      && /file|pdf|unsupported|invalid|content|modality|input/i.test(orErrMsg(r.res, r.data));
 
-    let out = await send();
+    /* minimal → low → 제거 순으로 한 단계씩 낮춥니다. */
+    const downgradeEffort = () => {
+      const i = OR_EFFORT_LADDER.indexOf(effort);
+      if (!noReasoning && i >= 0 && i + 1 < OR_EFFORT_LADDER.length) effort = OR_EFFORT_LADDER[i + 1];
+      else noReasoning = true;
+    };
+    /* reasoning 파라미터 오류는 PDF 폴백보다 먼저 해결합니다(최대 3단계). */
+    const resolveReasoning = async first => {
+      let r = first, guard = 0;
+      while (failed(r) && !noReasoning && looksReasoningParam(r) && guard < 3) {
+        guard++;
+        downgradeEffort();
+        r = await send();
+      }
+      return r;
+    };
 
-    /* 1) 모델이 PDF(file) 파트를 받지 못하면 파일 이름·텍스트만 담아 한 번 더 */
-    if (failed(out) && opts.fallbackMessages
-        && /file|unsupported|invalid|content|modality|input/i.test(orErrMsg(out.res, out.data))) {
+    let out = await resolveReasoning(await send());
+
+    /* 2) reasoning을 해결한 뒤에도 실패하고 모델이 파일 파트를 못 받으면 PDF를 빼고 한 번 더 */
+    if (failed(out) && opts.fallbackMessages && looksPdfParam(out)) {
       messages = opts.fallbackMessages;
       pdfDropped = true;
-      out = await send();
+      out = await resolveReasoning(await send());
     }
-    /* 2) reasoning 파라미터를 모르는 모델이면 빼고 한 번 더 */
-    if (failed(out) && looksParam(out)) { noReasoning = true; out = await send(); }
     if (failed(out)) throw new Error(orErrMsg(out.res, out.data));
 
     let text = orContentText((orChoice(out.data).message || {}).content);
-    let retried = false;
 
-    /* 3) content가 비면 한 번 더 — 길이 제한으로 잘린 경우엔 예산을 늘리고 추론을 더 줄입니다 */
-    if (!text) {
-      if (orFinishReason(out.data) === "length") { maxTokens = Math.max(maxFirst, OR_MAX_TOKENS_RETRY); effort = "minimal"; }
+    /* 3) 안전 필터 차단이 아닌 빈 응답은 예산을 8192로 올리고 추론을 minimal로 줄여 1회 재시도 */
+    if (!text && !isSafetyStop(out.data)) {
+      maxTokens = OR_MAX_TOKENS_RETRY;
+      effort = "minimal";
       await orSleep(OR_RETRY_DELAY);
       retried = true;
-      out = await send();
-      if (failed(out) && looksParam(out)) { noReasoning = true; out = await send(); }
+      out = await resolveReasoning(await send());
       if (failed(out)) throw new Error(orErrMsg(out.res, out.data));
       text = orContentText((orChoice(out.data).message || {}).content);
     }
@@ -7113,7 +7183,7 @@
       throw new Error("빈 응답이 반환되었습니다" + (why ? ` (${why})` : "")
         + " — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요.");
     }
-    return { text, data: out.data, pdfDropped, retried };
+    return { text, data: out.data, pdfDropped, retried, safetyStop: isSafetyStop(out.data) };
   }
 
   /* ==========================================================================
@@ -7227,7 +7297,11 @@
     const outTok = data.usage?.completion_tokens || 250;
     const usd = (inTok / 1e6) * meta.inP + (outTok / 1e6) * meta.outP + (state.webSearch ? 0.02 : 0);
     const krw = Math.max(1, Math.round(usd * KRW_RATE));
-    return { content, caption: `${meta.label} · ${krw}원${pdfDropped ? " · PDF 미지원 모델" : ""}`, krw };
+    const capFlags = [
+      pdfDropped ? "PDF 미지원 모델" : "",
+      bin.skipped ? `첨부 ${bin.skipped}개 미전달` : ""
+    ].filter(Boolean).join(" · ");
+    return { content, caption: `${meta.label} · ${krw}원${capFlags ? " · " + capFlags : ""}`, krw };
   }
 
   async function runDemo(m, ag, directive, md) {

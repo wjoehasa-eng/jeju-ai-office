@@ -2,7 +2,7 @@
 제주 AI 비서실 — 📎 파일 첨부 라이브 확인 (Playwright)
 ================================================================
 배포된 https://wjoehasa-eng.github.io/jeju-ai-office/ 를 실제로 열어
-· sw.js 캐시 버전(v15)과 새 첨부 UI가 서빙되는지
+· sw.js 캐시 버전(v16)과 새 첨부 UI가 서빙되는지
 · 📎로 사진·텍스트·PDF를 붙였을 때 칩·썸네일·확대 보기가 되는지
 · 새 안건 모달 첨부 칩과 안건 생성 후 '안건 자료' 줄이 뜨는지
 · 390px 가로 넘침 없음 · 콘솔/페이지 오류 0건
@@ -73,7 +73,7 @@ def main():
         page.wait_for_timeout(600)
 
         sw = page.evaluate("async () => (await fetch('./sw.js', {cache: 'no-store'})).text()")
-        check("live.sw_v15", 'jeju-ai-office-v15' in sw, sw.split('var CACHE = "')[1].split('"')[0] if 'var CACHE = "' in sw else "")
+        check("live.sw_v16", 'jeju-ai-office-v16' in sw, sw.split('var CACHE = "')[1].split('"')[0] if 'var CACHE = "' in sw else "")
         check("live.attach_button", page.is_visible("#btnAttach"))
         check("live.new_agenda_attach_ui", page.evaluate("!!document.getElementById('btnNewAgAttach')"))
         check("live.drive_section", page.evaluate(
