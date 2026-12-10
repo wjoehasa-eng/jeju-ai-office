@@ -1444,6 +1444,39 @@
   .d-rate-neutral { background: var(--surface-2); color: var(--ink-2); }
   .d-rate-regret { background: rgba(224, 108, 108, 0.18); color: #F5A3A3; }
 
+     진행 상태 배지 · 안건 조회 · 시트 브릿지 (v8)
+     ========================================================================== */
+  .progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .pr-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .pr-line strong { color: var(--ink); font-weight: 700; }
+  .pr-spin {
+    width: 12px; height: 12px; flex: 0 0 12px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--gold);
+    animation: prSpin 0.9s linear infinite;
+  }
+  @keyframes prSpin { to { transform: rotate(360deg); } }
+  .pr-btn { margin-left: auto; }
+  .pr-err { color: #F2A2A2; font-size: 11.5px; line-height: 1.45; }
+  .ag-note { font-size: 11.5px; color: var(--ink-3); margin: -2px 0 2px; }
+  .agv-meta { font-size: 11.5px; color: var(--ink-3); }
+  .sheet-help { border-top: 1px solid var(--border); padding-top: 9px; font-size: 12px; color: var(--ink-2); }
+  .sheet-help summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .sheet-help ol { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 5px; line-height: 1.5; }
+  .sheet-help code { font-size: 11px; color: var(--gold); word-break: break-all; }
+  .empty-log .btn { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -1508,6 +1541,7 @@
 
   <div id="decisionStripMount"></div>
   <div id="summaryMount"></div>
+  <div id="progressMount" hidden></div>
   <section class="log-stream" id="logStream" aria-live="polite"></section>
 </main>
 
@@ -1561,6 +1595,7 @@
     </div>
     <p class="card-desc" id="hideCounselHint" hidden></p>
     <button type="button" class="btn btn-primary btn-full" id="btnOpenNewAgenda">+ 새 안건 열기</button>
+    <p class="ag-note">카드를 누르면 처음 열 때 입력한 내용이 뜹니다 — 고쳐서 저장하거나 그 안건 회의실로 바로 열 수 있어요.</p>
     <div id="agListMount" style="display:flex;flex-direction:column;gap:8px;"></div>
   </div>
   <div class="sheet-foot" id="agFootMount"></div>
@@ -1585,6 +1620,7 @@
     <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body">
+    <p class="card-desc" id="bridgeSheetHint" hidden></p>
     <div class="card-block">
       <div class="row-between">
         <span class="card-title">1. 프롬프트 복사</span>
@@ -1688,6 +1724,37 @@
           <button type="button" class="btn btn-soft btn-sm" id="btnResetSpend">초기화</button>
         </div>
       </div>
+    </section>
+
+    <!-- 피클 시트 브릿지 -->
+    <section class="card-block" id="pickleSheetSection">
+      <div class="row-between">
+        <span class="card-title">🧩 피클 시트 브릿지 <span class="fb-badge" id="pickleSheetBadge">미연결</span></span>
+      </div>
+      <p class="card-desc">피클 그룹(희희파워·모봉·꿈동감동)을 부를 때 복사·붙여넣기 창 대신 <b>구글 시트로 요청을 바로 보냅니다.</b> 피클이 시트에 답을 쓰면 <b>5초 안에 회의록에 자동으로 붙습니다.</b> 아래에 웹앱 URL만 넣으면 됩니다.</p>
+      <div class="field">
+        <label for="inSheetUrl">Apps Script 웹앱 URL (…/exec)</label>
+        <div class="row-gap">
+          <input type="text" class="input" id="inSheetUrl" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;" spellcheck="false" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveSheet">저장</button>
+        </div>
+      </div>
+      <div class="row-gap">
+        <button type="button" class="btn btn-soft btn-sm" id="btnSheetTest">연결 테스트</button>
+        <a class="btn btn-outline btn-sm" href="https://docs.google.com/spreadsheets/d/REDACTED_SHEET_ID/edit" target="_blank" rel="noopener">시트 열기</a>
+        <a class="btn btn-outline btn-sm" href="https://github.com/wjoehasa-eng/jeju-ai-office/blob/main/apps-script/Code.gs" target="_blank" rel="noopener">Code.gs 보기</a>
+      </div>
+      <div class="fb-status" id="pickleSheetInfo"></div>
+      <details class="sheet-help">
+        <summary>처음 한 번만 — 시트 · Apps Script 준비 순서</summary>
+        <ol>
+          <li>아래 시트 ID의 스프레드시트를 엽니다.</li>
+          <li>확장 프로그램 → <b>Apps Script</b> → 기본 코드를 모두 지우고 <b>Code.gs</b> 전체를 붙여넣고 저장합니다.</li>
+          <li>오른쪽 위 <b>배포 → 새 배포 → 웹 앱</b> · 실행 계정 <b>나</b> · 액세스 권한 <b>모든 사용자</b>로 배포합니다.</li>
+          <li>나오는 웹앱 URL(<code>…/exec</code>)을 위 입력칸에 붙여넣고 <b>저장</b>합니다.</li>
+        </ol>
+        <p style="margin-top:8px;">시트 ID: <code>REDACTED_SHEET_ID</code><br />시트 이름: <code>pickle_queue</code> · URL은 Firebase 동기화로 PC·휴대폰에 함께 저장됩니다.</p>
+      </details>
     </section>
 
     <!-- 커스텀 배경 (선택) -->
@@ -1852,6 +1919,49 @@
   </div>
 </div>
 <input type="file" id="inImportDecisionJson" accept="application/json,.json" hidden />
+<!-- MODAL: AGENDA VIEW (처음 열 때 입력한 내용 조회·수정) -->
+<div class="modal" id="modalAgendaView" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="sheet-title">안건 조회 · 수정</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label for="inAgViewTitle">안건 제목</label>
+      <input type="text" class="input" id="inAgViewTitle" placeholder="안건 제목" />
+    </div>
+    <div class="field">
+      <label>안건 모드</label>
+      <div class="mode-seg" id="agViewMode" role="tablist" aria-label="안건 모드">
+        <button type="button" class="mode-btn" data-mode="meeting" role="tab" aria-selected="false">💼<br />일반 회의</button>
+        <button type="button" class="mode-btn" data-mode="decision" role="tab" aria-selected="false">⚖️<br />경우의 수</button>
+        <button type="button" class="mode-btn" data-mode="counsel" role="tab" aria-selected="false">🕯️<br />마음상담</button>
+      </div>
+      <p class="card-desc" id="agViewModeHint"></p>
+    </div>
+    <div class="field" id="agViewOptionsBox" hidden>
+      <label>비교할 선택지</label>
+      <input type="text" class="input" id="inAgViewOptA" placeholder="선택지 A" />
+      <input type="text" class="input" id="inAgViewOptB" placeholder="선택지 B" />
+      <input type="text" class="input" id="inAgViewOptC" placeholder="선택지 C (선택)" />
+    </div>
+    <div class="field">
+      <label for="inAgViewCtx">안건 배경</label>
+      <textarea class="textarea" id="inAgViewCtx" placeholder="처음 안건을 열 때 적은 배경"></textarea>
+    </div>
+    <div class="field">
+      <label>소집한 비서 · 이번 안건 역할</label>
+      <div class="chk-grid" id="agViewMemGrid"></div>
+      <div id="agViewMissionsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="agv-meta" id="agViewMeta"></div>
+    <div class="row-gap" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-soft" data-close>닫기</button>
+      <button type="button" class="btn btn-outline" id="btnSaveAgendaView">수정 저장</button>
+      <button type="button" class="btn btn-primary" id="btnOpenAgendaRoom">이 안건 회의실로 열기 →</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL: NEW MEMBER -->
 <div class="modal" id="modalNewMember" role="dialog" aria-modal="true" aria-hidden="true">
@@ -2169,6 +2279,9 @@
     decCatFilter: "전체",
     decQuery: "",
     decQuickOpen: false,
+    progress: null,          // 진행 상태 배지: { text }
+    pollErr: "",             // 피클 시트 확인 실패 메시지
+    viewAgendaId: "",        // 안건 조회 모달에서 보고 있는 안건
     spaceId: "meeting",
     slide: null,
     sceneKey: "",
@@ -2178,6 +2291,8 @@
     bgImgs: { day: null, sunset: null, night: null }, // HTMLImageElement from IndexedDB
     relImgs: { day: null, sunset: null, night: null } // HTMLImageElement from ./bg-*.png|jpg
   };
+  state.pickleQueue = Array.isArray(state.pickleQueue) ? state.pickleQueue : [];
+  state.sheetUrl = String(state.sheetUrl || "");
 
   function loadState() {
     try {
@@ -2194,6 +2309,8 @@
       timeMode: "auto",
       globalCtx: "",
       spendKrw: 0,
+      sheetUrl: "",
+      pickleQueue: [],
       members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
       agendas: JSON.parse(JSON.stringify(SAMPLE_AGENDAS)),
       activeAgendaId: SAMPLE_AGENDAS[0].id
@@ -4566,7 +4683,11 @@
       : "";
 
     if (!ag.messages || !ag.messages.length) {
-      stream.innerHTML = `<div class="empty-log">아직 회의록이 없습니다. 아래 입력창에서 비서들에게 지시를 내려보세요.</div>`;
+      const hasCtx = !!(ag.context && ag.context.trim());
+      stream.innerHTML = `<div class="empty-log">
+        <p>아직 회의록이 없습니다. 아래 입력창에서 비서들에게 지시를 내려보세요.</p>
+        ${hasCtx ? `<button type="button" class="btn btn-primary btn-sm" data-start-ctx="1">[안건 배경 내용으로 바로 회의 시작]</button>` : ""}
+      </div>`;
       return;
     }
 
@@ -4769,6 +4890,9 @@
     }).join("");
 
     document.getElementById("inGlobalCtx").value = state.globalCtx || "";
+    const su = document.getElementById("inSheetUrl");
+    if (su) su.value = state.sheetUrl || "";
+    renderSheetBridge();
     fbRenderSettings();
     syRenderSettings();
   }
@@ -4777,9 +4901,296 @@
     renderHeader();
     renderLog();
     renderCmdPills();
+    renderProgress();
     syncActors();
     noteAgendaScene(getAgenda(), { notify: false });
     renderSpaceTabs();
+  }
+
+  /* ==========================================================================
+     진행 상태 배지 (AI 답변 생성 · 피클 시트 응답 대기)
+     ========================================================================== */
+  function setProgress(text) { ui.progress = text ? { text } : null; renderProgress(); }
+
+  function renderProgress() {
+    const mount = document.getElementById("progressMount");
+    if (!mount) return;
+    const q = state.pickleQueue || [];
+    const p = ui.progress;
+    if (!p && !q.length) { mount.hidden = true; mount.innerHTML = ""; return; }
+    const lines = [];
+    if (p) lines.push(`<div class="pr-line"><span class="pr-spin" aria-hidden="true"></span><span>${esc(p.text)}</span></div>`);
+    if (q.length) {
+      const names = Array.from(new Set(q.map(x => x.memberName))).join(" · ");
+      const label = q.length > 1 ? `피클 응답 대기 중 (${q.length}건)` : `피클 응답 대기 중 (${names})`;
+      lines.push(`<div class="pr-line"><span class="pr-spin" aria-hidden="true"></span><strong>${esc(label)}</strong><span>· 5초마다 시트를 확인합니다</span><button type="button" class="btn btn-soft btn-sm pr-btn" id="btnPollNow">지금 새로고침</button></div>`);
+    }
+    if (ui.pollErr) lines.push(`<div class="pr-err">${esc(ui.pollErr)}</div>`);
+    mount.hidden = false;
+    mount.innerHTML = `<div class="progress-bar" role="status" aria-live="polite">${lines.join("")}</div>`;
+  }
+
+  /* ==========================================================================
+     피클 시트 브릿지 (Google Sheets + Apps Script 웹앱)
+     ─────────────────────────────────────────────────────────────────────────
+     · 설정에 웹앱 URL이 있으면, 피클 그룹을 부를 때 복붙 창 대신 시트에
+       [pending] 요청을 보내고 5초마다 답변을 확인해 회의록에 합칩니다.
+     · URL이 없거나 전송에 실패하면 예전 수동 복붙 브릿지로 돌아갑니다.
+     ========================================================================== */
+  const SHEET_ID = "REDACTED_SHEET_ID";
+
+  function sheetUrl() { return String(state.sheetUrl || "").trim(); }
+  function sheetReady() { return /^https?:\/\//i.test(sheetUrl()); }
+
+  async function sheetGet(params) {
+    if (!sheetReady()) throw new Error("시트 웹앱 URL이 설정되지 않았습니다");
+    const u = new URL(sheetUrl());
+    Object.keys(params || {}).forEach(k => {
+      const v = params[k];
+      if (v !== undefined && v !== null && v !== "") u.searchParams.set(k, v);
+    });
+    const res = await fetch(u.toString(), { method: "GET", redirect: "follow" });
+    const txt = await res.text();
+    let data = null;
+    try { data = JSON.parse(txt); } catch (e) {}
+    if (!data) throw new Error("시트 응답을 읽지 못했습니다 (웹앱 액세스를 '모든 사용자'로 배포했는지 확인)");
+    if (data.ok === false) throw new Error(data.error || "시트 오류");
+    return data;
+  }
+
+  async function sheetPost(payload) {
+    if (!sheetReady()) throw new Error("시트 웹앱 URL이 설정되지 않았습니다");
+    const res = await fetch(sheetUrl(), {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const txt = await res.text();
+    let data = null;
+    try { data = JSON.parse(txt); } catch (e) {}
+    if (!data) throw new Error("시트 응답을 읽지 못했습니다 (웹앱 액세스를 '모든 사용자'로 배포했는지 확인)");
+    if (data.ok === false) throw new Error(data.error || "시트 오류");
+    return data;
+  }
+
+  async function pickleEnqueue(ag, m, directive, md, prompt) {
+    const id = uid("pickle");
+    const item = {
+      id, agendaId: ag.id, agendaTitle: ag.title, memberId: m.id, memberName: m.name,
+      directive, prompt, createdAt: new Date().toISOString()
+    };
+    state.pickleQueue = (state.pickleQueue || []).concat([item]);
+    saveState(); renderProgress(); startPicklePoll();
+    try {
+      await sheetPost({
+        action: "enqueue", id, created_at: item.createdAt,
+        agenda_id: ag.id, agenda_title: ag.title, mode: agMode(ag),
+        target_id: m.id, target_name: m.name, directive, prompt
+      });
+      ui.pollErr = "";
+    } catch (err) {
+      state.pickleQueue = (state.pickleQueue || []).filter(x => x.id !== id);
+      if (!(state.pickleQueue || []).length) stopPicklePoll();
+      ui.pollErr = "시트로 보내지 못했어요 — " + err.message;
+      renderProgress();
+      throw err;
+    }
+    renderProgress();
+    return item;
+  }
+
+  let pollTimer = null;
+  function startPicklePoll() {
+    if (pollTimer) return;
+    pollTimer = setInterval(() => { pollPickle(false); }, 5000);
+  }
+  function stopPicklePoll() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+
+  async function pollPickle(manual) {
+    const q = state.pickleQueue || [];
+    if (!q.length) { stopPicklePoll(); renderProgress(); return; }
+    if (!sheetReady()) {
+      ui.pollErr = "시트 웹앱 URL이 없어 피클 답변을 확인할 수 없습니다 (설정 → 🧩 피클 시트 브릿지)";
+      renderProgress();
+      return;
+    }
+    if (manual) showToast("시트를 확인하는 중…");
+    let data;
+    try {
+      data = await sheetGet({});
+    } catch (err) {
+      ui.pollErr = "시트 확인 실패 — " + err.message;
+      renderProgress();
+      if (manual) showToast("시트를 확인하지 못했어요");
+      return;
+    }
+    ui.pollErr = "";
+    const byId = new Map((data.rows || []).map(r => [String(r.id), r]));
+    let got = 0;
+    q.forEach(item => {
+      const row = byId.get(String(item.id));
+      if (!row) return;
+      const status = String(row.status || "").toLowerCase().trim();
+      const reply = String(row.reply || "").trim();
+      if (status === "ingested" || status === "ack") {
+        state.pickleQueue = (state.pickleQueue || []).filter(x => x.id !== item.id);
+        return;
+      }
+      if (!reply || status === "pending") return;
+      ingestPickleReply(item, reply, row.replied_at);
+      got++;
+    });
+    if (!(state.pickleQueue || []).length) stopPicklePoll();
+    if (got) {
+      saveState(); renderAll();
+      showToast(`${got}건의 피클 답변을 회의록에 합쳤어요`);
+    } else {
+      renderProgress();
+    }
+    if (manual && !got) showToast("아직 도착한 피클 답변이 없어요");
+  }
+
+  function ingestPickleReply(item, reply, repliedAt) {
+    const ag = state.agendas.find(a => a.id === item.agendaId);
+    state.pickleQueue = (state.pickleQueue || []).filter(x => x.id !== item.id);
+    if (!ag) return;
+    const m = getMember(item.memberId) || { id: item.memberId, name: item.memberName, color: "#57A6C6" };
+    const msgId = "m-pickle-" + item.id;
+    if ((ag.messages || []).some(x => x.id === msgId)) return;
+    ag.messages.push({
+      id: msgId, senderId: m.id, senderName: m.name, color: m.color,
+      mission: (ag.missions && ag.missions[m.id]) || "",
+      caption: "피클 시트 · 0원", time: nowTime(), content: reply
+    });
+    ag.updatedAt = new Date().toISOString().slice(0, 10);
+    setActorStatus(m.id, { speaking: true, bubbleText: reply.replace(/[*#]/g, "").replace(/\n+/g, " ").slice(0, 40) + "…", duration: 5 });
+    sheetPost({ action: "ack", id: item.id }).catch(() => {});
+    saveState();
+  }
+
+  function renderSheetBridge() {
+    const badge = document.getElementById("pickleSheetBadge");
+    const info = document.getElementById("pickleSheetInfo");
+    if (!badge || !info) return;
+    const ok = sheetReady();
+    badge.textContent = ok ? "연결됨" : "미연결";
+    badge.style.color = ok ? "var(--green)" : "var(--ink-3)";
+    badge.style.borderColor = ok ? "rgba(105,181,140,0.45)" : "var(--border-strong)";
+    const q = (state.pickleQueue || []).length;
+    info.textContent = ok
+      ? `피클을 부르면 시트로 바로 보내고, 5초마다 답변을 확인합니다.${q ? ` 지금 대기 ${q}건.` : ""}`
+      : "URL이 없으면 예전처럼 프롬프트를 복사해 붙여넣는 창이 뜹니다. (API 키·안건과 달리 이 URL은 Firebase 동기화로 두 기기에 함께 저장됩니다.)";
+  }
+
+  async function testSheetBridge() {
+    if (!sheetReady()) { showToast("먼저 웹앱 URL을 저장해 주세요"); return; }
+    const info = document.getElementById("pickleSheetInfo");
+    if (info) info.textContent = "시트에 연결해 보는 중…";
+    try {
+      const data = await sheetGet({});
+      const rows = data.rows || [];
+      const pending = rows.filter(r => String(r.status || "").toLowerCase() === "pending").length;
+      if (info) info.textContent = `연결 성공 · 시트 행 ${rows.length}건 (대기 ${pending}건) · ${new Date().toLocaleTimeString("ko-KR")}`;
+      showToast("시트 브릿지 연결 OK");
+    } catch (err) {
+      if (info) info.textContent = "연결 실패 — " + err.message;
+      showToast("시트 연결 실패");
+    }
+  }
+
+  /* ==========================================================================
+     안건 조회 · 수정 (안건 서랍에서 카드를 누를 때)
+     ========================================================================== */
+  let agv = { id: "", mode: "meeting", missions: {} };
+
+  function agViewModeHint(mode) {
+    return mode === "decision"
+      ? "🏛️ 회의실에서 선택지별 장단점·리스크를 비교하고 추천을 정리합니다."
+      : mode === "counsel"
+        ? "🕯️ 상담실로 이동해 비서들이 심리상담 역할로 함께 이야기합니다."
+        : "🏛️ 회의실에서 비서들이 안건을 함께 논의합니다.";
+  }
+  function setAgViewMode(mode) {
+    agv.mode = AG_MODES[mode] ? mode : "meeting";
+    document.querySelectorAll("#agViewMode .mode-btn").forEach(b => {
+      const on = b.dataset.mode === agv.mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const box = document.getElementById("agViewOptionsBox");
+    if (box) box.hidden = agv.mode !== "decision";
+    const hint = document.getElementById("agViewModeHint");
+    if (hint) hint.textContent = agViewModeHint(agv.mode);
+  }
+  function renderAgViewMissions() {
+    const ids = Array.from(document.querySelectorAll("#agViewMemGrid input:checked")).map(i => i.value);
+    document.getElementById("agViewMissionsBox").innerHTML = ids.map(id => {
+      const m = getMember(id);
+      if (!m) return "";
+      return `<div class="field"><label>${esc(m.name)} 역할 (선택)</label><input type="text" class="input" data-agv-mis="${id}" value="${esc(agv.missions[id] || "")}" placeholder="예: 자료 조사 / 리스크 검토" /></div>`;
+    }).join("");
+  }
+  function openAgendaView(id) {
+    const ag = state.agendas.find(a => a.id === id);
+    if (!ag) return;
+    ui.viewAgendaId = ag.id;
+    agv = { id: ag.id, mode: agMode(ag), missions: Object.assign({}, ag.missions || {}) };
+    document.getElementById("inAgViewTitle").value = ag.title || "";
+    document.getElementById("inAgViewCtx").value = ag.context || "";
+    const opts = ag.options || [];
+    ["A", "B", "C"].forEach((k, i) => { document.getElementById("inAgViewOpt" + k).value = opts[i] || ""; });
+    setAgViewMode(agMode(ag));
+    const att = ag.attendees || [];
+    document.getElementById("agViewMemGrid").innerHTML = state.members.map(m => `
+      <label class="chk-pill"><input type="checkbox" value="${m.id}" ${att.indexOf(m.id) >= 0 ? "checked" : ""} /><span class="msg-dot" style="background:${m.color}"></span><span>${esc(m.name)}</span></label>`).join("");
+    renderAgViewMissions();
+    const st = { active: "진행 중", paused: "보류", archived: "완료" }[ag.status] || "진행 중";
+    const modeLabel = AG_MODES[agMode(ag)].label;
+    document.getElementById("agViewMeta").textContent =
+      `${modeLabel} · ${st} · 참석 ${att.length}명 · 회의록 ${(ag.messages || []).length}건 · 최근 ${ag.updatedAt || "-"}${ag.id === state.activeAgendaId ? " · 지금 열려 있는 안건" : ""}`;
+    openOverlay("modalAgendaView");
+  }
+  function saveAgendaView(openRoom) {
+    const ag = state.agendas.find(a => a.id === agv.id);
+    if (!ag) return;
+    const title = document.getElementById("inAgViewTitle").value.trim();
+    if (!title) { showToast("안건 제목을 입력해 주세요"); return; }
+    const options = ["inAgViewOptA", "inAgViewOptB", "inAgViewOptC"]
+      .map(id => document.getElementById(id).value.trim()).filter(Boolean);
+    if (agv.mode === "decision" && options.length < 2) {
+      showToast("비교할 선택지를 2개 이상 적어 주세요");
+      return;
+    }
+    const attendees = Array.from(document.querySelectorAll("#agViewMemGrid input:checked")).map(i => i.value);
+    const missions = {};
+    document.querySelectorAll("[data-agv-mis]").forEach(i => {
+      if (i.value.trim()) missions[i.dataset.agvMis] = i.value.trim();
+    });
+    ag.title = title;
+    ag.mode = agv.mode;
+    ag.options = agv.mode === "decision" ? options : [];
+    ag.context = document.getElementById("inAgViewCtx").value.trim();
+    ag.attendees = attendees;
+    ag.missions = missions;
+    ag.updatedAt = new Date().toISOString().slice(0, 10);
+    if (openRoom) state.activeAgendaId = ag.id;
+    saveState();
+    if (openRoom) { gatherForMeeting(ag); ui.agTab = ag.status; }
+    renderAll(); renderAgendaDrawer(); closeAll();
+    showToast(openRoom ? `${AG_MODES[ag.mode].emoji} ${ag.title} — 회의실로 열었어요` : "안건 내용을 저장했어요");
+  }
+
+  function startFromContext() {
+    const ag = getAgenda();
+    if (!ag) return;
+    const inp = document.getElementById("cmdInput");
+    inp.value = "적어 둔 안건 배경을 바탕으로 회의를 시작해 주세요. 각자 맡은 역할에서 첫 의견을 주세요.";
+    inp.style.height = "auto";
+    inp.style.height = Math.min(inp.scrollHeight, 128) + "px";
+    handleSend();
   }
 
   /* ==========================================================================
@@ -4908,6 +5319,11 @@
     document.getElementById("bridgeReplyBox").value = "";
     const skipBtn = document.getElementById("btnSkipBridge");
     if (skipBtn) skipBtn.hidden = !(ui.bridgeQueue && ui.bridgeQueue.length > 0);
+    const hint = document.getElementById("bridgeSheetHint");
+    if (hint) {
+      hint.hidden = !sheetReady();
+      hint.textContent = "🧩 시트 브릿지가 연결되어 있어요. 이 복붙 창은 시트 없이 바로 받고 싶을 때만 쓰면 됩니다.";
+    }
     openOverlay("modalBridge");
   }
   function openNextBridgeInQueue() {
@@ -4933,6 +5349,10 @@
     // 회의 시작: 흩어져 있던 참석자가 안건 공간(회의실/결정의 방/상담실)으로 모입니다
     gatherForMeeting(ag);
 
+    const manualTargets = targets.filter(m => m.execMode === "manual");
+    const apiTargets = targets.filter(m => m.execMode !== "manual");
+    const useSheet = manualTargets.length > 0 && sheetReady();
+
     ag.messages.push({
       id: uid("m"), senderId: "director", senderName: "지휘자", color: "#E5AC53",
       mission: `${ui.targetId === "ALL" ? "참석자 전원" : targets[0].name} · ${md.label}`,
@@ -4943,11 +5363,8 @@
     saveState(); renderLog();
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 
-    // 수동 브릿지 대상자만 있는 경우 큐에 넣고 즉시 첫 비서 시트 오픈
-    const manualTargets = targets.filter(m => m.execMode === "manual");
-    const apiTargets = targets.filter(m => m.execMode !== "manual");
-
-    if (!apiTargets.length && manualTargets.length) {
+    // 수동 브릿지 대상자만 있고 시트 브릿지도 없으면: 복붙 창을 순서대로(큐) 엽니다.
+    if (!apiTargets.length && manualTargets.length && !useSheet) {
       ui.bridgeTotal = manualTargets.length;
       ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
       openNextBridgeInQueue();
@@ -4957,7 +5374,11 @@
     ui.busy = true;
     document.getElementById("btnSend").disabled = true;
 
+    const sentToSheet = [];
+    let i = 0;
     for (const m of apiTargets) {
+      i++;
+      setProgress(`${m.name} 답변 생성 중 (${i}/${apiTargets.length})`);
       setActorStatus(m.id, { thinking: true, bubbleText: "생각 정리 중..." });
       try {
         const res = state.apiKey ? await callApi(m, ag, directive, md) : await runDemo(m, ag, directive, md);
@@ -4982,16 +5403,41 @@
       }
     }
 
+    // 피클은 시트 브릿지가 있으면 복붙 창 대신 시트로 바로 보냅니다.
+    if (useSheet) {
+      for (const m of manualTargets) {
+        setProgress(`피클에게 요청 전달 중 (${m.name})`);
+        try {
+          await pickleEnqueue(ag, m, directive, md, buildPrompt(ag, m, directive, md));
+          sentToSheet.push(m.name);
+        } catch (err) {
+          showToast(`${m.name} — 시트 전송 실패, 복붙 창으로 넘어갑니다`);
+        }
+      }
+      if (sentToSheet.length) {
+        ag.messages.push({
+          id: uid("m"), senderId: "system", senderName: "피클 시트", color: "#57A6C6",
+          mission: "", caption: "시트 브릿지 · 0원", time: nowTime(),
+          content: `${sentToSheet.join(", ")}에게 요청을 시트로 보냈습니다. 시트에 답이 채워지면 5초 안에 이 회의록에 자동으로 붙습니다.`
+        });
+        saveState(); renderLog();
+      }
+    }
+
     ui.busy = false;
+    setProgress("");
     ui.meetingUntil = nowSec() + 90;
     document.getElementById("btnSend").disabled = false;
-    if (manualTargets.length) {
-      ui.bridgeTotal = manualTargets.length;
-      ui.bridgeQueue = manualTargets.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
+    renderProgress();
+
+    // 시트로 보내지 못했거나 시트 미연결인 피클은 복붙 창 큐로 이어집니다.
+    const bridgeRemaining = manualTargets.filter(m => sentToSheet.indexOf(m.name) < 0);
+    if (bridgeRemaining.length) {
+      ui.bridgeTotal = bridgeRemaining.length;
+      ui.bridgeQueue = bridgeRemaining.map(m => ({ memberId: m.id, prompt: buildPrompt(ag, m, directive, md) }));
       openNextBridgeInQueue();
     }
   }
-
   /* ==========================================================================
      OVERLAYS & EVENT WIRING
      ========================================================================== */
@@ -5050,11 +5496,15 @@
       if (ag && m) applyExtractedJsonToAgenda(ag, m.content);
       return;
     }
+    if (e.target.closest("[data-start-ctx]")) { startFromContext(); return; }
     const b = e.target.closest("[data-copy-msg]");
     if (!b) return;
     const ag = getAgenda();
     const m = ag && ag.messages.find(x => x.id === b.dataset.copyMsg);
     if (m) copyText(m.content);
+  });
+  document.getElementById("progressMount").addEventListener("click", e => {
+    if (e.target.closest("#btnPollNow")) pollPickle(true);
   });
 
   // Command bar popovers
@@ -5130,9 +5580,21 @@
   document.getElementById("agListMount").addEventListener("click", e => {
     const it = e.target.closest("[data-sel-ag]");
     if (!it) return;
-    state.activeAgendaId = it.dataset.selAg;
-    saveState(); renderAll(); closeAll();
+    openAgendaView(it.dataset.selAg);
   });
+
+  // Agenda View Modal (안건 서랍 카드 → 처음 입력한 내용 조회·수정)
+  document.getElementById("agViewMode").addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]");
+    if (b) setAgViewMode(b.dataset.mode);
+  });
+  document.getElementById("agViewMemGrid").addEventListener("change", renderAgViewMissions);
+  document.getElementById("agViewMissionsBox").addEventListener("input", e => {
+    const id = e.target.dataset.agvMis;
+    if (id) agv.missions[id] = e.target.value;
+  });
+  document.getElementById("btnSaveAgendaView").addEventListener("click", () => saveAgendaView(false));
+  document.getElementById("btnOpenAgendaRoom").addEventListener("click", () => saveAgendaView(true));
   document.getElementById("agFootMount").addEventListener("click", e => {
     const ag = getAgenda();
     if (!ag) return;
@@ -5416,6 +5878,16 @@
     showToast("기본 한지 배경으로 되돌렸어요");
   });
   document.getElementById("inGlobalCtx").addEventListener("input", e => { state.globalCtx = e.target.value; saveState(); });
+  document.getElementById("btnSaveSheet").addEventListener("click", () => {
+    const v = document.getElementById("inSheetUrl").value.trim();
+    if (v && !/^https?:\/\//i.test(v)) { showToast("https://script.google.com/macros/s/…/exec 주소를 넣어 주세요"); return; }
+    state.sheetUrl = v;
+    ui.pollErr = "";
+    saveState(); renderSheetBridge(); renderProgress();
+    if (state.pickleQueue.length && v) startPicklePoll();
+    showToast(v ? "피클 시트 브릿지를 연결했어요" : "시트 브릿지를 다음었어요 (복붙 창으로 동작)");
+  });
+  document.getElementById("btnSheetTest").addEventListener("click", testSheetBridge);
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const copy = Object.assign({}, state, { apiKey: "" });
     const a = document.createElement("a");
@@ -5686,6 +6158,7 @@
       globalCtx: state.globalCtx || "",
       hideCounsel: !!state.hideCounsel,
       spendKrw: Number(state.spendKrw) || 0,
+      sheetUrl: state.sheetUrl || "",
       activeAgendaId: state.activeAgendaId || ""
     };
   }
@@ -5894,7 +6367,7 @@
       if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
     }
     const p = data.prefs || {};
-    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "activeAgendaId"].forEach(k => {
+    ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "activeAgendaId", "sheetUrl"].forEach(k => {
       if (p[k] === undefined) return;
       if (k === "activeAgendaId") {
         /* 처음 클라우드 목록을 받을 때만 따라갑니다 — 이미 쓰고 있는 기기의 화면 전환은 건드리지 않습니다. */
@@ -7955,6 +8428,8 @@
     probeRelBgs();
     renderAll();
     resizeCanvas();
+    if ((state.pickleQueue || []).length && sheetReady()) startPicklePoll();
+    renderProgress();
     window.addEventListener("resize", resizeCanvas);
     if (window.ResizeObserver) { try { new ResizeObserver(resizeCanvas).observe(cv); } catch (e) {} }
     requestAnimationFrame(frame);
@@ -7977,6 +8452,9 @@
         meetingActive: ui.meetingActive,
         meetingUntil: ui.meetingUntil,
         busy: ui.busy,
+        pending: (state.pickleQueue || []).length,
+        progress: ui.progress ? ui.progress.text : "",
+        sheetUrl: state.sheetUrl || "",
         actors: actors.map(a => ({
           id: a.id, name: a.name, space: a.space, x: a.x, y: a.y,
           seated: !!a.seated, bubble: a.bubble ? a.bubble.text : ""

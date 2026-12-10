@@ -1,0 +1,121 @@
+{
+  "agenda_view.opens_with_saved_content": {
+    "ok": true,
+    "extra": "title='가민 워치 운동 루틴 정리' attendees=['kkum', 'gpt']"
+  },
+  "agenda_view.missions_restored": {
+    "ok": true,
+    "extra": "['부담 없는 아침 루틴 설계', '주간 트래킹 체크리스트 정리']"
+  },
+  "agenda_view.does_not_switch_until_open": {
+    "ok": true,
+    "extra": "이번 주말 가족 나들이 코스 결정"
+  },
+  "agenda_view.save_persists": {
+    "ok": true,
+    "extra": "주 3회 30분 유산소 + 주 2회 근력 — 아침 7시로 확정."
+  },
+  "agenda_view.save_keeps_active": {
+    "ok": true,
+    "extra": "이번 주말 가족 나들이 코스 결정"
+  },
+  "agenda_view.open_room_switches": {
+    "ok": true,
+    "extra": "가민 워치 운동 루틴 정리"
+  },
+  "agenda_view.open_room_restores_messages": {
+    "ok": true,
+    "extra": "1"
+  },
+  "context_button.visible": {
+    "ok": true,
+    "extra": ""
+  },
+  "progress.badge_during_api": {
+    "ok": true,
+    "extra": "제미나이 답변 생성 중 (1/3)"
+  },
+  "context_button.starts_meeting": {
+    "ok": true,
+    "extra": "messages=['지휘자', '제미나이', '클로드', '지피티']"
+  },
+  "progress.clears_after_done": {
+    "ok": true,
+    "extra": "{'spaceId': 'meeting', 'meetingActive': True, 'meetingUntil': 101.9049, 'busy': False, 'pending': 0, 'progress': '', 'sheetUrl': '', 'actors': [{'id': 'mobong', 'name': '모봉', 'space': 'decision', 'x': 1092.86355015172, 'y': 609.6506468984917, 'seated': False, 'bubble': ''}, {'id': 'heeh', 'name': '희희파워', 'space': 'meeting', 'x': 353.1999411249721, 'y': 567.7021964655332, 'seated': False, 'bubble': ''}, {'id': 'kkum', 'name': '꿈동감동', 'space': 'field', 'x': 790.3364517157014, 'y': 623.1440512758401, 'seated': False, 'bubble': ''}, {'id': 'gemini', 'name': '제미나이', 'space': 'meeting', 'x': 562, 'y': 418, 'seated': True, 'bubble': ''}, {'id': 'claude', 'name': '클로드', 'space': 'meeting', 'x': 734, 'y': 418, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}, {'id': 'gpt', 'name': '지피티', 'space': 'meeting', 'x': 444, 'y': 492, 'seated': True, 'bubble': \"의견: '겨울 방학 제주 실내 코스' 기준으로 가장 가볍게 실행할 수 있는 …\"}]}"
+  },
+  "settings.sheet_section_visible": {
+    "ok": true,
+    "extra": ""
+  },
+  "settings.sheet_badge_connected": {
+    "ok": true,
+    "extra": "연결됨"
+  },
+  "bridge.enqueued_to_sheet": {
+    "ok": true,
+    "extra": "[{\"id\": \"pickle-mxgy9634vea0\", \"created_at\": \"2026-12-10T02:40:20.752Z\", \"agenda_id\": \"ag-mxgy8ygixy6t\", \"agenda_title\": \"겨울 방학 제주 실내 코스\", \"mode\": \"meeting\", \"target_id\": \"mobong\", \"target_name\": \"모봉\", \"directive\": \"겨울 방"
+  },
+  "bridge.prompt_has_agenda": {
+    "ok": true,
+    "extra": "# 안건: 겨울 방학 제주 실내 코스\n배경: 비 오는 날 아이 둘과 반나절 보낼 실내 코스. 점심 포함.\n\n"
+  },
+  "bridge.no_paste_modal": {
+    "ok": true,
+    "extra": ""
+  },
+  "progress.pickle_waiting": {
+    "ok": true,
+    "extra": "badge='피클 응답 대기 중 (모봉)\\n· 5초마다 시트를 확인합니다\\n지금 새로고침' pending=1"
+  },
+  "bridge.reply_merged_into_log": {
+    "ok": true,
+    "extra": ""
+  },
+  "bridge.reply_caption": {
+    "ok": true,
+    "extra": ""
+  },
+  "bridge.ack_ingested": {
+    "ok": true,
+    "extra": "ingested"
+  },
+  "bridge.second_enqueue": {
+    "ok": true,
+    "extra": "1"
+  },
+  "bridge.autopoll_merges": {
+    "ok": true,
+    "extra": ""
+  },
+  "bridge.queue_empty_after_poll": {
+    "ok": true,
+    "extra": ""
+  },
+  "settings.sheet_off_badge": {
+    "ok": true,
+    "extra": "미연결"
+  },
+  "bridge.fallback_paste_modal": {
+    "ok": true,
+    "extra": ""
+  },
+  "mobile.no_horizontal_overflow": {
+    "ok": true,
+    "extra": "overflow=0px"
+  },
+  "mobile.agenda_modal_fits": {
+    "ok": true,
+    "extra": "362"
+  },
+  "console.no_errors": {
+    "ok": true,
+    "extra": ""
+  },
+  "_summary": {
+    "checks": 28,
+    "failed": 0,
+    "failures": [],
+    "errors": [],
+    "out": "/workspace/work/_audit/jeju-ai-office/verification/2026-12-10-bridge"
+  }
+}
