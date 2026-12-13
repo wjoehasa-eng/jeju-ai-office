@@ -10,7 +10,7 @@
   4) 탭 · 좌우 화살표 · 좌우 스와이프로 공간 이동
   5) 자율 산책(위치 변화 · 공간 분산)과 말풍선
   6) 회의 집합: 지시 전송/모임 시 참석자가 안건 공간으로 모여 착석
-  7) 설정 → 개별 설정의 모델 드롭다운(기본·대표 모델 + 맨 아래 직접 입력)
+  7) 설정 → 개별 설정의 모델 드롭다운(Meta Muse·기본·대표 모델 + 맨 아래 직접 입력)
   8) 안건 모드 3종: 경우의 수(선택지 → 프롬프트 비교 지시 · 데모 추천), 마음상담(→ 상담실)
   9) 결정의 방: 무대 장부 버튼 → 경우의 수 장부(현재 카드·전체 장부·통계) 열림
  10) 상담 안건 숨기기 토글(목록 가림 · 헤더 가림)
@@ -149,7 +149,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         assert page.locator("#spaceBar .space-tab").count() == len(SPACES), "공간 탭 수가 맞지 않습니다"
         assert page.locator("#stageUploadPill").count() == 0, "무대 위 배경 이미지 버튼이 남아 있습니다"
         assert page.locator("#stageBox #inQuickBg").count() == 0
-        assert page.locator(".stage-label").count() == 6, "이름표 6개가 아닙니다"
+        assert page.locator(".stage-label").count() == 8, "이름표 8개(비서 8명)가 아닙니다"
         assert page.locator(".stage-label.on").count() >= 1
         info = page.evaluate("""() => {
           const l = document.querySelector('.stage-label.on');
@@ -295,7 +295,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         page.click('#tierSeg [data-tier="custom"]')
         page.wait_for_timeout(350)
         sels = page.locator("#customModelsBox select")
-        assert sels.count() == 3, sels.count()
+        assert sels.count() == 4, sels.count()   # 외부 AI 4명(제미나이·클로드·지피티·Muse_A)
         opts = sels.first.locator("option").all_inner_texts()
         report["model_options"] = len(opts)
         assert len(opts) >= 12, opts
@@ -455,7 +455,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         assert mp.locator("#modalSettings").is_visible()
         mp.click('#tierSeg [data-tier="custom"]')
         mp.wait_for_timeout(300)
-        assert mp.locator("#customModelsBox select").count() == 3
+        assert mp.locator("#customModelsBox select").count() == 4
         assert mp.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1") is False
         mp.screenshot(path=str(OUT / "11-mobile-model-select.png"))
         mp.keyboard.press("Escape")

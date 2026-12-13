@@ -510,7 +510,7 @@ with __import__("playwright.sync_api", fromlist=["sync_playwright"]).sync_playwr
         meta = dump()["users/uid-test-user/apps/jeju_ai_office"]
         report["meta_prefs"] = meta.get("prefs")
         assert meta.get("prefs", {}).get("activeAgendaId") == "ag-weekend", meta
-        assert len(meta.get("members", [])) == 6
+        assert len(meta.get("members", [])) == 8   # 기본 비서 8명(Muse·Muse_A 포함)
     step("login_and_seed", login_and_seed)
 
     # ============================================================ 4) 새 기기(휴대폰)

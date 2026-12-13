@@ -1,0 +1,170 @@
+{
+  "fresh.members_eight": {
+    "ok": true,
+    "extra": "['mobong', 'heeh', 'kkum', 'gemini', 'claude', 'gpt', 'muse', 'muse_a']"
+  },
+  "fresh.labels_eight": {
+    "ok": true,
+    "extra": "8"
+  },
+  "fresh.muse_labels": {
+    "ok": true,
+    "extra": "['모봉', '희희파워', '꿈동감동', '제미나이', '클로드', '지피티', 'Muse', 'Muse_A']"
+  },
+  "drawer.muse_in_pickle_group": {
+    "ok": true,
+    "extra": "피클 그룹 (수동 브릿지) / 모 / 모봉 / 수동 브릿지 (0원) / 📋 복붙 입력 / 이번 안건 역할 / 희 / 희희파워 / 수동 브릿지 (0원) / 📋 복붙 입력 / 꿈 / 꿈동감동 / 수동 브릿지 (0원) / 📋 복붙 입력 / 뮤 / Muse / 수동 브릿지 (0원"
+  },
+  "drawer_groups": {
+    "피클 그룹 (수동 브릿지)": [
+      "모봉",
+      "희희파워",
+      "꿈동감동",
+      "Muse"
+    ],
+    "외부 AI 그룹 (OpenRouter API)": [
+      "제미나이",
+      "클로드",
+      "지피티",
+      "Muse_A"
+    ]
+  },
+  "drawer.groups_split": {
+    "ok": true,
+    "extra": "{\"피클 그룹 (수동 브릿지)\": [\"모봉\", \"희희파워\", \"꿈동감동\", \"Muse\"], \"외부 AI 그룹 (OpenRouter API)\": [\"제미나이\", \"클로드\", \"지피티\", \"Muse_A\"]}"
+  },
+  "drawer.muse_manual_bridge": {
+    "ok": true,
+    "extra": ""
+  },
+  "drawer.muse_zero_cost": {
+    "ok": true,
+    "extra": "뮤 / Muse / 수동 브릿지 (0원) / 📋 복붙 입력"
+  },
+  "drawer.muse_a_free_model": {
+    "ok": true,
+    "extra": "M / Muse_A / Muse Ember 1.1 (무료)"
+  },
+  "stage.seen_in_spaces": {
+    "ok": true,
+    "extra": "{\"muse\": \"cafe\", \"muse_a\": \"counsel\"}"
+  },
+  "stage.walking": {
+    "ok": true,
+    "extra": ""
+  },
+  "stage.muse_label_drawn": {
+    "ok": true,
+    "extra": "{'x': 586.0234375, 'y': 545.296875, 'width': 62.546875, 'height': 22}"
+  },
+  "stage.muse_a_label_drawn": {
+    "ok": true,
+    "extra": "{'x': 651.03125, 'y': 514.1875, 'width': 75.3125, 'height': 22}"
+  },
+  "stage.labels_not_overlapping": {
+    "ok": true,
+    "extra": "[]"
+  },
+  "settings.selects_four": {
+    "ok": true,
+    "extra": "4"
+  },
+  "settings.meta_muse_models": {
+    "ok": true,
+    "extra": "['meta/muse-ember-1.1:free', 'meta/muse-spark-1.3', 'meta/muse-wonder']"
+  },
+  "settings.meta_muse_group": {
+    "ok": true,
+    "extra": "['Meta Muse', '기본 모델', '대표 모델']"
+  },
+  "settings.muse_labels_ko": {
+    "ok": true,
+    "extra": "['Muse Ember 1.1 (무료) · $0/$0', 'Muse Spark 1.3 · $1.25/$4.25', 'Muse Wonder · $4/$20']"
+  },
+  "settings.muse_a_select": {
+    "ok": true,
+    "extra": ""
+  },
+  "settings.muse_a_saved": {
+    "ok": true,
+    "extra": "meta/muse-spark-1.3"
+  },
+  "tier.budget_free": {
+    "ok": true,
+    "extra": "제미나이 / google/gemini-3.8-flash ($0.75/$3.75) / 클로드 / anthropic/claude-haiku-5.5 ($0.1/$0.5) / 지피티 / openai/gpt-6-luna ($0.1/$0.5) / Muse_A / meta/muse-ember-1.1:free ($0/$0)"
+  },
+  "tier.flagship_spark": {
+    "ok": true,
+    "extra": "제미나이 / google/gemini-4-neon ($3/$15) / 클로드 / anthropic/claude-sonnet-5.5 ($2/$10) / 지피티 / openai/gpt-6.2-sol ($2/$10) / Muse_A / meta/muse-spark-1.3 ($1.25/$4.25)"
+  },
+  "bridge.enqueued_muse": {
+    "ok": true,
+    "extra": "[{\"id\": \"pickle-mxl4tjb7s2dp\", \"created_at\": \"2026-12-13T00:55:13.411Z\", \"agenda_id\": \"ag-weekend\", \"agenda_title\": \"이번 주말 가족 나들이 코스 결정\", \"mode\": \"decision\", \"target_id\": \"muse\", \"target_name\": \"Muse\", \"directive\": \"이번 주 가족 일정에서 빠뜨린 준비물만 짚어"
+  },
+  "bridge.waiting_badge": {
+    "ok": true,
+    "extra": "피클 응답 대기 중 (Muse) / · 5초마다 시트를 확인합니다 / 지금 새로고침"
+  },
+  "bridge.reply_merged": {
+    "ok": true,
+    "extra": ""
+  },
+  "bridge.ack": {
+    "ok": true,
+    "extra": "ingested"
+  },
+  "counsel.muse_desc": {
+    "ok": true,
+    "extra": "Muse 전담 상담"
+  },
+  "counsel.no_error_after_create": {
+    "ok": true,
+    "extra": "ag-mxl4tmvynp5w"
+  },
+  "migrate.added_two": {
+    "ok": true,
+    "extra": "['mobong', 'heeh', 'kkum', 'gemini', 'claude', 'gpt', 'custom1', 'muse', 'muse_a']"
+  },
+  "migrate.kept_custom_name": {
+    "ok": true,
+    "extra": "{'mobong': '모봉', 'heeh': '희희', 'kkum': '꿈동감동', 'gemini': '제미나이', 'claude': '클로드', 'gpt': '지피티', 'custom1': '사용자비서', 'muse': 'Muse', 'muse_a': 'Muse_A'}"
+  },
+  "migrate.kept_custom_member": {
+    "ok": true,
+    "extra": "사용자비서"
+  },
+  "migrate.persisted": {
+    "ok": true,
+    "extra": "['mobong', 'heeh', 'kkum', 'gemini', 'claude', 'gpt', 'custom1', 'muse', 'muse_a']"
+  },
+  "migrate.no_duplicates": {
+    "ok": true,
+    "extra": "['mobong', 'heeh', 'kkum', 'gemini', 'claude', 'gpt', 'custom1', 'muse', 'muse_a']"
+  },
+  "mobile.no_overflow": {
+    "ok": true,
+    "extra": "overflow=0px"
+  },
+  "mobile.labels_eight": {
+    "ok": true,
+    "extra": "8"
+  },
+  "mobile.muse_card_fits": {
+    "ok": true,
+    "extra": "(20, 350)"
+  },
+  "mobile.no_overflow_drawer": {
+    "ok": true,
+    "extra": ""
+  },
+  "mobile.muse_a_select": {
+    "ok": true,
+    "extra": ""
+  },
+  "mobile.no_overflow_settings": {
+    "ok": true,
+    "extra": ""
+  },
+  "errors": [],
+  "failures": []
+}

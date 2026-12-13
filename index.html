@@ -2812,7 +2812,11 @@
     { id: "openai/gpt-4.1", label: "GPT-4.1", inP: 2.00, outP: 8.00, tag: "대표" },
     { id: "deepseek/deepseek-chat-v3", label: "DeepSeek V3", inP: 0.27, outP: 1.10, tag: "대표" },
     { id: "meta-llama/llama-4-maverick", label: "Llama 4 Maverick", inP: 0.27, outP: 0.85, tag: "대표" },
-    { id: "x-ai/grok-4-fast", label: "Grok 4 Fast", inP: 0.20, outP: 0.50, tag: "대표" }
+    { id: "x-ai/grok-4-fast", label: "Grok 4 Fast", inP: 0.20, outP: 0.50, tag: "대표" },
+    /* Meta Muse — 무료 모델은 비용 0으로 계산됩니다. */
+    { id: "meta/muse-ember-1.1:free", label: "Muse Ember 1.1 (무료)", inP: 0, outP: 0, tag: "무료" },
+    { id: "meta/muse-spark-1.3", label: "Muse Spark 1.3", inP: 1.25, outP: 4.25, tag: "Meta" },
+    { id: "meta/muse-wonder", label: "Muse Wonder", inP: 4.00, outP: 20.00, tag: "Meta" }
   ];
 
   const TIER_MAP = {
@@ -2820,12 +2824,16 @@
       gemini: "google/gemini-3.8-flash",
       claude: "anthropic/claude-haiku-5.5",
       gpt: "openai/gpt-6-luna",
+      muse: "meta/muse-ember-1.1:free",
+      muse_a: "meta/muse-ember-1.1:free",
       default: "google/gemini-3.8-flash"
     },
     flagship: {
       gemini: "google/gemini-4-neon",
       claude: "anthropic/claude-sonnet-5.5",
       gpt: "openai/gpt-6.2-sol",
+      muse: "meta/muse-spark-1.3",
+      muse_a: "meta/muse-spark-1.3",
       default: "anthropic/claude-sonnet-5.5"
     }
   };
@@ -2836,7 +2844,9 @@
     { id: "kkum", name: "꿈동감동", short: "꿈", group: "pickle", color: "#E07A3C", acc: "leaf", execMode: "manual", customModel: "openai/gpt-6-luna", basePrompt: "건강·독서·가족 나들이 담당. 따뜻하고 사람 중심적인 관점을 제안합니다." },
     { id: "gemini", name: "제미나이", short: "제", group: "external", color: "#4FA79E", acc: "star", execMode: "api", customModel: "google/gemini-3.8-flash", basePrompt: "폭넓은 관점과 창의적인 대안을 빠르게 제시하는 전략 비서." },
     { id: "claude", name: "클로드", short: "클", group: "external", color: "#8E7AB8", acc: "collar", execMode: "api", customModel: "anthropic/claude-haiku-5.5", basePrompt: "논리적 허점 점검, 구조화, 정교한 문장 정리에 강한 검토 비서." },
-    { id: "gpt", name: "지피티", short: "지", group: "external", color: "#C9788A", acc: "beret", execMode: "api", customModel: "openai/gpt-6-luna", basePrompt: "흩어진 의견을 종합해 실행 계획(Action Plan)으로 묶어내는 종합 비서." }
+    { id: "gpt", name: "지피티", short: "지", group: "external", color: "#C9788A", acc: "beret", execMode: "api", customModel: "openai/gpt-6-luna", basePrompt: "흩어진 의견을 종합해 실행 계획(Action Plan)으로 묶어내는 종합 비서." },
+    { id: "muse", name: "Muse", short: "뮤", group: "pickle", color: "#5C8AE6", acc: "glasses", execMode: "manual", customModel: "meta/muse-ember-1.1:free", basePrompt: "메타 Muse 개인 비서(시트 브릿지). 사용자의 맥락을 바탕으로 실질적인 실행안과 생활·업무 연결 아이디어를 제안합니다." },
+    { id: "muse_a", name: "Muse_A", short: "M", group: "external", color: "#7B6CE0", acc: "star", execMode: "api", customModel: "meta/muse-ember-1.1:free", basePrompt: "메타 Muse API 비서. 다각도 분석과 빠른 대안 정리를 담당합니다." }
   ];
 
   const SAMPLE_AGENDAS = [
@@ -2916,6 +2926,9 @@
      ========================================================================== */
   let stateLoaded = false;   // 이 브라우저에 저장된 상태가 이미 있었는지 (첫 연결 시 기본 예시 안건을 올리지 않기 위해)
   let state = loadState();
+  /* 이미 이 앱을 쓰던 기기의 저장본에는 새로 추가된 기본 비서가 없습니다.
+     기존 비서·사용자가 영입한 비서는 그대로 두고, 빠진 기본 비서 id만 한 번 채웁니다. */
+  if (ensureDefaultMembers()) saveLocalState();
   let ui = {
     stageCollapsed: false,
     agTab: "active",
@@ -2985,6 +2998,17 @@
       agendas: JSON.parse(JSON.stringify(SAMPLE_AGENDAS)),
       activeAgendaId: SAMPLE_AGENDAS[0].id
     };
+  }
+  /** DEFAULT_MEMBERS 중 state.members 에 없는 비서만 보충합니다(기존 비서·커스텀 비서 보존). */
+  function ensureDefaultMembers() {
+    if (!Array.isArray(state.members)) state.members = [];
+    let added = false;
+    DEFAULT_MEMBERS.forEach(def => {
+      if (state.members.some(m => m && String(m.id) === def.id)) return;
+      state.members.push(JSON.parse(JSON.stringify(def)));
+      added = true;
+    });
+    return added;
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -4833,7 +4857,9 @@
     kkum: { tangerine: true, blush: true },
     gemini: { cape: "#3FA3A0", sparkle: true },
     claude: { beret: "#6E5AA8", book: true },
-    gpt: { headset: true, bulb: true }
+    gpt: { headset: true, bulb: true },
+    muse: { halo: "#8FB4F0" },      // 메타 Muse — 머리 위 옅은 푸른 고리
+    muse_a: { halo: "#AFA0F2" }     // 메타 Muse_A — 옅은 보라 고리(같은 계열, 다른 색)
   };
 
   const LABEL_ELS = {};
@@ -4894,7 +4920,7 @@
         thinking: p ? p.thinking : false,
         bubble: p ? p.bubble : null,
         nextMove: p ? p.nextMove : 0,
-        nextBubble: p ? p.nextBubble : 2.4 + i * 1.9,
+        nextBubble: p ? p.nextBubble : 2.4 + (i % 4) * 1.7,   // 비서가 늘어도 첫 말풍선이 너무 늦지 않게(최대 7.5초)
         cup: false,
         hop: 0
       };
@@ -5129,6 +5155,14 @@
     g.arc(0, hy - 1, 17.2, Math.PI * 1.05, Math.PI * 1.95);
     g.quadraticCurveTo(0, hy - 10, -17, hy - 2);
     g.closePath(); g.fill();
+
+    // 머리 위 고리 (Muse 계열 — 옅은 빛의 고리)
+    if (sig.halo) {
+      g.strokeStyle = sig.halo; g.lineWidth = 2.2;
+      g.beginPath(); g.ellipse(0, hy - 24, 12.5, 4.2, 0, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "rgba(255,255,255,0.16)";
+      g.beginPath(); g.ellipse(0, hy - 24, 12.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+    }
 
     // 시그니처 머리 소품
     if (sig.crown) {
@@ -5979,6 +6013,7 @@
       cBox.style.display = "flex";
       const base = MODEL_CATALOG.filter(x => x.tag === "기본");
       const pop = MODEL_CATALOG.filter(x => x.tag === "대표");
+      const muse = MODEL_CATALOG.filter(x => x.tag === "무료" || x.tag === "Meta");
       cBox.innerHTML = apiMems.map(m => {
         const cur = String(m.customModel || "").trim();
         const known = MODEL_CATALOG.some(x => x.id === cur);
@@ -5987,6 +6022,7 @@
         <div class="field">
           <label>${esc(m.name)} 모델</label>
           <select class="select" data-mod-sel="${m.id}">
+            <optgroup label="Meta Muse">${modelOptionHtml(muse, sel)}</optgroup>
             <optgroup label="기본 모델">${modelOptionHtml(base, sel)}</optgroup>
             <optgroup label="대표 모델">${modelOptionHtml(pop, sel)}</optgroup>
             <option value="__custom__"${sel === "__custom__" ? " selected" : ""}>✏️ 직접 입력…</option>
@@ -7258,7 +7294,9 @@
 
   async function callApi(m, ag, directive, md, atts) {
     const baseModel = getActiveModelId(m);
-    const modelId = baseModel + (state.webSearch ? ":online" : "");
+    /* :free 무료 변형은 :online(웹 검색)을 붙이면 모델 ID가 없어집니다 — 무료 모델은 그대로 부르고 캡션에 알립니다. */
+    const onlineSkipped = !!state.webSearch && /:free$/i.test(baseModel);
+    const modelId = (state.webSearch && !onlineSkipped) ? baseModel + ":online" : baseModel;
     const mis = (ag.missions && ag.missions[m.id]) || "";
     const prompt = buildPrompt(ag, m, directive, md, atts);
     const bin = await attBinaryParts(attPromptList(ag));
@@ -7299,7 +7337,8 @@
     const krw = Math.max(1, Math.round(usd * KRW_RATE));
     const capFlags = [
       pdfDropped ? "PDF 미지원 모델" : "",
-      bin.skipped ? `첨부 ${bin.skipped}개 미전달` : ""
+      bin.skipped ? `첨부 ${bin.skipped}개 미전달` : "",
+      onlineSkipped ? "웹 검색 미적용(무료 모델)" : ""
     ].filter(Boolean).join(" · ");
     return { content, caption: `${meta.label} · ${krw}원${capFlags ? " · " + capFlags : ""}`, krw };
   }
@@ -8738,6 +8777,8 @@
       const merged = JSON.parse(JSON.stringify(data.members));
       (state.members || []).forEach(m => { if (m && m.id && !byId.has(String(m.id))) merged.push(m); });
       if (fbSig(merged) !== fbSig(state.members)) { state.members = merged; changed = true; }
+      /* 클라우드에 아직 없는 새 기본 비서(Muse·Muse_A)는 여기서도 채웁니다. */
+      if (ensureDefaultMembers()) changed = true;
     }
     const p = data.prefs || {};
     ["tier", "webSearch", "timeMode", "globalCtx", "hideCounsel", "myName", "activeAgendaId", "sheetUrl", "driveUrl"].forEach(k => {
@@ -12517,6 +12558,10 @@
         pending: (state.pickleQueue || []).length,
         progress: ui.progress ? ui.progress.text : "",
         sheetUrl: state.sheetUrl || "",
+        members: state.members.map(m => ({
+          id: m.id, name: m.name, group: m.group || "", execMode: m.execMode || "",
+          model: getActiveModelId(m), customModel: m.customModel || ""
+        })),
         actors: actors.map(a => ({
           id: a.id, name: a.name, space: a.space, x: a.x, y: a.y,
           seated: !!a.seated, bubble: a.bubble ? a.bubble.text : ""
