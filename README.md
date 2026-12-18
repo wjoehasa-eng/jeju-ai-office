@@ -246,6 +246,7 @@
 | `test/drive_attachments.py` | ☁️ 드라이브 첨부 — 연결 테스트(ping)·900KB PDF 업로드·문서에는 파일 정보만·AI 멀티모달·새로고침 뒤 드라이브 읽기·미리보기·빼기(delete)·620KB 폴백 |
 | `test/muse.py` | Meta Muse 비서 2종 — 새 기기 8명·예전 저장본 보충(커스텀 유지)·무대/이름표·참석자 서랍 그룹·Muse 모델 드롭다운·화력 등급별 모델·`target_id=muse` 브릿지·상담가 선택 (데스크톱 + 390px) |
 | `test/progress_pin.py` | 답변 준비 중 말풍선·인라인 PIN — 느린 응답에서 `경과 N초` 말풍선/하단 상태줄/busy 단추, 오류 카드+토스트, orPost 타임아웃(45초), 인라인 PIN 자동 해제(장부 모달 없음), 30분 유지/즉시 잠금/열 때마다 잠금, 412px 모바일 |
+| `test/live_v18.py` | 배포본(라이브) v18 확인 — sw 캐시 v18·말풍선·인라인 PIN·콘솔 오류 0건 |
 | `apps-script/Code.gs` | 피클 회의 브릿지용 Google Apps Script 웹앱 (시트 `pickle_queue`) |
 | `apps-script/DriveBridge.gs` | ☁️ 드라이브 첨부 저장소용 Apps Script 웹앱 (upload · delete · ping · `?id=` 읽기) |
 
