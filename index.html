@@ -1665,6 +1665,64 @@
   @keyframes prSpin { to { transform: rotate(360deg); } }
   .pr-btn { margin-left: auto; }
   .pr-err { color: #F2A2A2; font-size: 11.5px; line-height: 1.45; }
+
+  /* ==========================================================================
+     답변 준비 중 말풍선 · 입력창 위 상태줄 (v18)
+     ─────────────────────────────────────────────────────────────────────────
+     · 회의록 맨 아래에 '지금 무엇을 하는지 + 경과 시간'을 1초마다 갱신해 붙입니다.
+     · 스크롤이 어디에 있든 보이도록 하단 입력창 위에도 같은 문구를 띄웁니다.
+     ========================================================================== */
+  .live-bubble {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px 15px;
+    animation: liveFade 0.18s ease;
+  }
+  .live-bubble .lb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .live-bubble .lb-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .live-bubble .lb-line { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .live-bubble .lb-elapsed {
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .lb-dots { display: inline-flex; gap: 3px; margin-left: 2px; }
+  .lb-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.3; animation: lbDot 1.1s infinite; }
+  .lb-dots i:nth-child(2) { animation-delay: 0.18s; }
+  .lb-dots i:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes lbDot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+  @keyframes liveFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .dock-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 2px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 0;
+  }
+  .dock-status[hidden] { display: none; }
+  .dock-status .ds-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dock-status .ds-time { margin-left: auto; flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; }
+  .send-btn.busy { background: var(--surface-2); color: transparent; position: relative; cursor: progress; transform: none; opacity: 1; }
+  .send-btn.busy::after {
+    content: "";
+    position: absolute;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(229, 172, 83, 0.28);
+    border-top-color: var(--gold);
+    animation: prSpin 0.9s linear infinite;
+  }
   .ag-note { font-size: 11.5px; color: var(--ink-3); margin: -2px 0 2px; }
   .agv-meta { font-size: 11.5px; color: var(--ink-3); }
   .sheet-help { border-top: 1px solid var(--border); padding-top: 9px; font-size: 12px; color: var(--ink-2); }
@@ -1739,6 +1797,45 @@
     color: #F6CBA4;
     box-shadow: inset 0 0 0 1px rgba(232, 168, 124, 0.42);
   }
+
+  /* ==========================================================================
+     회의록 안 인라인 PIN 잠금 풀이 (v18)
+     ─────────────────────────────────────────────────────────────────────────
+     · 잠금 화면에서 PIN 4자리를 넣으면 바로 회의록이 열립니다(장부 모달 없음).
+     ========================================================================== */
+  .csl-lock-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 34px 18px 28px;
+    text-align: center;
+    border: 1px dashed rgba(232, 168, 124, 0.42);
+    border-radius: var(--radius-lg);
+    background: rgba(232, 168, 124, 0.05);
+  }
+  .csl-lock-box .cl-em { font-size: 30px; line-height: 1; }
+  .csl-lock-box .cl-t { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .csl-lock-box .cl-d { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+  .csl-pin-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .csl-pin-input {
+    width: 148px;
+    padding: 11px 10px 11px 20px;
+    text-align: center;
+    letter-spacing: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+  }
+  .csl-pin-input::placeholder { letter-spacing: 6px; color: var(--ink-3); }
+  .csl-pin-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(229, 172, 83, 0.16); }
+  .csl-pin-input:disabled { opacity: 0.6; }
+  .csl-lock-msg { min-height: 16px; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+  .csl-lock-msg.err { color: #F2A2A2; font-weight: 600; }
+  .csl-lock-note { font-size: 11.5px; color: var(--ink-3); }
 
   /* Mind Mood Badges */
   .m-badge {
@@ -1934,6 +2031,11 @@
     <div class="popover" id="popMode"></div>
 
     <div class="att-strip" id="cmdAttStrip"></div>
+    <div class="dock-status" id="dockStatus" role="status" aria-live="polite" hidden>
+      <span class="pr-spin" aria-hidden="true"></span>
+      <span class="ds-txt" id="dockStatusText"></span>
+      <span class="ds-time" id="dockStatusTime"></span>
+    </div>
     <div class="cmd-row">
       <input type="file" id="attInput" multiple hidden
              accept="image/*,.pdf,.txt,.md,.markdown,.csv,.json,.html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.py,.yml,.yaml,.xml,.log,.ini,.conf,.sh,.sql,.gs,.tsv" />
@@ -2133,6 +2235,14 @@
         <button type="button" class="btn btn-outline btn-sm" id="btnPinClear">PIN 해제</button>
       </div>
       <div class="fb-status" id="pinInfo"></div>
+      <div class="row-between" style="padding-top:10px;margin-top:2px;border-top:1px solid var(--border);">
+        <span style="font-size:12px;color:var(--ink-2);">앱을 다시 열었을 때</span>
+      </div>
+      <div class="segmented" id="mindKeepSeg" role="tablist" aria-label="잠금 유지 시간">
+        <button type="button" class="seg-btn" data-mind-keep="30" role="tab" aria-selected="true">30분간 해제 유지</button>
+        <button type="button" class="seg-btn" data-mind-keep="0" role="tab" aria-selected="false">열 때마다 잠금</button>
+      </div>
+      <div class="fb-status" id="mindKeepInfo"></div>
       <div class="row-between" style="padding-top:10px;margin-top:2px;border-top:1px solid var(--border);">
         <span style="font-size:12px;color:var(--ink-2);">🧹 공용 PC에서 쓰셨나요?</span>
         <button type="button" class="btn btn-danger btn-sm" id="btnWipeLocal">이 기기 민감 데이터 지우기</button>
@@ -5744,7 +5854,7 @@
           <div class="csl-strip-top">
             <div class="csl-strip-info">
               <span class="m-badge m-s3">🔒 상담실 요약 잠김</span>
-              <span class="m-who">PIN을 넣으면 영역·감정·단계가 보입니다</span>
+              <span class="m-who">아래 PIN 칸에 4자리를 넣으면 바로 대화가 열립니다</span>
             </div>
             <div class="dec-strip-acts">
               <button type="button" class="btn btn-primary btn-sm" id="btnCslUnlock">🔓 잠금 해제</button>
@@ -5752,7 +5862,7 @@
           </div>
         </div>`;
       const un = document.getElementById("btnCslUnlock");
-      if (un) un.onclick = () => openMindLedger("card");
+      if (un) un.onclick = () => cslFocusPin();
       return;
     }
     const c = ensureCounsel(ag);
@@ -5783,7 +5893,7 @@
       </div>`;
   }
 
-  function renderLog() {
+  function renderLogBody() {
     const ag = getAgenda();
     const sumMount = document.getElementById("summaryMount");
     const stream = document.getElementById("logStream");
@@ -5816,7 +5926,18 @@
       : "";
 
     if (cslLocked) {
-      stream.innerHTML = `<div class="empty-log" style="line-height:1.7;">🔒 이 상담 안건의 회의록은 잠겨 있습니다. 마음기록 장부에서 PIN을 넣어 잠금을 풀면 다시 보입니다.</div>`;
+      const keep = mindKeepMinutes();
+      stream.innerHTML = `<div class="csl-lock-box" id="cslLockBox">
+        <div class="cl-em">🔒</div>
+        <p class="cl-t">이 상담 안건의 대화는 잠겨 있습니다</p>
+        <p class="cl-d">PIN 4자리를 넣으면 대화가 바로 펼쳐집니다.<br>상담 카드는 🕯️ 마음기록 장부에서 볼 수 있어요.</p>
+        <div class="csl-pin-row">
+          <input type="password" class="csl-pin-input" id="inCslPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="마음기록 PIN 4자리" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnCslPinUnlock">열기</button>
+        </div>
+        <div class="csl-lock-msg" id="cslLockMsg" role="status" aria-live="polite"></div>
+        <div class="csl-lock-note">${keep ? `한 번 풀면 ${keep}분 동안은 앱을 다시 열어도 유지됩니다` : "앱을 열 때마다 PIN을 넣도록 설정되어 있어요"}</div>
+      </div>`;
       return;
     }
 
@@ -5859,6 +5980,9 @@
         </article>`;
     }).join("");
   }
+
+  /* 회의록을 다시 그린 뒤에는 진행 중 말풍선을 맨 아래에 다시 붙입니다. */
+  function renderLog() { renderLogBody(); liveAttach(); }
 
   function renderCmdPills() {
     const ag = getAgenda();
@@ -5905,6 +6029,7 @@
     btn.disabled = off || !!ui.busy;
     inp.placeholder = off ? "안건을 열면 비서들에게 지시할 수 있어요" : "안건에 대해 지시하거나 의견을 물어보세요";
     if (dock) dock.classList.toggle("no-agenda", off);
+    renderDockStatus();
   }
 
   function renderAgendaDrawer() {
@@ -6117,14 +6242,14 @@
   /* ==========================================================================
      진행 상태 배지 (AI 답변 생성 · 피클 시트 응답 대기)
      ========================================================================== */
-  function setProgress(text) { ui.progress = text ? { text } : null; renderProgress(); }
+  function setProgress(text) { ui.progress = text ? { text } : null; renderProgress(); renderDockStatus(); }
 
   function renderProgress() {
     const mount = document.getElementById("progressMount");
     if (!mount) return;
     const q = state.pickleQueue || [];
     const p = ui.progress;
-    if (!p && !q.length) { mount.hidden = true; mount.innerHTML = ""; return; }
+    if (!p && !q.length) { mount.hidden = true; mount.innerHTML = ""; renderDockStatus(); return; }
     const lines = [];
     if (p) lines.push(`<div class="pr-line"><span class="pr-spin" aria-hidden="true"></span><span>${esc(p.text)}</span></div>`);
     if (q.length) {
@@ -6135,6 +6260,112 @@
     if (ui.pollErr) lines.push(`<div class="pr-err">${esc(ui.pollErr)}</div>`);
     mount.hidden = false;
     mount.innerHTML = `<div class="progress-bar" role="status" aria-live="polite">${lines.join("")}</div>`;
+    renderDockStatus();
+  }
+
+  /* ==========================================================================
+     답변 준비 중 말풍선 (v18)
+     ─────────────────────────────────────────────────────────────────────────
+     · 회의록(#logStream) 맨 아래에 붙어 '단계 + 경과 초'를 1초마다 갱신합니다.
+     · renderLog()가 회의록을 다시 그릴 때마다 liveAttach()로 다시 붙입니다.
+     · 같은 문구를 하단 입력창 위(#dockStatus)에도 띄워, 스크롤 위치와 상관없이
+       '지금 답변을 받는 중'이라는 것이 바로 보이게 합니다.
+     ========================================================================== */
+  const LIVE = { active: false, startedAt: 0, name: "", color: "#E5AC53", stage: "생각 정리 중…", tick: null };
+
+  function liveSeconds() { return Math.max(0, Math.floor((Date.now() - LIVE.startedAt) / 1000)); }
+  function liveElapsedText() { return `경과 ${liveSeconds()}초`; }
+
+  function liveBubbleHtml() {
+    return `
+      <article class="live-bubble" id="liveBubble" role="status" aria-live="polite" aria-label="답변 준비 중">
+        <div class="lb-top">
+          <div class="lb-who">
+            <span class="msg-dot" style="background:${LIVE.color}"></span>
+            <span class="msg-name">${esc(LIVE.name || "비서들")}</span>
+            <span class="msg-mission">· 답변 준비 중</span>
+          </div>
+          <div class="msg-meta"><span class="lb-elapsed" id="liveBubbleElapsed">${liveElapsedText()}</span></div>
+        </div>
+        <div class="lb-line">
+          <span class="pr-spin" aria-hidden="true"></span>
+          <span id="liveBubbleStage">${esc(LIVE.stage)}</span>
+          <span class="lb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </article>`;
+  }
+
+  function liveAttach() {
+    if (!LIVE.active) return;
+    const stream = document.getElementById("logStream");
+    if (!stream || document.getElementById("liveBubble")) return;
+    stream.insertAdjacentHTML("beforeend", liveBubbleHtml());
+  }
+
+  function livePaint() {
+    if (!LIVE.active) { renderDockStatus(); return; }
+    if (!document.getElementById("liveBubble")) liveAttach();
+    const st = document.getElementById("liveBubbleStage");
+    if (st && st.textContent !== LIVE.stage) st.textContent = LIVE.stage;
+    const tm = document.getElementById("liveBubbleElapsed");
+    if (tm) tm.textContent = liveElapsedText();
+    renderDockStatus();
+  }
+
+  function liveBegin(name, color, stage) {
+    LIVE.active = true;
+    LIVE.startedAt = Date.now();
+    LIVE.name = name || "";
+    LIVE.color = color || "#E5AC53";
+    LIVE.stage = stage || "생각 정리 중…";
+    if (LIVE.tick) clearInterval(LIVE.tick);
+    LIVE.tick = setInterval(livePaint, 1000);
+    const stream = document.getElementById("logStream");
+    if (stream) stream.insertAdjacentHTML("beforeend", liveBubbleHtml());
+    livePaint();
+    /* 입력창에 가리지 않도록 말풍선이 보이는 자리까지 내려 둡니다. */
+    setTimeout(() => { try { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); } catch (e) {} }, 40);
+  }
+
+  function liveStage(text) {
+    if (!text || !LIVE.active) return;
+    LIVE.stage = String(text);
+    livePaint();
+  }
+
+  function liveFinish() {
+    LIVE.active = false;
+    if (LIVE.tick) { clearInterval(LIVE.tick); LIVE.tick = null; }
+    const el = document.getElementById("liveBubble");
+    if (el) el.remove();
+    renderDockStatus();
+  }
+
+  /** 하단 입력창 위 상태줄 — 말풍선이 스크린 밖에 있어도 진행 중임을 바로 보입니다. */
+  function renderDockStatus() {
+    const box = document.getElementById("dockStatus");
+    if (!box) return;
+    const txt = document.getElementById("dockStatusText");
+    const tm = document.getElementById("dockStatusTime");
+    let line = "", time = "";
+    if (LIVE.active) {
+      line = `${LIVE.name ? LIVE.name + " · " : ""}${LIVE.stage}`;
+      time = liveElapsedText();
+    } else if (ui.progress && ui.progress.text) {
+      line = ui.progress.text;
+    } else if ((state.pickleQueue || []).length) {
+      line = `피클 응답 대기 중 (${state.pickleQueue.length}건)`;
+      time = "5초마다 확인";
+    }
+    box.hidden = !line;
+    if (txt) txt.textContent = line;
+    if (tm) tm.textContent = time;
+    const btn = document.getElementById("btnSend");
+    if (btn) {
+      const on = !!(LIVE.active || ui.busy);
+      btn.classList.toggle("busy", on);
+      btn.setAttribute("aria-label", on ? "답변을 기다리는 중" : "지시 보내기");
+    }
   }
 
   /* ==========================================================================
@@ -7143,16 +7374,44 @@
     return OR_SAFETY_RE.test(raw);
   }
 
-  async function orPost(body) {
-    const res = await fetch(OR_ENDPOINT, { method: "POST", headers: orHeaders(), body: JSON.stringify(body) });
-    const data = await res.json().catch(() => ({}));
-    return { res, data };
+  /* 요청 한 건의 상한 — 이 시간을 넘으면 AbortController로 끊고 한국어로 알립니다. */
+  const OR_TIMEOUT_MS = 45000;
+  function orTimeoutMsg(ms) {
+    return `요청 시간이 초과되었습니다(${Math.round((ms || OR_TIMEOUT_MS) / 1000)}초) — 잠시 뒤 다시 시도하거나 다른 비서(모델)를 선택해 주세요.`;
   }
 
-  /* opts: { model, messages, fallbackMessages?, maxTokens?, effort? }
-     → { text, data, pdfDropped, retried, safetyStop } */
+  async function orPost(body, timeoutMs = OR_TIMEOUT_MS) {
+    const ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    let timer = null;
+    if (ctrl) timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+    try {
+      const res = await fetch(OR_ENDPOINT, {
+        method: "POST", headers: orHeaders(), body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      return { res, data };
+    } catch (err) {
+      if (ctrl && ctrl.signal && ctrl.signal.aborted) {
+        const e = new Error(orTimeoutMsg(timeoutMs));
+        e.timeout = true;
+        throw e;
+      }
+      const raw = String((err && err.message) || err || "").trim();
+      const e = new Error(`답변을 받지 못했습니다${raw ? ` (${raw})` : ""} — 인터넷 연결을 확인하고 다시 시도해 주세요.`);
+      e.network = true;
+      throw e;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  /* opts: { model, messages, fallbackMessages?, maxTokens?, effort?, onStatus? }
+     → { text, data, pdfDropped, retried, safetyStop }
+     onStatus(단계 문구) — 재시도·폴백 때 "지금 무엇을 다시 하는 중"인지 화면에 알립니다. */
   async function orChat(opts) {
     const model = opts.model;
+    const status = typeof opts.onStatus === "function" ? opts.onStatus : function () {};
     const maxFirst = opts.maxTokens || OR_MAX_TOKENS;
     let messages = opts.messages;
     let maxTokens = maxFirst;
@@ -7186,6 +7445,7 @@
       while (failed(r) && !noReasoning && looksReasoningParam(r) && guard < 3) {
         guard++;
         downgradeEffort();
+        status(`모델이 추론 설정을 거절해 다시 보내는 중… (${guard}/3)`);
         r = await send();
       }
       return r;
@@ -7195,6 +7455,7 @@
 
     /* 2) reasoning을 해결한 뒤에도 실패하고 모델이 파일 파트를 못 받으면 PDF를 빼고 한 번 더 */
     if (failed(out) && opts.fallbackMessages && looksPdfParam(out)) {
+      status("첨부(PDF)를 빼고 본문만으로 다시 보내는 중…");
       messages = opts.fallbackMessages;
       pdfDropped = true;
       out = await resolveReasoning(await send());
@@ -7207,6 +7468,7 @@
     if (!text && !isSafetyStop(out.data)) {
       maxTokens = OR_MAX_TOKENS_RETRY;
       effort = "minimal";
+      status("빈 응답 — 출력 한도를 늘려 다시 보내는 중…");
       await orSleep(OR_RETRY_DELAY);
       retried = true;
       out = await resolveReasoning(await send());
@@ -7292,14 +7554,18 @@
     ].filter(Boolean).join("\n");
   }
 
-  async function callApi(m, ag, directive, md, atts) {
+  async function callApi(m, ag, directive, md, atts, onStatus) {
+    const status = typeof onStatus === "function" ? onStatus : function () {};
     const baseModel = getActiveModelId(m);
     /* :free 무료 변형은 :online(웹 검색)을 붙이면 모델 ID가 없어집니다 — 무료 모델은 그대로 부르고 캡션에 알립니다. */
     const onlineSkipped = !!state.webSearch && /:free$/i.test(baseModel);
     const modelId = (state.webSearch && !onlineSkipped) ? baseModel + ":online" : baseModel;
     const mis = (ag.missions && ag.missions[m.id]) || "";
     const prompt = buildPrompt(ag, m, directive, md, atts);
-    const bin = await attBinaryParts(attPromptList(ag));
+    const attList = attPromptList(ag);
+    if (attList.some(f => f && (f.kind === "image" || f.kind === "pdf"))) status("사진·PDF 자료를 준비하는 중…");
+    const bin = await attBinaryParts(attList);
+    status("모델에 물어보는 중…");
     const sys = [
       `당신은 제주 AI 비서실의 '${m.name}' 비서입니다.`,
       m.basePrompt || "",
@@ -7325,7 +7591,7 @@
         }]
       : null;
 
-    const out = await orChat({ model: modelId, messages, fallbackMessages });
+    const out = await orChat({ model: modelId, messages, fallbackMessages, onStatus: status });
     const data = out.data;
     const content = out.text;
     const pdfDropped = out.pdfDropped;
@@ -7438,7 +7704,7 @@
     /* ☁️ 드라이브가 연결돼 있으면 사진·PDF를 먼저 드라이브에 올리고, 안건 문서에는 파일 정보만 남깁니다. */
     if (msgAtts.length) {
       ui.busy = true;
-      document.getElementById("btnSend").disabled = true;
+      renderComposerState();
       setProgress("첨부를 드라이브에 올리는 중…");
       const prep = await attPrepareForSave(msgAtts, ag.id);
       msgAtts = prep.list;
@@ -7481,16 +7747,21 @@
     }
 
     ui.busy = true;
-    document.getElementById("btnSend").disabled = true;
+    renderComposerState();
 
     const sentToSheet = [];
     let i = 0;
     for (const m of apiTargets) {
       i++;
       setProgress(`${m.name} 답변 생성 중 (${i}/${apiTargets.length})`);
+      /* 회의록 맨 아래에 '지금 무엇을 하는지 + 경과 초' 말풍선을 띄웁니다. */
+      liveBegin(apiTargets.length > 1 ? `${m.name} (${i}/${apiTargets.length})` : m.name, m.color, "생각 정리 중…");
       setActorStatus(m.id, { thinking: true, bubbleText: "생각 정리 중..." });
       try {
-        const res = state.apiKey ? await callApi(m, ag, directive, md, msgAtts) : await runDemo(m, ag, directive, md);
+        const res = state.apiKey
+          ? await callApi(m, ag, directive, md, msgAtts, t => liveStage(t))
+          : await runDemo(m, ag, directive, md);
+        liveFinish();                                    // 답이 오면 진행 말풍선을 바로 치웁니다
         state.spendKrw = (state.spendKrw || 0) + res.krw;
         ag.messages.push({
           id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
@@ -7503,12 +7774,18 @@
         setActorStatus(m.id, { speaking: true, bubbleText: shortLine, duration: 4.5 });
         await new Promise(r => setTimeout(r, 1500));
       } catch (err) {
+        liveFinish();
+        const why = String((err && err.message) || err || "알 수 없는 오류").trim();
         ag.messages.push({
           id: uid("m"), senderId: m.id, senderName: m.name, color: m.color,
-          caption: "오류", time: nowTime(), content: "응답을 가져오지 못했습니다.", error: err.message
+          caption: "오류", time: nowTime(),
+          content: err && err.timeout ? "답변을 기다리다 시간이 초과되었습니다." : "응답을 가져오지 못했습니다.",
+          error: why
         });
         saveState(); renderLog();
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
         setActorStatus(m.id, { thinking: false, speaking: false });
+        showToast(`${m.name} — ${why}`.slice(0, 140));
       }
     }
 
@@ -7534,6 +7811,7 @@
     }
 
     ui.busy = false;
+    liveFinish();
     setProgress("");
     ui.meetingUntil = nowSec() + 90;
     renderComposerState();
@@ -7599,6 +7877,7 @@
 
   document.getElementById("logStream").addEventListener("click", e => {
     if (e.target.closest("[data-empty-new]")) { openNewAgendaModal(); return; }
+    if (e.target.closest("#btnCslPinUnlock")) { cslPinSubmit(); return; }
     if (e.target.closest("[data-empty-drawer]")) {
       ui.agTab = getAgenda() ? getAgenda().status : "active";
       renderAgendaDrawer();
@@ -7629,6 +7908,19 @@
   });
   document.getElementById("progressMount").addEventListener("click", e => {
     if (e.target.closest("#btnPollNow")) pollPickle(true);
+  });
+
+  /* 회의록 인라인 PIN 칸 — 숫자 4자리를 채우면 바로 확인하고, Enter 로도 열립니다. */
+  document.getElementById("logStream").addEventListener("input", e => {
+    if (!e.target || e.target.id !== "inCslPin") return;
+    const clean = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
+    if (clean !== e.target.value) e.target.value = clean;
+    const msg = document.getElementById("cslLockMsg");
+    if (msg && msg.textContent !== "확인 중…") { msg.textContent = ""; msg.className = "csl-lock-msg"; }
+    if (clean.length === 4) cslPinSubmit();
+  });
+  document.getElementById("logStream").addEventListener("keydown", e => {
+    if (e.target && e.target.id === "inCslPin" && e.key === "Enter") { e.preventDefault(); cslPinSubmit(); }
   });
 
   // Command bar popovers
@@ -10198,10 +10490,48 @@
      · 'AI 분석 제외' 카드는 합동회의·메타 분석 등 외부 LLM 프롬프트에서 빠집니다.
      ========================================================================== */
   const PIN_LS = "jeju.mind.pin.v1";
+  const PIN_UNLOCK_LS = "jeju.mind.unlock.v1";   // 해제를 유지하는 시각(unlockedUntil)
+  const PIN_KEEP_LS = "jeju.mind.keep.v1";       // 해제 유지 분(0 = 열 때마다 잠금, 기본 30)
+  const PIN_KEEP_DEFAULT = 30;
   const PRIV = { hash: "", locked: false };
 
   function mindPinOn() { return !!PRIV.hash; }
   function mindLocked() { return !!(PRIV.hash && PRIV.locked); }
+
+  /* 앱을 다시 열었을 때 잠금을 얼마나 풀어 둘지(분) — 기본 30분 */
+  function mindKeepMinutes() {
+    try {
+      const raw = localStorage.getItem(PIN_KEEP_LS);
+      if (raw == null || raw === "") return PIN_KEEP_DEFAULT;
+      const n = parseInt(raw, 10);
+      return (n === 0 || n === 30) ? n : PIN_KEEP_DEFAULT;
+    } catch (e) { return PIN_KEEP_DEFAULT; }
+  }
+  function mindSetKeepMinutes(min) {
+    const n = Number(min) === 0 ? 0 : PIN_KEEP_DEFAULT;
+    try { localStorage.setItem(PIN_KEEP_LS, String(n)); } catch (e) {}
+    if (!n) mindSaveUnlockedUntil(0);   // 바로 '열 때마다 잠금'으로 바뀝니다
+    mindRenderKeepUI();
+    renderAll();
+    showToast(n ? `앱을 다시 열어도 ${n}분간은 잠금이 풀린 채로 시작합니다` : "이제 앱을 열 때마다 PIN을 넣어야 합니다");
+  }
+  function mindUnlockedUntil() {
+    try {
+      const o = JSON.parse(localStorage.getItem(PIN_UNLOCK_LS) || "null");
+      const until = o && Number(o.until);
+      return until && until > Date.now() ? until : 0;
+    } catch (e) { return 0; }
+  }
+  function mindSaveUnlockedUntil(ms) {
+    try {
+      if (ms && ms > Date.now()) localStorage.setItem(PIN_UNLOCK_LS, JSON.stringify({ until: ms }));
+      else localStorage.removeItem(PIN_UNLOCK_LS);
+    } catch (e) {}
+  }
+  function mindKeepUnlock() {
+    const min = mindKeepMinutes();
+    mindSaveUnlockedUntil(min > 0 ? Date.now() + min * 60000 : 0);
+  }
   function mindSha256(text) {
     const t = String(text == null ? "" : text);
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -10217,7 +10547,8 @@
       const o = JSON.parse(localStorage.getItem(PIN_LS) || "null");
       if (o && typeof o.hash === "string" && /^[0-9a-f]{64}$/.test(o.hash)) PRIV.hash = o.hash;
     } catch (e) {}
-    PRIV.locked = !!PRIV.hash;   // 앱을 열면 잠긴 상태로 시작합니다
+    /* 잠금 유지 시간(기본 30분) 안에 푼 적이 있으면 앱을 다시 열어도 잠그지 않습니다. */
+    PRIV.locked = !!PRIV.hash && !mindUnlockedUntil();
   }
   function mindSavePin(hash) {
     PRIV.hash = String(hash || "");
@@ -10225,12 +10556,14 @@
       if (PRIV.hash) localStorage.setItem(PIN_LS, JSON.stringify({ hash: PRIV.hash, setAt: new Date().toISOString() }));
       else localStorage.removeItem(PIN_LS);
     } catch (e) {}
+    if (!PRIV.hash) mindSaveUnlockedUntil(0);
   }
   function mindTryUnlock(pin) {
     if (!PRIV.hash) { PRIV.locked = false; return Promise.resolve(true); }
     return mindSha256(pin).then(h => {
       if (h !== PRIV.hash) return false;
       PRIV.locked = false;
+      mindKeepUnlock();          // 설정한 시간(기본 30분) 동안 앱을 다시 열어도 유지
       renderAll();
       mindRenderSettings();
       return true;
@@ -10239,6 +10572,7 @@
   function mindLockNow() {
     if (!PRIV.hash) { showToast("먼저 PIN을 설정해 주세요"); return; }
     PRIV.locked = true;
+    mindSaveUnlockedUntil(0);    // 즉시 잠금 — 유지 시간도 함께 지웁니다
     renderAll();
     mindRenderSettings();
     const mm = document.getElementById("modalMindLedger");
@@ -10276,6 +10610,7 @@
       return mindSha256(a).then(h => {
         mindSavePin(h);
         PRIV.locked = false;
+        mindKeepUnlock();
         ["inPinCur", "inPin1", "inPin2"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
         mindRenderSettings();
         renderAll();
@@ -10307,7 +10642,7 @@
     const info = document.getElementById("pinInfo");
     if (info && !info.dataset.keep) {
       info.textContent = mindPinOn()
-        ? (mindLocked() ? "지금 잠겨 있습니다. 장부·요약·회의록이 가려져 있고, PIN을 넣어야 보입니다." : "PIN이 설정되어 있습니다. 🔒 지금 잠그기를 누르면 바로 가려집니다.")
+        ? (mindLocked() ? "지금 잠겨 있습니다. 상담 요약·회의록이 가려져 있고, PIN을 넣어야 보입니다." : "PIN이 설정되어 있습니다. 🔒 지금 잠그기를 누르면 바로 가려집니다.")
         : "PIN을 정하지 않으면 장부가 바로 열립니다. 공용 PC에서 쓰신다면 PIN을 정해 두세요.";
       info.className = "fb-status";
     }
@@ -10315,6 +10650,58 @@
     if (clr) clr.disabled = !mindPinOn();
     const lockBtn = document.getElementById("btnMindLockNow");
     if (lockBtn) { lockBtn.hidden = false; lockBtn.textContent = mindPinOn() ? "🔒 즉시 잠금" : "🔒 PIN 켜기"; }
+    mindRenderKeepUI();
+  }
+  /** 잠금 유지 시간 선택 칸(설정) — 기본 30분, 끄면 열 때마다 잠금 */
+  function mindRenderKeepUI() {
+    const keep = mindKeepMinutes();
+    document.querySelectorAll("#mindKeepSeg [data-mind-keep]").forEach(b => {
+      const on = Number(b.dataset.mindKeep) === keep;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const note = document.getElementById("mindKeepInfo");
+    if (note) {
+      note.textContent = keep
+        ? `지금은 한 번 풀면 ${keep}분 동안 잠금이 유지됩니다. 🔒 즉시 잠금을 누르면 바로 다시 잠깁니다.`
+        : "지금은 앱을 열 때마다 PIN을 넣어야 합니다.";
+      note.className = "fb-status";
+    }
+  }
+  /** 회의록 안 인라인 PIN 칸으로 잠금을 풉니다 — 장부 모달은 열지 않습니다. */
+  function cslPinSubmit() {
+    const inp = document.getElementById("inCslPin");
+    const msg = document.getElementById("cslLockMsg");
+    const say = (t, bad) => { if (msg) { msg.textContent = t; msg.className = "csl-lock-msg" + (bad ? " err" : ""); } };
+    const pin = String((inp && inp.value) || "").replace(/\D/g, "");
+    if (pin.length !== 4) { say("PIN 4자리를 넣어 주세요", true); if (inp) inp.focus(); return; }
+    if (inp) inp.disabled = true;
+    say("확인 중…");
+    mindTryUnlock(pin).then(ok => {
+      if (ok) {
+        const keep = mindKeepMinutes();
+        showToast(keep ? `🔓 잠금을 풀었습니다 — ${keep}분 동안 유지됩니다` : "🔓 잠금을 풀었습니다");
+        return;
+      }
+      if (inp) { inp.disabled = false; inp.value = ""; inp.focus(); }
+      say("PIN이 맞지 않습니다 — 다시 넣어 주세요", true);
+      showToast("PIN이 맞지 않습니다");
+    }).catch(() => {
+      if (inp) inp.disabled = false;
+      say("PIN을 확인하지 못했습니다 — 다시 시도해 주세요", true);
+    });
+  }
+  /** 상단 \"🔓 잠금 해제\" 단추 → 장부 모달 대신 회의록 인라인 PIN 칸으로 이동 */
+  function cslFocusPin() {
+    const inp = document.getElementById("inCslPin");
+    if (!inp) { renderAll(); return; }
+    const box = document.getElementById("cslLockBox");
+    try { if (box) box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    const msg = document.getElementById("cslLockMsg");
+    if (msg) { msg.textContent = "PIN 4자리를 넣으면 바로 열립니다"; msg.className = "csl-lock-msg"; }
+    setTimeout(() => {
+      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+    }, 140);
   }
   /** 공용 PC 마무리 — 이 기기의 민감한 사본(마음기록·시트 주소·PIN·API 키)만 지웁니다. */
   function mindWipeLocal() {
@@ -10325,7 +10712,7 @@
         : "클라우드에 연결되어 있지 않아, 이 기기에만 있던 마음기록은 사라집니다.\n\n")
       + "되돌릴 수 없습니다. 계속할까요?";
     if (!confirm(msg)) return;
-    ["jeju.sheet.url.v1", "jeju.sheet.meta.v1", "jeju.mindsheet.url.v1", "jeju.mindsheet.meta.v1", PIN_LS].forEach(k => {
+    ["jeju.sheet.url.v1", "jeju.sheet.meta.v1", "jeju.mindsheet.url.v1", "jeju.mindsheet.meta.v1", PIN_LS, PIN_UNLOCK_LS].forEach(k => {
       try { localStorage.removeItem(k); } catch (e) {}
     });
     PRIV.hash = ""; PRIV.locked = false;
@@ -10355,6 +10742,10 @@
     on("btnPinClear", "click", mindPinClear);
     on("btnWipeLocal", "click", mindWipeLocal);
     on("btnMindLockNow", "click", mindLockButtonClick);
+    on("mindKeepSeg", "click", e => {
+      const b = e.target.closest("[data-mind-keep]");
+      if (b) mindSetKeepMinutes(Number(b.dataset.mindKeep));
+    });
     mindRenderSettings();
   }
   msInit();
@@ -12631,10 +13022,21 @@
     privacy() {
       return {
         pinOn: mindPinOn(), locked: mindLocked(),
+        keep: mindKeepMinutes(), unlockedUntil: mindUnlockedUntil(),
         stored: (() => { try { const o = JSON.parse(localStorage.getItem(PIN_LS) || "null"); return o && o.hash ? { hasHash: true, isSha256: /^[0-9a-f]{64}$/.test(o.hash), plain: /^\d{4}$/.test(String(o.hash)) } : null; } catch (e) { return null; } })(),
         apiKey: !!state.apiKey,
         sheetUrl: !!SY.url, mindSheetUrl: !!MS.url
       };
+    },
+    /* 요청 시간 초과 문구·동작 확인용 (요청을 일부러 짧게 끊어 봅니다) */
+    timeoutMsg() { return orTimeoutMsg(OR_TIMEOUT_MS); },
+    async probeTimeout(ms) {
+      try {
+        await orPost({ model: "probe", messages: [] }, ms || 400);
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, timeout: !!e.timeout, message: String((e && e.message) || e) };
+      }
     },
     /* 카드의 aiExcluded 가 실제 프롬프트에서 빠지는지 보기 위한 읽기 전용 훅 */
     counselBrief(agId, memberId) {
